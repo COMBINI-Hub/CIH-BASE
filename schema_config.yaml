@@ -1,0 +1,575 @@
+Food:
+  represented_as: node
+  label_in_input: Food
+  is_a: named thing
+  properties:
+    name: str
+    selection_method: str
+    source: str
+    data_type: str
+    external_id: str
+    food_category: str
+    food_category_id: str
+    brand_owner: str
+    brand_name: str
+    subbrand_name: str
+    gtin_upc: str
+    market_country: str
+    publication_date: str
+    ingredient_text: str
+
+Chemical:
+  represented_as: node
+  label_in_input: Chemical
+  is_a: chemical entity
+  properties:
+    name: str
+    reason: str
+
+Organism:
+  represented_as: node
+  label_in_input: Organism
+  is_a: organism
+  properties:
+    name: str
+    rank: str
+
+Disease:
+  represented_as: node
+  label_in_input: Disease
+  is_a: disease
+  properties:
+    name: str
+    mesh_id: str
+    umls_cui: str
+    terms: str
+    source: str
+    external_id: str
+
+Gene:
+  represented_as: node
+  label_in_input: Gene
+  is_a: gene
+  properties:
+    symbol: str
+    name: str
+    status: str
+    locus_group: str
+    locus_type: str
+    entrez_id: str
+    ensembl_gene_id: str
+    uniprot_ids: str
+    alias_symbol: str
+    source: str
+
+GeneGroup:
+  represented_as: node
+  label_in_input: GeneGroup
+  is_a: named thing
+  properties:
+    name: str
+    source: str
+
+Acupoint:
+  represented_as: node
+  label_in_input: Acupoint
+  is_a: named thing
+  properties:
+    code: str
+    name: str
+    english_name: str
+    chinese_name: str
+    pinyin_name: str
+    source: str
+
+Anatomy:
+  represented_as: node
+  label_in_input: Anatomy
+  is_a: anatomical entity
+  properties:
+    name: str
+    uberon_id: str
+    snomed_id: str
+    source: str
+
+ActionTarget:
+  represented_as: node
+  label_in_input: ActionTarget
+  is_a: named thing
+  properties:
+    name: str
+    target_semantic_class: str
+    is_noisy: bool
+    noisy_subgroup: str
+    source: str
+
+KampoMedicine:
+  represented_as: node
+  label_in_input: KampoMedicine
+  is_a: named thing
+  properties:
+    name: str
+    name_jp: str
+    kana: str
+    formula_id: str
+    source: str
+
+MedicinalHerb:
+  represented_as: node
+  label_in_input: MedicinalHerb
+  is_a: named thing
+  properties:
+    name: str
+    name_jp: str
+    kana: str
+    origin_species: str
+    crude_id: str
+    source: str
+
+Supplement:
+  represented_as: node
+  label_in_input: Supplement
+  is_a: named thing
+  properties:
+    name: str
+    umls_cui: str
+    semantic_types: str
+    terms: str
+    background: str
+    safety: str
+    mechanism_of_action: str
+    source_material: str
+    source: str
+    external_id: str
+
+SupplementProduct:
+  represented_as: node
+  label_in_input: SupplementProduct
+  is_a: named thing
+  properties:
+    name: str
+    company_name: str
+    company_address: str
+    status: str
+    nhp_id: str
+    dsld_id: str
+    purpose: str
+    risk: str
+    source: str
+    external_id: str
+
+Symptom:
+  represented_as: node
+  label_in_input: Symptom
+  is_a: named thing
+  properties:
+    name: str
+    umls_cui: str
+    terms: str
+    source: str
+    external_id: str
+
+Physiology:
+  represented_as: node
+  label_in_input: Physiology
+  is_a: named thing
+  properties:
+    name: str
+    umls_cui: str
+    semantic_types: str
+    terms: str
+    source: str
+
+PsychologicalIntervention:
+  represented_as: node
+  label_in_input: PsychologicalIntervention
+  is_a: named thing
+  properties:
+    name: str
+    mesh_id: str
+    umls_cui: str
+    intervention_category: str
+    mesh_tree_numbers: str
+    terms: str
+    source: str
+    source_url: str
+
+is_a_relation:
+  represented_as: edge
+  label_in_input: IS_A
+  is_a: related to
+  source: named thing
+  target: named thing
+
+has_ingredient:
+  represented_as: edge
+  label_in_input: HAS_INGREDIENT
+  is_a: related to
+  source: Food
+  target: Chemical
+  properties:
+    ingredient_role: str
+
+chemically_related:
+  represented_as: edge
+  label_in_input: CHEMICALLY_RELATED
+  is_a: related to
+  source: Food
+  target: Chemical
+
+related_to:
+  represented_as: edge
+  label_in_input: RELATED_TO
+  is_a: related to
+  source: named thing
+  target: named thing
+
+derived_from:
+  represented_as: edge
+  label_in_input: DERIVED_FROM
+  is_a: related to
+  source: Food
+  target: Organism
+
+in_taxon:
+  represented_as: edge
+  label_in_input: IN_TAXON
+  is_a: related to
+  source: Food
+  target: Organism
+
+microbe_disease_association:
+  represented_as: edge
+  label_in_input: MICROBE_DISEASE_ASSOCIATION
+  is_a: related to
+  source: Organism
+  target: Disease
+  properties:
+    direction: str
+    effect_size_lda: float
+    p_value: float
+    project_id: str
+    experiment_type: str
+    mci_healthy_ratio: float
+    evidence_type: str
+    pmid: str
+    body_site: str
+    detection_method: str
+    source: str
+
+in_gene_group:
+  represented_as: edge
+  label_in_input: IN_GENE_GROUP
+  is_a: related to
+  source: Gene
+  target: GeneGroup
+
+chemical_disease_association:
+  represented_as: edge
+  label_in_input: CHEMICAL_DISEASE_ASSOCIATION
+  is_a: related to
+  source: Chemical
+  target: Disease
+  properties:
+    direct_evidence: str
+    evidence_count: int
+    sample_pubmed_ids: str
+    source_name: str
+    mapping_via: str
+
+chemical_gene_association:
+  represented_as: edge
+  label_in_input: CHEMICAL_GENE_ASSOCIATION
+  is_a: related to
+  source: Chemical
+  target: Gene
+  properties:
+    interaction_actions: str
+    evidence_count: int
+    sample_pubmed_ids: str
+    source_name: str
+    mapping_via: str
+
+gene_disease_association:
+  represented_as: edge
+  label_in_input: GENE_DISEASE_ASSOCIATION
+  is_a: related to
+  source: Gene
+  target: Disease
+  properties:
+    direct_evidence: str
+    evidence_count: int
+    sample_pubmed_ids: str
+    inference_score_max: float
+    source_name: str
+
+chemical_targets_gene:
+  represented_as: edge
+  label_in_input: CHEMICAL_TARGETS_GENE
+  is_a: related to
+  source: Chemical
+  target: Gene
+  properties:
+    action_types: str
+    known_action_values: str
+    evidence_count: int
+    drugbank_ids: str
+    mapping_methods: str
+    source_name: str
+
+acupoint_has_action_target:
+  represented_as: edge
+  label_in_input: ACUPOINT_HAS_ACTION_TARGET
+  is_a: related to
+  source: Acupoint
+  target: ActionTarget
+  properties:
+    action_verbs: str
+    evidence_count: int
+    source_name: str
+
+acupoint_anatomy_relation:
+  represented_as: edge
+  label_in_input: ACUPOINT_ANATOMY_RELATION
+  is_a: related to
+  source: Acupoint
+  target: Anatomy
+  properties:
+    relation_subtypes: str
+    evidence_count: int
+    source_name: str
+
+acupoint_near_acupoint:
+  represented_as: edge
+  label_in_input: ACUPOINT_NEAR_ACUPOINT
+  is_a: related to
+  source: Acupoint
+  target: Acupoint
+  properties:
+    evidence_count: int
+    source_name: str
+
+acupoint_treats_disease:
+  represented_as: edge
+  label_in_input: ACUPOINT_TREATS_DISEASE
+  is_a: related to
+  source: Acupoint
+  target: Disease
+  properties:
+    indication_terms: str
+    evidence_count: int
+    mapping_method: str
+    source_name: str
+
+acupoint_clinicaltrial_for_disease:
+  represented_as: edge
+  label_in_input: ACUPOINT_CLINICALTRIAL_FOR_DISEASE
+  is_a: related to
+  source: Acupoint
+  target: Disease
+  properties:
+    mesh_terms: str
+    nct_ids: str
+    nct_freq: int
+    evidence_count: int
+    source_name: str
+
+kampo_medicine_has_medicinal_herb:
+  represented_as: edge
+  label_in_input: KAMPO_MEDICINE_HAS_MEDICINAL_HERB
+  is_a: related to
+  source: KampoMedicine
+  target: MedicinalHerb
+  properties:
+    source_name: str
+
+kampo_medicine_has_chemical:
+  represented_as: edge
+  label_in_input: KAMPO_MEDICINE_HAS_CHEMICAL
+  is_a: related to
+  source: KampoMedicine
+  target: Chemical
+  properties:
+    source_name: str
+    mapping_method: str
+
+kampo_medicine_targets_gene:
+  represented_as: edge
+  label_in_input: KAMPO_MEDICINE_TARGETS_GENE
+  is_a: related to
+  source: KampoMedicine
+  target: Gene
+  properties:
+    source_name: str
+    mapping_method: str
+
+medicinal_herb_has_chemical:
+  represented_as: edge
+  label_in_input: MEDICINAL_HERB_HAS_CHEMICAL
+  is_a: related to
+  source: MedicinalHerb
+  target: Chemical
+  properties:
+    source_name: str
+    mapping_method: str
+
+supplement_disease_association:
+  represented_as: edge
+  label_in_input: SUPPLEMENT_DISEASE_ASSOCIATION
+  is_a: related to
+  source: Supplement
+  target: Disease
+  properties:
+    semrep_predicates: str
+    proposal_relation_families: str
+    evidence_count: int
+    sample_pubmed_ids: str
+    sample_sentences: str
+    confidence_max: float
+    source_name: str
+    mapping_method: str
+
+supplement_product_has_ingredient:
+  represented_as: edge
+  label_in_input: SUPPLEMENT_PRODUCT_HAS_INGREDIENT
+  is_a: related to
+  source: SupplementProduct
+  target: Supplement
+  properties:
+    source_name: str
+
+supplement_disease_effectiveness:
+  represented_as: edge
+  label_in_input: SUPPLEMENT_DISEASE_EFFECTIVENESS
+  is_a: related to
+  source: Supplement
+  target: Disease
+  properties:
+    source_name: str
+    effectiveness_rating: str
+    source_description: str
+
+supplement_adverse_reaction:
+  represented_as: edge
+  label_in_input: SUPPLEMENT_ADVERSE_REACTION
+  is_a: related to
+  source: Supplement
+  target: Symptom
+  properties:
+    source_name: str
+
+supplement_gene_association:
+  represented_as: edge
+  label_in_input: SUPPLEMENT_GENE_ASSOCIATION
+  is_a: related to
+  source: Supplement
+  target: Gene
+  properties:
+    semrep_predicates: str
+    proposal_relation_families: str
+    evidence_count: int
+    sample_pubmed_ids: str
+    sample_sentences: str
+    confidence_max: float
+    target_roles: str
+    sample_study_names: str
+    object_compounds: str
+    experiment_types: str
+    overall_effects: str
+    measurement_types: str
+    measurement_values: str
+    measurement_units: str
+    source_name: str
+    supplement_mapping_method: str
+    mapping_method: str
+
+supplement_chemical_association:
+  represented_as: edge
+  label_in_input: SUPPLEMENT_CHEMICAL_ASSOCIATION
+  is_a: related to
+  source: Supplement
+  target: Chemical
+  properties:
+    evidence_count: int
+    sample_pubmed_ids: str
+    sample_study_names: str
+    experiment_types: str
+    overall_effects: str
+    measurement_types: str
+    measurement_values: str
+    measurement_units: str
+    precipitant_compounds: str
+    object_metabolites: str
+    source_name: str
+    supplement_mapping_method: str
+    chemical_mapping_method: str
+
+supplement_organism_association:
+  represented_as: edge
+  label_in_input: SUPPLEMENT_ORGANISM_ASSOCIATION
+  is_a: related to
+  source: Supplement
+  target: Organism
+  properties:
+    semrep_predicates: str
+    proposal_relation_families: str
+    evidence_count: int
+    sample_pubmed_ids: str
+    sample_sentences: str
+    confidence_max: float
+    source_name: str
+    mapping_method: str
+
+supplement_physiology_association:
+  represented_as: edge
+  label_in_input: SUPPLEMENT_PHYSIOLOGY_ASSOCIATION
+  is_a: related to
+  source: Supplement
+  target: Physiology
+  properties:
+    semrep_predicates: str
+    proposal_relation_families: str
+    evidence_count: int
+    sample_pubmed_ids: str
+    sample_sentences: str
+    confidence_max: float
+    source_name: str
+    mapping_method: str
+
+psychological_intervention_is_a:
+  represented_as: edge
+  label_in_input: PSYCHOLOGICAL_INTERVENTION_IS_A
+  is_a: related to
+  source: PsychologicalIntervention
+  target: PsychologicalIntervention
+  properties:
+    source_name: str
+    evidence_type: str
+
+psychological_intervention_disease_association:
+  represented_as: edge
+  label_in_input: PSYCHOLOGICAL_INTERVENTION_DISEASE_ASSOCIATION
+  is_a: related to
+  source: PsychologicalIntervention
+  target: Disease
+  properties:
+    semmed_predicates: str
+    evidence_count: int
+    edge_weight_sum: int
+    edge_weight_max: int
+    source_name: str
+    mapping_method: str
+
+psychological_intervention_physiology_association:
+  represented_as: edge
+  label_in_input: PSYCHOLOGICAL_INTERVENTION_PHYSIOLOGY_ASSOCIATION
+  is_a: related to
+  source: PsychologicalIntervention
+  target: Physiology
+  properties:
+    semmed_predicates: str
+    evidence_count: int
+    edge_weight_sum: int
+    edge_weight_max: int
+    source_name: str
+    mapping_method: str

@@ -1,0 +1,52 @@
+Data and documentation licence
+==============================
+
+Copyright 2026 The CIH-KG authors.
+
+WHAT THIS FILE COVERS
+---------------------
+
+The following are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0):
+
+  * the documentation in this repository (README files, docs/),
+  * the schema and mapping tables authored by this project,
+  * the evaluation result files and derived statistics produced by this
+    project's own scripts.
+
+  Licence deed  : https://creativecommons.org/licenses/by/4.0/
+  Legal code    : https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribute as: "CIH-KG (Han et al.), CC BY 4.0."
+
+
+WHAT THIS FILE DOES *NOT* COVER
+-------------------------------
+
+1. SOURCE CODE. All Python code in this repository is licensed separately under
+   the Apache License, Version 2.0. See LICENSE.
+
+2. THIRD-PARTY DATA. The tables under data/redistributable/ are DERIVED FROM
+   external sources and remain subject to those sources' own licences, which are
+   not superseded by this file. Attribution requirements for each are listed in
+   NOTICE. In particular:
+
+     FoodOn         CC BY 4.0
+     ChEBI          CC BY 4.0
+     NCBI Taxonomy  public domain, subject to NCBI/NLM policies
+     HGNC           CC0 1.0 (attribution requested)
+     MeSH           public domain, subject to NLM policies
+
+   Redistributing that slice requires complying with those upstream terms.
+
+3. THE FULL CIH-KG v1.0 GRAPH. It is not distributed in this repository under any
+   licence. Most of its source layers carry restricted, conditional, or
+   unresolved redistribution terms. See NOTICE and sources/ACQUISITION.md.
+
+
+NO WARRANTY
+-----------
+
+The material is provided "as is", without warranties or conditions of any kind.
+It supports graph completion and hypothesis generation; it does not establish
+causal mechanisms or clinical efficacy, and it is not medical advice.

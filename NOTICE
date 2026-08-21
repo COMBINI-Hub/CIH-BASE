@@ -1,0 +1,153 @@
+CIH-KG public release
+=====================
+
+Copyright 2026 The CIH-KG authors.
+
+Code is licensed under the Apache License, Version 2.0 (see LICENSE).
+Documentation and this project's own derived data are licensed under CC BY 4.0
+(see LICENSE-DATA). Third-party data retains its own terms, recorded below and,
+authoritatively, in the LICENSE.md file inside each layer directory.
+
+This repository contains (a) original code written by the CIH-KG authors,
+(b) derived data organised as per-source layers under data/layers/, and
+(c) documentation. Each carries different terms.
+
+IMPORTANT: the licence covering this project's code and documentation does NOT
+extend to any third-party data layer. The graph is distributed as separate layers
+precisely because those layers' licences cannot lawfully be merged into one.
+
+
+THIRD-PARTY DATA INCLUDED, BY LAYER
+-----------------------------------
+
+  data/layers/hgnc                HGNC gene nomenclature
+    Licence : CC0 1.0 Universal (attribution requested)
+    Terms   : https://creativecommons.org/publicdomain/zero/1.0/
+    Cite    : Seal RL et al. Nucleic Acids Research 2026;54:D1098-D1107.
+
+  data/layers/chebi               ChEBI chemical entities
+    Licence : CC BY 4.0
+    Terms   : https://creativecommons.org/licenses/by/4.0/
+    Cite    : Hastings J et al. Nucleic Acids Research 2016;44:D1214-D1219.
+
+  data/layers/ncbi_taxonomy       NCBI Taxonomy organisms
+    Licence : Public domain, subject to NCBI/NLM data policies
+    Terms   : https://www.ncbi.nlm.nih.gov/home/about/policies/
+    Cite    : Schoch CL et al. Database 2020;2020:baaa062.
+
+  data/layers/foodon              FoodOn food concepts and composition
+    Licence : CC BY 4.0
+    Terms   : https://creativecommons.org/licenses/by/4.0/
+    Cite    : Dooley DM et al. npj Science of Food 2018;2:23.
+
+  data/layers/mesh                MeSH psychological-intervention vocabulary
+    Licence : Public domain, subject to NLM data policies
+    Terms   : https://www.nlm.nih.gov/databases/download/terms_and_conditions.html
+    Cite    : Lipscomb CE. Bull Med Libr Assoc 2000;88:265-266.
+
+  data/layers/ontology_hierarchy  Combined FoodOn / ChEBI / NCBI Taxonomy hierarchy
+    Licence : CC BY 4.0 (FoodOn, ChEBI); public domain (NCBI Taxonomy)
+    Cite    : Attribute all three upstream ontologies.
+
+  data/layers/kampodb             KampoDB Kampo medicine
+    Licence : CC BY-SA 4.0  ***SHARE-ALIKE***
+    Terms   : https://creativecommons.org/licenses/by-sa/4.0/
+    Cite    : Sawada R et al. Scientific Reports 2018;8:11216.
+    NOTE    : Any redistributed derivative of this layer must itself be
+              CC BY-SA 4.0. It cannot be merged into a non-commercial
+              distribution.
+
+  data/layers/ctd                 CTD chemical-gene-disease evidence
+    Licence : Custom CTD terms  ***RESEARCH AND EDUCATIONAL USE ONLY***
+    Terms   : http://ctdbase.org/about/legal.jsp
+    Cite    : Davis AP et al. Nucleic Acids Research 2025;53:D1328-D1334.
+    NOTE    : Obligations beyond attribution. Publications must cite CTD.
+              Online applications must hyperlink back to the applicable CTD
+              data pages. You must notify CTD describing your use, and give
+              CTD periodic access to your publication for quality control.
+              Commercial use requires prior written permission from MDI
+              Biological Laboratory and NC State University.
+
+  data/layers/idisk_products      iDISK 2.0 supplement products and ingredients
+    Licence : Mixed upstream - NIH DSLD (public domain) and Health Canada
+              LNHPD/NHP
+    Terms   : https://github.com/houyurain/iDISK2.0
+    Cite    : Hou Y, Bishop JR, Liu H, Zhang R. JMIR 2025;27:e67677.
+    NOTE    : The iDISK 2.0 repository licence (Apache-2.0) covers its CODE,
+              not the integrated source data. Only the DSLD- and NHP-derived
+              product and ingredient content is included; the MSKCC-derived
+              safety layer is withheld.
+
+  data/layers/gmrepo              GMRepo microbe-disease associations
+    Licence : CC BY-NC 3.0  ***NON-COMMERCIAL***
+    Terms   : https://creativecommons.org/licenses/by-nc/3.0/
+    Cite    : Liu C et al. Nucleic Acids Research 2026;54:D734-D742.
+    NOTE    : Terms taken from the GMrepo v2 data-availability statement. The
+              v3 paper, matching the snapshot used here, does not restate a
+              licence, so v2 terms are applied as the conservative reading.
+
+  data/layers/disbiome            Disbiome microbe-disease associations
+    Licence : CC BY 4.0, subject to a MedDRA caveat
+    Terms   : https://creativecommons.org/licenses/by/4.0/
+    Cite    : Janssens Y et al. BMC Microbiology 2018;18:50.
+    NOTE    : The Disease nodes in this layer carry MedDRA-coded identifiers
+              and MedDRA-style terms. MedDRA content is governed by a separate
+              MSSO subscription agreement that Disbiome's CC BY licence does
+              not override. Review before onward redistribution.
+
+  data/layers/drugbank            DrugBank chemical-gene targets
+    Licence : CC BY-NC 4.0  ***NON-COMMERCIAL***
+    Terms   : https://creativecommons.org/licenses/by-nc/4.0/
+    Cite    : Wishart DS et al. Nucleic Acids Research 2018;46:D1074-D1082.
+    NOTE    : DrugBank states that use or redistribution of its content
+              requires a licence and proper citation.
+
+
+THIRD-PARTY DATA *NOT* INCLUDED
+-------------------------------
+
+These layers contribute to CIH-KG v1.0 but are not distributed here. Obtain them
+under their own terms; see data/layers/_withheld/ and sources/ACQUISITION.md.
+
+  SuppKG        No data licence stated upstream; the article licence is not a
+                data licence. Author permission would release it.
+  AcuKG         No licence of any kind stated upstream, so default copyright
+                applies. Author permission would release it.
+  iDISK safety  Derived from MSKCC About Herbs content, which is not openly
+                licensed.
+  NaPDI         No repository-level licence; terms are set per contributing
+                study.
+  SemMedDB      Requires a UMLS Metathesaurus Licence and must not appear in
+                any public archive of this project.
+
+
+IDENTIFIER VOCABULARIES WITH SEPARATE TERMS
+-------------------------------------------
+
+Some nodes carry identifiers whose governing terms are independent of, and
+additional to, the licence of the layer that contributes them:
+
+  MedDRA        273 Disease nodes in the disbiome layer. MSSO subscription
+                agreement.
+  SNOMED CT     176 Anatomy nodes, in the withheld acukg layer. SNOMED
+                International affiliate licence.
+  UMLS CUI      1,701 nodes, in the withheld suppkg layer. UMLS Metathesaurus
+                Licence.
+
+Obtaining redistribution permission for a source module is therefore necessary
+but not always sufficient. See docs/KNOWN_ISSUES.md.
+
+
+SOFTWARE DEPENDENCIES
+---------------------
+
+Third-party Python packages used by the code in this repository are declared in
+the requirements documentation and retain their own licences. They are not
+vendored here.
+
+
+NO ENDORSEMENT
+--------------
+
+Naming a source records provenance and attribution. It does not imply that the
+source's maintainers endorse, reviewed, or are affiliated with CIH-KG.

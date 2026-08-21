@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+
+# Output of scripts/assemble_graph.py
+assembled/
+
+# Local build/scratch
+*.log
+.DS_Store

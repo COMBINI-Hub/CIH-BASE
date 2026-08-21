@@ -1,0 +1,18 @@
+# Default: normalise to LF everywhere, matching the project convention.
+* text=auto eol=lf
+
+# Layer data files are regenerated wholesale by scripts/build_layered_release.py,
+# so each rebuild would otherwise store a full new blob in history. Track them
+# with Git LFS. No individual file currently exceeds GitHub's 100 MB hard limit
+# (the largest is ~33 MB), so this is about history size, not a size ceiling.
+data/layers/**/*.tsv filter=lfs diff=lfs merge=lfs -text
+
+# Keep everything else as normal git objects, including the small JSON manifest
+# and every markdown/licence file, so they stay diffable and reviewable.
+
+# Normalise line endings for text we do track directly.
+*.py   text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+*.csv  text eol=lf
+*.yaml text eol=lf

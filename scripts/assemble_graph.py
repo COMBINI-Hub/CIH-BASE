@@ -1,0 +1,134 @@
+# -*- coding: utf-8 -*-
+"""Join the CIH-KG layers you hold into a single node and edge table.
+
+CIH-KG is distributed as one directory per source layer, because the layers carry
+mutually incompatible licences (see data/layers/README.md). This script joins
+whichever layers are present into a working graph.
+
+It reports honestly on what is missing: layers you do not have, and edges left
+dangling because an endpoint lives in a layer you do not have.
+
+Usage:
+    py -3.11 scripts/assemble_graph.py --layers data/layers --out assembled/
+
+    # keep edges whose endpoints are missing (default is to drop them)
+    py -3.11 scripts/assemble_graph.py --layers data/layers --out assembled/ --keep-dangling
+
+    # restrict to layers you are entitled to redistribute commercially, say
+    py -3.11 scripts/assemble_graph.py --layers data/layers --out assembled/ \
+        --exclude gmrepo drugbank
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import os
+import sys
+from collections import Counter
+
+csv.field_size_limit(10 ** 7)
+
+NODE_COLUMNS = ["id", "name", "category", "node_type", "source"]
+EDGE_COLUMNS = ["subject", "predicate", "relation", "object", "source", "pubmed_ids"]
+
+
+def read_tsv(path):
+    with open(path, encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh, delimiter="\t"))
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--layers", required=True, help="directory produced by build_layered_release.py")
+    ap.add_argument("--out", required=True, help="output directory")
+    ap.add_argument("--exclude", nargs="*", default=[], help="layer keys to leave out")
+    ap.add_argument("--keep-dangling", action="store_true",
+                    help="keep edges whose endpoints are absent (default: drop)")
+    args = ap.parse_args()
+
+    index_path = os.path.join(args.layers, "_index.json")
+    index = json.load(open(index_path, encoding="utf-8")) if os.path.exists(index_path) else None
+
+    excluded = set(args.exclude)
+    nodes, edges = {}, []
+    present, missing, skipped = [], [], []
+
+    declared = [l["key"] for l in index["layers"]] if index else sorted(
+        d for d in os.listdir(args.layers)
+        if os.path.isdir(os.path.join(args.layers, d)) and not d.startswith("_"))
+
+    for key in declared:
+        if key in excluded:
+            skipped.append(key)
+            continue
+        d = os.path.join(args.layers, key)
+        npath, epath = os.path.join(d, "nodes.tsv"), os.path.join(d, "edges.tsv")
+        if not os.path.isdir(d) or not (os.path.exists(npath) or os.path.exists(epath)):
+            missing.append(key)
+            continue
+        n = e = 0
+        if os.path.exists(npath):
+            for row in read_tsv(npath):
+                nodes[row["id"]] = row
+                n += 1
+        if os.path.exists(epath):
+            for row in read_tsv(epath):
+                edges.append(row)
+                e += 1
+        present.append((key, n, e))
+
+    # resolve endpoints
+    kept, dangling = [], Counter()
+    for row in edges:
+        ok = row["subject"] in nodes and row["object"] in nodes
+        if ok or args.keep_dangling:
+            kept.append(row)
+        if not ok:
+            dangling[row["source"]] += 1
+
+    os.makedirs(args.out, exist_ok=True)
+    npath = os.path.join(args.out, "cih_kg_nodes.tsv")
+    epath = os.path.join(args.out, "cih_kg_edges.tsv")
+    with open(npath, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=NODE_COLUMNS, delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        for row in nodes.values():
+            w.writerow({k: row.get(k, "") for k in NODE_COLUMNS})
+    with open(epath, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=EDGE_COLUMNS, delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        for row in kept:
+            w.writerow({k: row.get(k, "") for k in EDGE_COLUMNS})
+
+    # ------------------------------------------------------------- report
+    print("layers assembled:")
+    for key, n, e in present:
+        print("  %-20s %7s nodes  %7s edges" % (key, f"{n:,}", f"{e:,}"))
+    if skipped:
+        print("\nexcluded by request: %s" % ", ".join(skipped))
+    if missing:
+        print("\nlayers NOT present (see data/layers/_withheld/ for how to obtain):")
+        for key in missing:
+            print("  %s" % key)
+
+    print("\nassembled: %s nodes, %s edges" % (f"{len(nodes):,}", f"{len(kept):,}"))
+    if dangling:
+        total = sum(dangling.values())
+        verb = "kept" if args.keep_dangling else "dropped"
+        print("\n%s edges %s because an endpoint is missing:" % (f"{total:,}", verb))
+        for src, n in dangling.most_common():
+            print("  %-28s %s" % (src, f"{n:,}"))
+        print("\nThis is expected when a layer is withheld: its nodes are absent, so edges\n"
+              "from other layers that point at them cannot resolve.")
+
+    full_edges = index["totals"]["included_edges"] + index["totals"]["withheld_edges"] if index else None
+    if full_edges:
+        print("\ncoverage: %.2f%% of the complete v1.0 graph (%s of %s edges)"
+              % (100.0 * len(kept) / full_edges, f"{len(kept):,}", f"{full_edges:,}"))
+    print("\nwrote -> %s" % os.path.abspath(args.out))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

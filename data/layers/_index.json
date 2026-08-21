@@ -1,0 +1,197 @@
+{
+  "layers": [
+    {
+      "key": "hgnc",
+      "title": "HGNC gene nomenclature",
+      "status": "include",
+      "licence": "CC0 1.0 Universal (attribution requested)",
+      "nodes": 22165,
+      "edges": 0,
+      "files": {
+        "nodes.tsv": "64f5b433681ddb04f0750026c5939a4f72e2e69fec6271f914f12b314b49d10a"
+      }
+    },
+    {
+      "key": "chebi",
+      "title": "ChEBI chemical entities",
+      "status": "include",
+      "licence": "CC BY 4.0",
+      "nodes": 3148,
+      "edges": 0,
+      "files": {
+        "nodes.tsv": "87bc121772f2a0c99f5f47c34de64120596adcbc592bda0a058bb75f14fd50c0"
+      }
+    },
+    {
+      "key": "ncbi_taxonomy",
+      "title": "NCBI Taxonomy organisms",
+      "status": "include",
+      "licence": "Public domain (NCBI/NLM data policies)",
+      "nodes": 2315,
+      "edges": 0,
+      "files": {
+        "nodes.tsv": "ee151647b66a63941d5583a616d07dfc98f7c984396a38b4b3f496d458f93050"
+      }
+    },
+    {
+      "key": "foodon",
+      "title": "FoodOn food concepts and composition",
+      "status": "include",
+      "licence": "CC BY 4.0",
+      "nodes": 96,
+      "edges": 96,
+      "files": {
+        "nodes.tsv": "a43950a56f4a3eebd6c695f7950348f4c4a41c8a313dd667f4ade960477ac30d",
+        "edges.tsv": "c0dd3dbdd3795aaf651521a0424047b3b59c5e260c7e91354932bccb687e2ac5"
+      }
+    },
+    {
+      "key": "mesh",
+      "title": "MeSH psychological-intervention vocabulary",
+      "status": "include",
+      "licence": "Public domain (NLM data policies)",
+      "nodes": 47,
+      "edges": 57,
+      "files": {
+        "nodes.tsv": "f42461a9e6a879a5b6a1d8c245222e3b314af816001b57d8e42a30ea6c7597d6",
+        "edges.tsv": "7490a95db04894d5184c3370f0d76c88742948f14602fa063d2c293ec46aed6b"
+      }
+    },
+    {
+      "key": "ontology_hierarchy",
+      "title": "Combined FoodOn/ChEBI/NCBI Taxonomy hierarchy",
+      "status": "include",
+      "licence": "CC BY 4.0 (FoodOn, ChEBI); public domain (NCBI Taxonomy)",
+      "nodes": 0,
+      "edges": 1364,
+      "files": {
+        "edges.tsv": "df2db8751139a170fcf2185e96b01cb240700016a27940826cb750dcc743ccbd"
+      }
+    },
+    {
+      "key": "kampodb",
+      "title": "KampoDB Kampo medicine",
+      "status": "include",
+      "licence": "CC BY-SA 4.0 -- SHARE-ALIKE",
+      "nodes": 1440,
+      "edges": 375246,
+      "files": {
+        "nodes.tsv": "721844d152e1888bcbf66a34383e935305603bf6d29905f557e53854c71064a5",
+        "edges.tsv": "6b05000eaa848b0629a4e4325c50f03ce46446ca773a828ebf731179cf368328"
+      }
+    },
+    {
+      "key": "ctd",
+      "title": "CTD chemical-gene-disease evidence",
+      "status": "include",
+      "licence": "Custom CTD terms -- research and educational use only",
+      "nodes": 0,
+      "edges": 210386,
+      "files": {
+        "edges.tsv": "36137b4b427e2a2b5dc7a9b92330d063d8c31ae46cfb09243d84557624c968a4"
+      }
+    },
+    {
+      "key": "idisk_products",
+      "title": "iDISK 2.0 supplement products and ingredients",
+      "status": "include",
+      "licence": "Mixed upstream: NIH DSLD (public domain) and Health Canada LNHPD/NHP",
+      "nodes": 76781,
+      "edges": 317062,
+      "files": {
+        "nodes.tsv": "5726407f5f2870c1e02dd6fdf1340a0c99de57203f0f91066d9019d9c72c8ef6",
+        "edges.tsv": "dd1b121dad92dc5840bea25e53218a2d5d63a29ec0c570419d6577251e211b46"
+      }
+    },
+    {
+      "key": "gmrepo",
+      "title": "GMRepo microbe-disease associations",
+      "status": "include",
+      "licence": "CC BY-NC 3.0 -- NON-COMMERCIAL",
+      "nodes": 142,
+      "edges": 13770,
+      "files": {
+        "nodes.tsv": "be8603c3379d4b675f38ea1345e04da94bf2c6a40c169a35620df1afb1ba86ed",
+        "edges.tsv": "e61242683b6dae30cf637871bbddc607ea1ec4c31111200d1e9934720f7a4ab3"
+      }
+    },
+    {
+      "key": "disbiome",
+      "title": "Disbiome microbe-disease associations",
+      "status": "include",
+      "licence": "CC BY 4.0 (see MedDRA caveat)",
+      "nodes": 273,
+      "edges": 10717,
+      "files": {
+        "nodes.tsv": "b260742003db8fbad7be8c3b97a5c6b37439c6d582f61426a8efa93c345a5189",
+        "edges.tsv": "416aba03b2ead0dfc372cfbfd46497f9c04d419dc6f6330e275e85c10022e127"
+      }
+    },
+    {
+      "key": "drugbank",
+      "title": "DrugBank chemical-gene targets",
+      "status": "include",
+      "licence": "CC BY-NC 4.0 -- NON-COMMERCIAL",
+      "nodes": 0,
+      "edges": 6377,
+      "files": {
+        "edges.tsv": "c2de513a58d1c25c48e2cd71ad7f1f55989f9a26fe2ab6dce36a3b7b4d29bfce"
+      }
+    },
+    {
+      "key": "suppkg",
+      "title": "SuppKG literature-mined supplement associations",
+      "status": "withhold",
+      "licence": "No data licence recorded",
+      "nodes": 3406,
+      "edges": 17850
+    },
+    {
+      "key": "acukg",
+      "title": "AcuKG acupuncture",
+      "status": "withhold",
+      "licence": "No data licence recorded",
+      "nodes": 1451,
+      "edges": 8257
+    },
+    {
+      "key": "idisk_safety",
+      "title": "iDISK 2.0 supplement safety evidence",
+      "status": "withhold",
+      "licence": "MSKCC About Herbs -- not openly licensed",
+      "nodes": 596,
+      "edges": 2169
+    },
+    {
+      "key": "napdi",
+      "title": "NaPDI natural product interactions",
+      "status": "withhold",
+      "licence": "Per contributing study; no repository-level licence",
+      "nodes": 80,
+      "edges": 310
+    },
+    {
+      "key": "semmeddb",
+      "title": "SemMedDB psychological-intervention evidence",
+      "status": "withhold",
+      "licence": "UMLS Metathesaurus License",
+      "nodes": 0,
+      "edges": 128
+    }
+  ],
+  "policy": "per-source layers, each under its own licence",
+  "totals": {
+    "included_nodes": 106407,
+    "included_edges": 935075,
+    "withheld_nodes": 5533,
+    "withheld_edges": 28714
+  },
+  "inputs": {
+    "nodes_tsv": {
+      "sha256": "ce8f4a36fba6834572c146654c933e5fea9a2f5626e92ce215e54e362b32de58"
+    },
+    "edges_tsv": {
+      "sha256": "a148a84df88e58aa75030e700e683f53e1ada0c9dec6d21c1bb91b834c285224"
+    }
+  }
+}
