@@ -146,34 +146,43 @@ LAYERS = [
 
     # ------------------------------------------------------------- withheld
     dict(key="suppkg", title="SuppKG literature-mined supplement associations",
-         status="withhold", licence="No data licence recorded",
+         status="include",
+         licence="Shared with the permission of the SuppKG authors; upstream licence pending",
          terms="https://github.com/zhang-informatics/SemRep_DS",
          home="https://github.com/zhang-informatics/SemRep_DS",
          cite="Schutte D et al. J Biomed Inform 2022;131:104120.",
-         reason=("PERMISSION INDICATED, LICENCE PENDING. The upstream repository carries no "
-                 "LICENSE file, so as of this release no redistribution right has been "
-                 "formally granted and the layer is held back. The SuppKG authors have "
-                 "confirmed the resource may be shared and open-sourced, and are selecting "
-                 "an appropriate licence. This layer will ship once that licence is in "
-                 "place upstream."),
-         howto=("Download SuppKG v1 (`supp_kg.json.tar.bz2`) from the repository above. "
-                "Do NOT use `suppkg_v2.edgelist.tar.bz2`: v2 dropped PMIDs and confidence "
-                "scores and produces a different, provenance-poorer layer."),
+         note=("The upstream repository does not yet carry a LICENSE file. The SuppKG "
+               "authors have confirmed that the resource may be shared and open-sourced and "
+               "are selecting an appropriate licence; this layer is redistributed on that "
+               "basis. Check the upstream repository for the published licence before "
+               "redistributing this layer onward.\n\n"
+               "EMBEDDED THIRD-PARTY VOCABULARY: 1,701 nodes in this layer carry UMLS "
+               "Concept Unique Identifiers together with UMLS preferred terms (1,571 "
+               "Physiology, 130 Supplement). That vocabulary content belongs to the NLM and "
+               "is governed by the UMLS Metathesaurus Licence, which the SuppKG authors "
+               "cannot license on the NLM's behalf. A further 1,705 Supplement nodes carry "
+               "iDISK identifiers. If you need to redistribute this layer, consider shipping "
+               "the identifiers without the UMLS preferred labels, or hold a UMLS licence."),
          node_sources=["SuppKG"], edge_sources=["SuppKG"]),
-    dict(key="acukg", title="AcuKG acupuncture", status="withhold",
-         licence="No data licence recorded",
+    dict(key="acukg", title="AcuKG acupuncture", status="include",
+         licence="Shared with the permission of the AcuKG authors; upstream licence pending",
          terms="https://github.com/yimingli99/AcuKG-Knowledge-graph-for-medical-acupuncture",
          home="https://github.com/yimingli99/AcuKG-Knowledge-graph-for-medical-acupuncture",
          cite="Li Y et al. JAMIA 2026;33(2):359-370.",
-         reason=("PERMISSION INDICATED, LICENCE PENDING. The upstream repository carries no "
-                 "LICENSE file, so as of this release no redistribution right has been "
-                 "formally granted and the layer is held back. The AcuKG authors have "
-                 "confirmed the resource may be shared and open-sourced, and are selecting "
-                 "an appropriate licence. This layer will ship once that licence is in "
-                 "place upstream."),
-         howto=("Clone the repository at commit "
-                "b1bd9bac8f83303b0a060cb00dd88f236a4db2c5 (2025-10-27), not HEAD: later "
-                "commits re-added files that this snapshot does not contain."),
+         note=("The upstream repository does not yet carry a LICENSE file. The AcuKG authors "
+               "have confirmed that the resource may be shared and open-sourced and are "
+               "selecting an appropriate licence; this layer is redistributed on that basis. "
+               "Check the upstream repository for the published licence before "
+               "redistributing this layer onward. The snapshot used here corresponds to "
+               "upstream commit b1bd9bac8f83303b0a060cb00dd88f236a4db2c5 (2025-10-27); "
+               "later commits re-added files this snapshot does not contain.\n\n"
+               "EMBEDDED THIRD-PARTY VOCABULARY: 176 Anatomy nodes in this layer carry "
+               "SNOMED CT concept identifiers together with SNOMED CT terms. That vocabulary "
+               "content is governed by a SNOMED International affiliate licence, required in "
+               "many jurisdictions, which the AcuKG authors cannot license on SNOMED "
+               "International's behalf. If you need to redistribute this layer, consider "
+               "shipping the identifiers without the SNOMED preferred labels, or confirm "
+               "your affiliate status."),
          node_sources=["AcuKG"], edge_sources=["AcuKG"]),
     dict(key="idisk_safety", title="iDISK 2.0 supplement safety evidence",
          status="withhold", licence="MSKCC About Herbs -- not openly licensed",

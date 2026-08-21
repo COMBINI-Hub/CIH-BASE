@@ -141,18 +141,26 @@
     {
       "key": "suppkg",
       "title": "SuppKG literature-mined supplement associations",
-      "status": "withhold",
-      "licence": "No data licence recorded",
+      "status": "include",
+      "licence": "Shared with the permission of the SuppKG authors; upstream licence pending",
       "nodes": 3406,
-      "edges": 17850
+      "edges": 17850,
+      "files": {
+        "nodes.tsv": "97e4272c66047138527f2f5d27d580b5c693f08317fc8cd91c09254619873814",
+        "edges.tsv": "fc83fc65017a59a9b39af3500463d6af56511ea04e59b57c4ff8b6bd38101c4f"
+      }
     },
     {
       "key": "acukg",
       "title": "AcuKG acupuncture",
-      "status": "withhold",
-      "licence": "No data licence recorded",
+      "status": "include",
+      "licence": "Shared with the permission of the AcuKG authors; upstream licence pending",
       "nodes": 1451,
-      "edges": 8257
+      "edges": 8257,
+      "files": {
+        "nodes.tsv": "3d04ed04eb578512d6c9cc10cf1d2a852d32a64ea0289a1cf40cbe6cf4343428",
+        "edges.tsv": "5263b1fef05d95995ec3f205e47c8200e87f7e5fdf771eb364199debb44ac553"
+      }
     },
     {
       "key": "idisk_safety",
@@ -181,10 +189,10 @@
   ],
   "policy": "per-source layers, each under its own licence",
   "totals": {
-    "included_nodes": 106407,
-    "included_edges": 935075,
-    "withheld_nodes": 5533,
-    "withheld_edges": 28714
+    "included_nodes": 111264,
+    "included_edges": 961182,
+    "withheld_nodes": 676,
+    "withheld_edges": 2607
   },
   "inputs": {
     "nodes_tsv": {

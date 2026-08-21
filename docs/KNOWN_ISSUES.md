@@ -138,22 +138,38 @@ would be **necessary but not sufficient** for the affected nodes, because the id
 vocabulary imposes a second, separate condition. The Disbiome row is the clearest case —
 the module is CC BY, yet the nodes it contributes are MedDRA-coded.
 
-**Current effect on this repository.** Two of the three are moot: the SNOMED CT nodes travel
-with the `acukg` layer and the UMLS CUI nodes with the `suppkg` layer, both of which are
-**withheld** for lack of an upstream data licence, so neither is shipped.
+**Current effect on this repository.** All three are live, because all three carrying layers
+are shipped: `disbiome` (MedDRA), `suppkg` (UMLS CUI), and `acukg` (SNOMED CT). This is a
+deliberate judgement call, and a reader may reasonably disagree with it.
 
-The MedDRA case is the exception and is a deliberate judgement call. The `disbiome` layer
-**is** shipped, because Disbiome itself is CC BY 4.0, and its 273 MedDRA-coded Disease nodes
-travel with it. Reasonable people could withhold that layer instead. If you or your
-institution prefer that reading, exclude it at assembly time:
+The reasoning is that each layer's *own* licence permits redistribution — Disbiome is
+CC BY 4.0, and the SuppKG and AcuKG authors have confirmed their resources may be shared —
+but that permission does not extend to the third-party vocabulary embedded in the node
+labels, which those parties do not own. What is shipped is therefore defensible for the
+associations themselves and uncertain for the identifier labels.
 
-```bash
-python scripts/assemble_graph.py --layers data/layers --out assembled --exclude disbiome
-```
+Two practical mitigations:
 
-or set the layer's `status` to `withhold` in `scripts/build_layered_release.py` and
-regenerate. The caveat is stated in `data/layers/disbiome/LICENSE.md`, in
-`data/layers/README.md`, and in `NOTICE`.
+1. **Exclude a layer at assembly time** if you or your institution prefer the stricter
+   reading:
+
+   ```bash
+   python scripts/assemble_graph.py --layers data/layers --out assembled \
+       --exclude disbiome suppkg acukg
+   ```
+
+   or set the layer's `status` to `withhold` in `scripts/build_layered_release.py` and
+   regenerate.
+
+2. **Ship identifiers without the encumbered labels.** The CUI, SCTID, and MedDRA codes act
+   as references, whereas the preferred terms are the licensed editorial content. Dropping
+   the `name` column for those specific nodes, and letting users who hold the relevant
+   licence repopulate it locally, removes most of the exposure while keeping the graph
+   joinable. This overlaps with issue 1: re-minting those nodes under unencumbered
+   namespaces would resolve both at once.
+
+The caveat is stated in each affected layer's `LICENSE.md`, in `data/layers/README.md`, and
+in `NOTICE`.
 
 **Status.** Recorded for the authors' source-by-source redistribution review. Any future
 decision to include an AcuKG-, SuppKG-, or Disbiome-derived layer must clear the

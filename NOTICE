@@ -103,16 +103,35 @@ THIRD-PARTY DATA INCLUDED, BY LAYER
               requires a licence and proper citation.
 
 
+  data/layers/suppkg              SuppKG literature-mined supplement associations
+    Licence : Shared with the authors' permission; upstream licence pending
+    Terms   : https://github.com/zhang-informatics/SemRep_DS
+    Cite    : Schutte D et al. J Biomed Inform 2022;131:104120.
+    NOTE    : The upstream repository does not yet carry a LICENSE file. The
+              authors have confirmed the resource may be shared and open-sourced
+              and are selecting a licence. Check upstream for the published
+              licence before redistributing this layer onward. This layer also
+              embeds 1,701 nodes carrying UMLS CUIs and UMLS preferred terms,
+              which are NLM content under the UMLS Metathesaurus Licence and are
+              not the SuppKG authors' to license.
+
+  data/layers/acukg               AcuKG acupuncture
+    Licence : Shared with the authors' permission; upstream licence pending
+    Terms   : https://github.com/yimingli99/AcuKG-Knowledge-graph-for-medical-acupuncture
+    Cite    : Li Y et al. JAMIA 2026;33(2):359-370.
+    NOTE    : As for SuppKG, no upstream LICENSE file yet; shipped on the
+              authors' confirmation while a licence is selected. This layer also
+              embeds 176 Anatomy nodes carrying SNOMED CT codes and terms, which
+              require a SNOMED International affiliate licence in many
+              jurisdictions and are not the AcuKG authors' to license.
+
+
 THIRD-PARTY DATA *NOT* INCLUDED
 -------------------------------
 
 These layers contribute to CIH-KG v1.0 but are not distributed here. Obtain them
 under their own terms; see data/layers/_withheld/ and sources/ACQUISITION.md.
 
-  SuppKG        No data licence stated upstream; the article licence is not a
-                data licence. Author permission would release it.
-  AcuKG         No licence of any kind stated upstream, so default copyright
-                applies. Author permission would release it.
   iDISK safety  Derived from MSKCC About Herbs content, which is not openly
                 licensed.
   NaPDI         No repository-level licence; terms are set per contributing
@@ -129,10 +148,9 @@ additional to, the licence of the layer that contributes them:
 
   MedDRA        273 Disease nodes in the disbiome layer. MSSO subscription
                 agreement.
-  SNOMED CT     176 Anatomy nodes, in the withheld acukg layer. SNOMED
-                International affiliate licence.
-  UMLS CUI      1,701 nodes, in the withheld suppkg layer. UMLS Metathesaurus
-                Licence.
+  SNOMED CT     176 Anatomy nodes in the acukg layer. SNOMED International
+                affiliate licence.
+  UMLS CUI      1,701 nodes in the suppkg layer. UMLS Metathesaurus Licence.
 
 Obtaining redistribution permission for a source module is therefore necessary
 but not always sufficient. See docs/KNOWN_ISSUES.md.

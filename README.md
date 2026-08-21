@@ -27,10 +27,10 @@ python scripts/assemble_graph.py --layers data/layers --out assembled
 
 | | Nodes | Edges | Share of edges |
 |---|---:|---:|---:|
-| Shipped here (12 layers) | 106,407 | 935,075 | **97.0 %** |
-| Withheld (5 layers) | 5,533 | 28,714 | 3.0 % |
+| Shipped here (14 layers) | 111,264 | 961,182 | **99.7 %** |
+| Withheld (3 layers) | 676 | 2,607 | 0.3 % |
 
-Assembling everything shipped yields **933,635 edges, 96.87 % of the complete graph**, with
+Assembling everything shipped yields **960,133 edges, 99.62 % of the complete graph**, with
 no permissions required. See [`data/layers/README.md`](data/layers/README.md) for the layer
 inventory and the conditions attached to each.
 
@@ -38,17 +38,12 @@ inventory and the conditions attached to each.
 
 | Layer | Edges | Reason |
 |---|---:|---|
-| `suppkg` | 17,850 | No data licence stated upstream |
-| `acukg` | 8,257 | No licence of any kind stated upstream |
 | `idisk_safety` | 2,169 | MSKCC About Herbs content is not openly licensed |
 | `napdi` | 310 | Terms set per contributing study |
 | `semmeddb` | 128 | UMLS Metathesaurus Licence; excluded from public archives |
 
-`suppkg` and `acukg` are blocked by the **absence** of a stated licence rather than by
-restrictive terms. Their authors have confirmed the resources may be shared and are
-selecting an appropriate licence; both layers will ship once that licence is in place
-upstream, taking coverage to 99.7 %. Each withheld layer ships a README under
-`data/layers/_withheld/` explaining its status and how to obtain it.
+Each ships a README under `data/layers/_withheld/` explaining its status and how to obtain
+it.
 
 ---
 
@@ -61,7 +56,7 @@ NOTICE                Upstream attributions and what is deliberately not include
 
 data/layers/          One directory per source layer, each with its own LICENSE.md
   _index.json         Machine-readable manifest with SHA-256 of every shipped file
-  _withheld/          How to obtain the five layers not shipped
+  _withheld/          How to obtain the three layers not shipped
 sources/              ACQUISITION.md: download route, terms, and snapshot for each source
 scripts/
   assemble_graph.py         Join the layers you hold into a working graph
@@ -114,6 +109,10 @@ attribution:
 - **`gmrepo`, `drugbank`** — non-commercial.
 - **`disbiome`** — CC BY, but its Disease nodes are MedDRA-coded and MedDRA is governed by a
   separate MSSO agreement.
+- **`suppkg`, `acukg`** — shared with their authors' permission while an upstream licence is
+  being selected. Both also embed third-party vocabulary their authors cannot license:
+  1,701 UMLS CUI nodes in `suppkg` and 176 SNOMED CT nodes in `acukg`. Check the upstream
+  repositories for the published licence before redistributing these layers onward.
 
 ## Rebuilding from source
 

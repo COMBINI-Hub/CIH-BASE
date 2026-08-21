@@ -1,11 +1,11 @@
 # Obtaining the restricted source layers
 
 Most of CIH-KG **is** distributed here, as per-source layers under `data/layers/` carrying
-97.0 % of the graph's edges. This document covers the two cases that need you to go
+99.7 % of the graph's edges. This document covers the two cases that need you to go
 upstream:
 
-1. **Five layers are withheld** and must be obtained from their providers before you can
-   assemble them: SuppKG, AcuKG, the iDISK safety layer, NaPDI, and SemMedDB.
+1. **Three layers are withheld** and must be obtained from their providers before you can
+   assemble them: the iDISK safety layer, NaPDI, and SemMedDB.
 2. **Rebuilding any layer from scratch** requires the provider's own distribution, since
    this repository ships derived tables rather than raw source dumps.
 
@@ -194,7 +194,7 @@ so a rebuild today will not reproduce the paper's counts exactly.
 
 ## Sources already included in this repository
 
-Twelve of the seventeen layers ship in `data/layers/`, carrying 97.0 % of the graph's
+Fourteen of the seventeen layers ship in `data/layers/`, carrying 99.7 % of the graph's
 edges: the open reference layers (FoodOn, ChEBI, NCBI Taxonomy, HGNC, MeSH), and the
 conditionally-licensed evidence layers (KampoDB, CTD, iDISK products, GMRepo, Disbiome,
 DrugBank). Each ships with its own `LICENSE.md`; see `data/layers/README.md` for the

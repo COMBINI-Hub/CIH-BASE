@@ -8,8 +8,8 @@ and permits commercial use, while GMRepo and DrugBank are CC BY-NC, which forbid
 commercial use. **No single artifact can satisfy both**, so each layer ships under its own
 licence and you join the ones you are entitled to use.
 
-**12 of 17 layers ship here: 106,407 nodes and 935,075 edges, 97.0 % of the complete
-graph.** The remaining 5 layers are described under [`_withheld/`](_withheld/), with
+**14 of 17 layers ship here: 111,264 nodes and 961,182 edges, 99.7 % of the complete
+graph.** The remaining 3 layers are described under [`_withheld/`](_withheld/), with
 instructions for obtaining each.
 
 ## Assembling
@@ -25,7 +25,7 @@ python ../../scripts/assemble_graph.py --layers . --out ../../assembled \
 
 The assembler reports which layers were found, which are missing, and how many edges were
 dropped because an endpoint lives in a layer you do not have. Assembling everything shipped
-here yields **933,635 edges, 96.87 % of v1.0** (1,440 edges dangle into withheld layers).
+here yields **960,133 edges, 99.62 % of v1.0** (1,049 edges dangle into withheld layers).
 
 Each included layer directory contains `nodes.tsv` and/or `edges.tsv` in the release schema,
 plus a `LICENSE.md` stating its terms, attribution, and citation.
@@ -48,14 +48,16 @@ shipped file and of the two release tables they were cut from.
 | `gmrepo` | 142 | 13,770 | **CC BY-NC 3.0 (non-commercial)** |
 | `disbiome` | 273 | 10,717 | CC BY 4.0 (MedDRA caveat) |
 | `drugbank` | 0 | 6,377 | **CC BY-NC 4.0 (non-commercial)** |
+| `suppkg` | 3,406 | 17,850 | Author permission; upstream licence pending |
+| `acukg` | 1,451 | 8,257 | Author permission; upstream licence pending |
 
 Layers with **0 nodes** contribute only edges over entities defined in other layers, which
 is why assembly matters: `ctd` and `drugbank` are meaningless without `hgnc` and `chebi`.
 
 ## Conditions you must honour
 
-Read each layer's `LICENSE.md` before redistributing anything. Four carry obligations
-beyond attribution:
+Read each layer's `LICENSE.md` before redistributing anything. Six carry obligations beyond
+attribution:
 
 - **`kampodb` — share-alike.** A redistributed derivative of this layer must itself be
   CC BY-SA 4.0. It cannot be merged into a non-commercial distribution.
@@ -68,6 +70,15 @@ beyond attribution:
 - **`disbiome` — MedDRA caveat.** The source is CC BY, but the Disease nodes carry
   MedDRA-coded identifiers and terms. MedDRA is governed by a separate MSSO subscription
   agreement that the CC BY licence does not override. Review before redistributing.
+- **`suppkg`, `acukg` — permission-based, upstream licence pending.** Both are shipped with
+  their authors' confirmation that the resources may be shared and open-sourced, while an
+  appropriate licence is selected upstream. Check the upstream repositories for the
+  published licence before redistributing either layer onward. Both also embed vocabulary
+  their authors cannot license on the owner's behalf: `suppkg` carries 1,701 nodes with UMLS
+  CUIs and UMLS preferred terms (NLM, UMLS Metathesaurus Licence), and `acukg` carries 176
+  Anatomy nodes with SNOMED CT codes and terms (SNOMED International affiliate licence). If
+  you redistribute either layer, consider shipping those identifiers without the preferred
+  labels.
 
 For GMRepo, the terms shown are from the **v2** data-availability statement. The v3 paper,
 which matches the snapshot used here, does not restate a licence, so the v2 terms are
@@ -77,15 +88,11 @@ applied as the conservative reading.
 
 | Layer | Nodes | Edges | Why |
 |---|---:|---:|---|
-| `suppkg` | 3,406 | 17,850 | No data licence recorded upstream |
-| `acukg` | 1,451 | 8,257 | No licence of any kind upstream |
 | `idisk_safety` | 596 | 2,169 | MSKCC About Herbs content is not openly licensed |
 | `napdi` | 80 | 310 | Terms are set per contributing study |
 | `semmeddb` | 0 | 128 | UMLS Metathesaurus Licence; may not appear in a public archive |
 
-Together these are **3.0 % of edges**. Two of them, `suppkg` and `acukg`, are blocked by the
-*absence* of a stated licence rather than by restrictive terms, so written permission from
-their authors would release them. See each directory under
+Together these are **0.3 % of edges**. See each directory under
 [`_withheld/`](_withheld/) for the acquisition route, and
 [`../../sources/ACQUISITION.md`](../../sources/ACQUISITION.md) for full details.
 
