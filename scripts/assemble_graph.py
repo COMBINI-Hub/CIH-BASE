@@ -108,9 +108,9 @@ def main() -> int:
     if skipped:
         print("\nexcluded by request: %s" % ", ".join(skipped))
     if missing:
-        print("\nlayers NOT present (see data/layers/_withheld/ for how to obtain):")
+        print("\nlayers not present -- each directory has a README with download steps:")
         for key in missing:
-            print("  %s" % key)
+            print("  %-20s data/layers/%s/README.md" % (key, key))
 
     print("\nassembled: %s nodes, %s edges" % (f"{len(nodes):,}", f"{len(kept):,}"))
     if dangling:
@@ -119,10 +119,15 @@ def main() -> int:
         print("\n%s edges %s because an endpoint is missing:" % (f"{total:,}", verb))
         for src, n in dangling.most_common():
             print("  %-28s %s" % (src, f"{n:,}"))
-        print("\nThis is expected when a layer is withheld: its nodes are absent, so edges\n"
+        print("\nThis is expected when a layer is absent: its nodes are missing, so edges\n"
               "from other layers that point at them cannot resolve.")
 
-    full_edges = index["totals"]["included_edges"] + index["totals"]["withheld_edges"] if index else None
+    full_edges = None
+    if index and "totals" in index:
+        tot = index["totals"]
+        # the key was renamed from withheld_* to obtain_*; accept either
+        other = tot.get("obtain_edges", tot.get("withheld_edges", 0))
+        full_edges = tot.get("included_edges", 0) + other
     if full_edges:
         print("\ncoverage: %.2f%% of the complete v1.0 graph (%s of %s edges)"
               % (100.0 * len(kept) / full_edges, f"{len(kept):,}", f"{full_edges:,}"))

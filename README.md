@@ -34,16 +34,16 @@ Assembling everything shipped yields **960,133 edges, 99.62 % of the complete gr
 no permissions required. See [`data/layers/README.md`](data/layers/README.md) for the layer
 inventory and the conditions attached to each.
 
-### What is withheld, and why
+### Three layers you fetch yourself
 
-| Layer | Edges | Reason |
-|---|---:|---|
-| `idisk_safety` | 2,169 | MSKCC About Herbs content is not openly licensed |
-| `napdi` | 310 | Terms set per contributing study |
-| `semmeddb` | 128 | UMLS Metathesaurus Licence; excluded from public archives |
+| Layer | Edges | Why | Instructions |
+|---|---:|---|---|
+| `idisk_safety` | 2,169 | MSKCC About Herbs content is not openly licensed | [README](data/layers/idisk_safety/README.md) |
+| `napdi` | 310 | Terms set per contributing study | [README](data/layers/napdi/README.md) |
+| `semmeddb` | 128 | UMLS Metathesaurus Licence; excluded from public archives | [README](data/layers/semmeddb/README.md) |
 
-Each ships a README under `data/layers/_withheld/` explaining its status and how to obtain
-it.
+Each has its own directory under `data/layers/` holding a short README with the download
+route, the build command, and where to put the result.
 
 ---
 
@@ -54,9 +54,9 @@ LICENSE               Apache-2.0, covering this project's own source code
 LICENSE-DATA          CC BY 4.0, covering this project's documentation and derived data
 NOTICE                Upstream attributions and what is deliberately not included
 
-data/layers/          One directory per source layer, each with its own LICENSE.md
+data/layers/          One directory per source layer; shipped layers carry data and a
+                      LICENSE.md, the three you fetch yourself carry a README
   _index.json         Machine-readable manifest with SHA-256 of every shipped file
-  _withheld/          How to obtain the three layers not shipped
 sources/              ACQUISITION.md: download route, terms, and snapshot for each source
 scripts/
   assemble_graph.py         Join the layers you hold into a working graph

@@ -165,7 +165,7 @@
     {
       "key": "idisk_safety",
       "title": "iDISK 2.0 supplement safety evidence",
-      "status": "withhold",
+      "status": "obtain",
       "licence": "MSKCC About Herbs -- not openly licensed",
       "nodes": 596,
       "edges": 2169
@@ -173,7 +173,7 @@
     {
       "key": "napdi",
       "title": "NaPDI natural product interactions",
-      "status": "withhold",
+      "status": "obtain",
       "licence": "Per contributing study; no repository-level licence",
       "nodes": 80,
       "edges": 310
@@ -181,7 +181,7 @@
     {
       "key": "semmeddb",
       "title": "SemMedDB psychological-intervention evidence",
-      "status": "withhold",
+      "status": "obtain",
       "licence": "UMLS Metathesaurus License",
       "nodes": 0,
       "edges": 128
@@ -191,8 +191,8 @@
   "totals": {
     "included_nodes": 111264,
     "included_edges": 961182,
-    "withheld_nodes": 676,
-    "withheld_edges": 2607
+    "obtain_nodes": 676,
+    "obtain_edges": 2607
   },
   "inputs": {
     "nodes_tsv": {

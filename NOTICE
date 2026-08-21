@@ -130,7 +130,8 @@ THIRD-PARTY DATA *NOT* INCLUDED
 -------------------------------
 
 These layers contribute to CIH-KG v1.0 but are not distributed here. Obtain them
-under their own terms; see data/layers/_withheld/ and sources/ACQUISITION.md.
+under their own terms. Each has a directory under data/layers/ holding a short
+README with download and build steps; sources/ACQUISITION.md has the full detail.
 
   iDISK safety  Derived from MSKCC About Herbs content, which is not openly
                 licensed.

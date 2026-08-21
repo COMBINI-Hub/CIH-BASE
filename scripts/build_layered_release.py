@@ -10,8 +10,9 @@ is entitled to use.
 
 POLICY. Every layer declares an explicit status:
 
-  include   - redistributable; ships with its own LICENSE.md
-  withhold  - not redistributable today; ships a README explaining how to obtain it
+  include   - redistributable; ships nodes.tsv/edges.tsv and its own LICENSE.md
+  obtain    - not redistributable; ships a directory with a short README telling
+              the user where to download it and how to build it into place
 
 The source-token maps are exhaustive and fail closed: an unrecognised token aborts
 the build rather than defaulting into a shipped layer.
@@ -110,7 +111,7 @@ LAYERS = [
          note=("The iDISK 2.0 repository licence (Apache-2.0) covers its CODE, not the "
                "integrated source data. This layer carries only the DSLD- and NHP-derived "
                "product/ingredient content. The MSKCC-derived safety layer is withheld "
-               "separately (see _withheld/idisk_safety)."),
+               "separately; see the idisk_safety directory."),
          node_sources=["iDISK2.0"],
          node_types=["SupplementProduct", "Supplement"],
          edge_sources=["NHP", "DSLD", "NHP, DSLD"]),
@@ -184,38 +185,48 @@ LAYERS = [
                "shipping the identifiers without the SNOMED preferred labels, or confirm "
                "your affiliate status."),
          node_sources=["AcuKG"], edge_sources=["AcuKG"]),
+    # ------------------------------------------------- fetch these yourself
     dict(key="idisk_safety", title="iDISK 2.0 supplement safety evidence",
-         status="withhold", licence="MSKCC About Herbs -- not openly licensed",
+         status="obtain", licence="MSKCC About Herbs -- not openly licensed",
          terms="https://www.mskcc.org/cancer-care/diagnosis-treatment/symptom-management/integrative-medicine/herbs",
          home="https://github.com/houyurain/iDISK2.0",
          cite="Hou Y, Bishop JR, Liu H, Zhang R. JMIR 2025;27:e67677.",
-         reason=("The adverse-reaction and effectiveness edges derive from MSKCC About "
-                 "Herbs content, which is not openly licensed. The Symptom and iDISK "
-                 "Disease vocabularies these edges target are withheld with them."),
-         howto="Obtain iDISK 2.0 as described for the idisk_products layer.",
+         reason=("The adverse-reaction and effectiveness edges derive from MSKCC About Herbs "
+                 "content, which is not openly licensed."),
+         howto=("Download the iDISK 2.0 relation tables from the Google Drive folder linked "
+                "in the repository README (cloning alone is not enough); you need "
+                "`dsi_ss.csv` and `dsi_dis.csv`."),
+         script="extract_idisk2_subset.py",
          node_sources=["iDISK2.0"], node_types=["Symptom", "Disease"],
          edge_sources=["MSKCC"]),
-    dict(key="napdi", title="NaPDI natural product interactions", status="withhold",
+    dict(key="napdi", title="NaPDI natural product interactions", status="obtain",
          licence="Per contributing study; no repository-level licence",
          terms="https://repo.napdi.org/", home="https://repo.napdi.org/",
          cite="Tanna RS et al. Drug Metab Dispos 2020;48:1058-1064.",
-         reason=("The NaPDI repository states no licence and describes itself as a work in "
-                 "progress; terms are set per contributing study, so each included record "
-                 "would need individual review."),
-         howto=("Export from the repository browser. Note that repo.napdi.org and "
-                "napdicenter.org did not resolve on 2026-08-21; re-verify availability."),
+         reason=("The repository states no licence and describes itself as a work in "
+                 "progress; terms are set per contributing study."),
+         howto=("Browse Natural Products / Studies / Compounds at the repository and use the "
+                "CSV Download button. Note that repo.napdi.org and napdicenter.org did not "
+                "resolve on 2026-08-21, so check availability first; contact info@napdi.org "
+                "if they are still down."),
+         script="extract_napdi_subset.py",
          node_sources=["NAPDI", "(blank):NAPDI"], edge_sources=["NAPDI"]),
     dict(key="semmeddb", title="SemMedDB psychological-intervention evidence",
-         status="withhold", licence="UMLS Metathesaurus License",
+         status="obtain", licence="UMLS Metathesaurus License",
          terms="https://www.nlm.nih.gov/research/umls/license.html",
          home="https://lhncbc.nlm.nih.gov/ii/tools/SemRep_SemMedDB_SKR/SemMedDB_download.html",
          cite="Kilicoglu H et al. Bioinformatics 2012;28:3158-3160.",
-         reason=("SemMedDB is distributed only under a UMLS Metathesaurus Licence and its "
-                 "derived predications must not appear in a public archive."),
-         howto=("Create a UTS account at https://uts.nlm.nih.gov/uts/signup-login and "
-                "request the UMLS Metathesaurus Licence (individual, free, typically "
-                "approved in 3-5 business days). NOTE: a UMLS licence alone is not "
-                "sufficient to regenerate this layer -- see docs/REBUILD.md, known gap 1."),
+         reason=("SemMedDB is distributed only under a UMLS Metathesaurus Licence, which "
+                 "precludes public archiving of its derived predications."),
+         howto=("Create a UTS account at https://uts.nlm.nih.gov/uts/signup-login, then "
+                "request the UMLS Metathesaurus Licence (issued to individuals, free, "
+                "usually approved in 3-5 business days). The dumps are then downloadable "
+                "from the source page linked below."),
+         caveat=("A UMLS licence is necessary but NOT sufficient here. The extraction script "
+                 "starts from `mesh_therapy_neighborhoods.tsv`, a one-hop neighbourhood file "
+                 "supplied by a collaborator, and no script in this repository generates it. "
+                 "See docs/REBUILD.md, known gap 1."),
+         script="extract_psych_semmed_subset.py",
          node_sources=[], edge_sources=["SemMedDB_psych_subset"]),
 ]
 
@@ -282,30 +293,146 @@ def licence_text(layer) -> str:
     return "\n".join(out)
 
 
-def withheld_text(layer, n_nodes, n_edges) -> str:
-    out = ["# %s -- NOT INCLUDED" % layer["title"], ""]
-    out.append("This layer contributes **%s nodes** and **%s edges** to CIH-KG v1.0 "
-               "but is **not distributed here**." % (f"{n_nodes:,}", f"{n_edges:,}"))
+def layers_readme_text(rows, totals) -> str:
+    """Generate data/layers/README.md so its tables can never drift from the build.
+
+    `rows` is a list of (layer, n_nodes, n_edges) in declaration order.
+    """
+    inc = [r for r in rows if r[0]["status"] == "include"]
+    obt = [r for r in rows if r[0]["status"] == "obtain"]
+    tot_e = totals["included_edges"] + totals["obtain_edges"]
+    tot_n = totals["included_nodes"] + totals["obtain_nodes"]
+    pct = 100.0 * totals["included_edges"] / tot_e
+
+    o = []
+    o.append("# CIH-KG layers")
+    o.append("")
+    o.append("CIH-KG is distributed as **one directory per source layer**, not as a single file.")
+    o.append("")
+    o.append("That is not tidiness, it is a legal requirement. The source modules carry mutually")
+    o.append("incompatible terms: KampoDB is CC BY-SA 4.0, which requires derivatives to be")
+    o.append("CC BY-SA 4.0 and permits commercial use, while GMRepo and DrugBank are CC BY-NC,")
+    o.append("which forbids commercial use. **No single artifact can satisfy both**, so each layer")
+    o.append("ships under its own licence and you join the ones you are entitled to use.")
+    o.append("")
+    o.append("**%d of %d layers ship here: %s nodes and %s edges, %.1f %% of the complete graph.**"
+             % (len(inc), len(rows), f"{totals['included_nodes']:,}",
+                f"{totals['included_edges']:,}", pct))
+    o.append("The remaining %d each have their own directory holding a short README with download"
+             % len(obt))
+    o.append("and build steps instead of data.")
+    o.append("")
+    o.append("## Assembling")
+    o.append("")
+    o.append("```bash")
+    o.append("# join everything present")
+    o.append("python ../../scripts/assemble_graph.py --layers . --out ../../assembled")
+    o.append("")
+    o.append("# leave out the non-commercial layers, e.g. for a CC BY-SA-compatible build")
+    o.append("python ../../scripts/assemble_graph.py --layers . --out ../../assembled \\")
+    o.append("    --exclude gmrepo drugbank")
+    o.append("```")
+    o.append("")
+    o.append("The assembler reports which layers were found, which are missing, and how many edges")
+    o.append("were dropped because an endpoint lives in a layer you do not have.")
+    o.append("")
+    o.append("Each shipped layer directory contains `nodes.tsv` and/or `edges.tsv` in the release")
+    o.append("schema, plus a `LICENSE.md` stating its terms, attribution, and citation.")
+    o.append("[`_index.json`](_index.json) is the machine-readable manifest, including SHA-256 of")
+    o.append("every shipped file and of the two release tables they were cut from.")
+    o.append("")
+    o.append("## Shipped layers")
+    o.append("")
+    o.append("| Layer | Nodes | Edges | Licence |")
+    o.append("|---|---:|---:|---|")
+    for layer, n, e in inc:
+        o.append("| `%s` | %s | %s | %s |" % (layer["key"], f"{n:,}", f"{e:,}", layer["licence"]))
+    o.append("")
+    o.append("Layers with **0 nodes** contribute only edges over entities defined in other layers,")
+    o.append("which is why assembly matters: `ctd` and `drugbank` are meaningless without `hgnc`")
+    o.append("and `chebi`.")
+    o.append("")
+    o.append("## Conditions you must honour")
+    o.append("")
+    o.append("Read each layer's `LICENSE.md` before redistributing anything. These carry")
+    o.append("obligations beyond attribution:")
+    o.append("")
+    for layer, _, _ in inc:
+        if layer.get("note"):
+            first = layer["note"].split("\n\n")[0]
+            o.append("- **`%s`** — %s" % (layer["key"], first))
+    o.append("")
+    o.append("## Layers you fetch yourself")
+    o.append("")
+    o.append("These %d are not redistributable, so their directories hold a short README with"
+             % len(obt))
+    o.append("download and build steps instead of data. Together they are %.1f %% of edges."
+             % (100.0 * totals["obtain_edges"] / tot_e))
+    o.append("")
+    o.append("| Layer | Nodes | Edges | Why | Instructions |")
+    o.append("|---|---:|---:|---|---|")
+    for layer, n, e in obt:
+        o.append("| `%s` | %s | %s | %s | [README](%s/README.md) |"
+                 % (layer["key"], f"{n:,}", f"{e:,}",
+                    layer["reason"].rstrip("."), layer["key"]))
+    o.append("")
+    o.append("Each README gives the download route, the build command, and where to put the")
+    o.append("result. Drop `nodes.tsv` / `edges.tsv` into the layer's directory and")
+    o.append("`assemble_graph.py` picks it up automatically.")
+    o.append("[`../../sources/ACQUISITION.md`](../../sources/ACQUISITION.md) has the full")
+    o.append("per-source detail.")
+    o.append("")
+    o.append("## Not legal advice")
+    o.append("")
+    o.append("These are the terms this project recorded for each source, read from the providers'")
+    o.append("own statements. Exact upstream versions and retrieval dates were not captured")
+    o.append("consistently for v1.0, so confirm the terms against the specific snapshot before")
+    o.append("relying on them. Verify your own obligations before redistributing.")
+    o.append("")
+    o.append("<!-- Generated by scripts/build_layered_release.py. Do not edit by hand. -->")
+    o.append("")
+    return "\n".join(o)
+
+
+def obtain_text(layer, n_nodes, n_edges) -> str:
+    """Short, practical instructions for a layer the user must fetch themselves."""
+    out = ["# %s" % layer["title"], ""]
+    out.append("**This layer is not shipped. Fetch it yourself, then drop it in here.**")
     out.append("")
-    out.append("**Licence status:** %s" % layer["licence"])
+    out.append("It contributes %s nodes and %s edges to CIH-KG v1.0."
+               % (f"{n_nodes:,}", f"{n_edges:,}"))
     out.append("")
-    out.append("## Why it is withheld")
+    out.append("**Why it is not shipped:** %s" % layer["reason"])
     out.append("")
-    out.append(layer["reason"])
-    out.append("")
-    out.append("## How to obtain it")
+    out.append("## 1. Download")
     out.append("")
     out.append(layer["howto"])
     out.append("")
-    if layer.get("terms"):
-        out.append("Terms / source: <%s>" % layer["terms"])
+    out.append("Source: <%s>" % layer["home"])
+    out.append("")
+    out.append("## 2. Build the layer")
+    out.append("")
+    out.append("From the repository root:")
+    out.append("")
+    out.append("```bash")
+    out.append("python scripts/construction/%s" % layer["script"])
+    out.append("```")
+    out.append("")
+    out.append("## 3. Place the output here")
+    out.append("")
+    out.append("Put `nodes.tsv` and/or `edges.tsv` in this directory. "
+               "`scripts/assemble_graph.py` picks the layer up automatically on the next run.")
+    out.append("")
+    if layer.get("caveat"):
+        out.append("## Before you start")
         out.append("")
-    if layer.get("cite"):
-        out.append("Cite: %s" % layer["cite"])
+        out.append(layer["caveat"])
         out.append("")
-    out.append("Once obtained, rebuild this layer with the extraction script in "
-               "`scripts/construction/` and place the result here; "
-               "`scripts/assemble_graph.py` will pick it up automatically.")
+    out.append("---")
+    out.append("")
+    out.append("**Licence:** %s  " % layer["licence"])
+    out.append("**Terms:** <%s>  " % layer["terms"])
+    out.append("**Cite:** %s" % layer["cite"])
     out.append("")
     return "\n".join(out)
 
@@ -373,9 +500,9 @@ def main() -> int:
 
     # ---------------------------------------------------------------- write
     os.makedirs(args.out, exist_ok=True)
-    withheld_dir = os.path.join(args.out, "_withheld")
     index = {"layers": [], "policy": "per-source layers, each under its own licence"}
     inc_n = inc_e = wh_n = wh_e = 0
+    readme_rows = []
 
     for layer in LAYERS:
         key = layer["key"]
@@ -409,17 +536,24 @@ def main() -> int:
             entry["files"] = files
             inc_n += len(nrows); inc_e += len(erows)
         else:
-            d = os.path.join(withheld_dir, key)
+            # Layers the user fetches themselves still get a real directory, so the
+            # instructions sit exactly where the data will go.
+            d = os.path.join(args.out, key)
             os.makedirs(d, exist_ok=True)
             with open(os.path.join(d, "README.md"), "w", encoding="utf-8",
                       newline="\n") as fh:
-                fh.write(withheld_text(layer, len(nrows), len(erows)))
+                fh.write(obtain_text(layer, len(nrows), len(erows)))
             wh_n += len(nrows); wh_e += len(erows)
 
         index["layers"].append(entry)
+        readme_rows.append((layer, len(nrows), len(erows)))
 
-    index["totals"] = dict(included_nodes=inc_n, included_edges=inc_e,
-                           withheld_nodes=wh_n, withheld_edges=wh_e)
+    totals = dict(included_nodes=inc_n, included_edges=inc_e,
+                  obtain_nodes=wh_n, obtain_edges=wh_e)
+    index["totals"] = totals
+    with open(os.path.join(args.out, "README.md"), "w", encoding="utf-8",
+              newline="\n") as fh:
+        fh.write(layers_readme_text(readme_rows, totals))
     index["inputs"] = {
         "nodes_tsv": {"sha256": sha256(nodes_in)},
         "edges_tsv": {"sha256": sha256(edges_in)},
@@ -428,10 +562,10 @@ def main() -> int:
         json.dump(index, fh, indent=2, ensure_ascii=False)
 
     tot_e = inc_e + wh_e
-    print("layers included : %d" % sum(1 for l in LAYERS if l["status"] == "include"))
-    print("layers withheld : %d" % sum(1 for l in LAYERS if l["status"] == "withhold"))
-    print("nodes  included : %7d   withheld: %7d" % (inc_n, wh_n))
-    print("edges  included : %7d   withheld: %7d   (%.2f%% of %d shipped)"
+    print("layers shipped        : %d" % sum(1 for l in LAYERS if l["status"] == "include"))
+    print("layers to obtain      : %d" % sum(1 for l in LAYERS if l["status"] == "obtain"))
+    print("nodes  shipped        : %7d   to obtain: %7d" % (inc_n, wh_n))
+    print("edges  shipped        : %7d   to obtain: %7d   (%.2f%% of %d shipped)"
           % (inc_e, wh_e, 100.0 * inc_e / tot_e, tot_e))
     print("\nwrote ->", os.path.abspath(args.out))
     return 0
