@@ -3,7 +3,7 @@ CIH-KG public release
 
 Copyright 2026 The CIH-KG authors.
 
-Code is licensed under the Apache License, Version 2.0 (see LICENSE).
+Code is licensed under the MIT License (see LICENSE).
 Documentation and this project's own derived data are licensed under CC BY 4.0
 (see LICENSE-DATA). Third-party data retains its own terms, recorded below and,
 authoritatively, in the LICENSE.md file inside each layer directory.

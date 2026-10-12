@@ -41,12 +41,6 @@ REQUIRED_ARTIFACTS = {
     / "kge_eval"
     / "ctgov_mapping_review_sample_v3.tsv",
     "disbiome_intermediate": ROOT / "disbiome_edges.csv",
-    "provenance_spot_check": ROOT
-    / "kge_eval"
-    / "provenance_spot_check_v1.tsv",
-    "provenance_spot_check_report": ROOT
-    / "kge_eval"
-    / "PROVENANCE_SPOT_CHECK.md",
     "ctgov_benchmark": ROOT / "kge_eval" / "ctgov_benchmark_v3.json",
     "ctgov_results": ROOT / "kge_eval" / "ctgov_results_v3.json",
     "ctgov_embedding_checkpoint": ROOT / "kge_eval" / "rotate_entity_emb_v3.pt",
@@ -144,8 +138,8 @@ def load_integration_source_attribution(directory: Path):
                     if base == "Microbe_disease_association":
                         microbe_source_counts[source] += 1
     if (
-        edge_rows != 963_789
-        or source_native_rows != 962_329
+        edge_rows != 963_604
+        or source_native_rows != 962_144
         or rows_without_native_source != 1_460
     ):
         raise AssertionError(
@@ -167,9 +161,53 @@ def load_integration_source_attribution(directory: Path):
     }
 
 
+# Reference-layer nodes carry a blank `source` in the release table, so they are attributed
+# by the namespace of the identifier they were issued. Attributing them by node_type instead
+# silently folds KampoDB and NaPDI compound identifiers into ChEBI. Labels must match the
+# `source` column spelling exactly, or the two halves of a source land in separate buckets.
+BLANK_SOURCE_NAMESPACES = (
+    ("CHEBI_", "ChEBI"),
+    ("NCBITaxon_", "NCBI Taxonomy"),
+    ("FOODON_", "FoodOn"),
+    ("KAMPODB:", "KampoDB"),
+    ("NAPDI:", "NAPDI"),
+)
+
+EXPECTED_NODE_SOURCE_COUNTS = {
+    "iDISK2.0": 77_377,
+    "HGNC": 22_165,
+    "SuppKG": 3_406,
+    "ChEBI": 3_148,
+    "NCBI Taxonomy": 2_315,
+    "AcuKG": 1_451,
+    "KampoDB": 1_440,
+    "Disbiome": 273,
+    "GMrepo_v3": 142,
+    "FoodOn": 96,
+    "NAPDI": 80,
+}
+
+
+def attribute_node_source(row):
+    """Return the source that issued this node's identifier."""
+    source = row["source"].strip()
+    if source:
+        return source
+    node_id = row["id"]
+    for marker, label in BLANK_SOURCE_NAMESPACES:
+        if marker in node_id:
+            return label
+    raise AssertionError(
+        f"Release node {node_id!r} has a blank source and an unrecognized identifier "
+        "namespace; add it to BLANK_SOURCE_NAMESPACES rather than letting it fall into "
+        "another source's count."
+    )
+
+
 def load_release_nodes(path: Path):
     node_ids = set()
     type_counts = Counter()
+    source_counts = Counter()
     blank_names = 0
     with path.open(encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle, delimiter="\t"):
@@ -178,11 +216,17 @@ def load_release_nodes(path: Path):
                 raise AssertionError(f"Duplicate release node identifier: {node_id}")
             node_ids.add(node_id)
             type_counts[row["node_type"]] += 1
+            source_counts[attribute_node_source(row)] += 1
             if not row["name"].strip():
                 blank_names += 1
     if blank_names:
         raise AssertionError(f"{blank_names} release nodes have an empty name")
-    return node_ids, type_counts
+    if dict(source_counts) != EXPECTED_NODE_SOURCE_COUNTS:
+        raise AssertionError(
+            "Release node source attribution does not reconcile: "
+            f"{dict(source_counts.most_common())}"
+        )
+    return node_ids, type_counts, source_counts
 
 
 def load_release_edges(path: Path, node_ids):
@@ -244,102 +288,9 @@ def load_evaluation_triples(path: Path):
     return triples
 
 
-def validate_provenance_spot_check(
-    path: Path, release_edges_path: Path, disbiome_intermediate_path: Path
+def validate_disbiome_export_correction(
+    release_edges_path: Path, disbiome_intermediate_path: Path
 ):
-    hash_fields = (
-        "subject",
-        "predicate",
-        "relation",
-        "object",
-        "source",
-        "pubmed_ids",
-    )
-    quotas = {
-        "SuppKG_disease": 3,
-        "SuppKG_gene": 3,
-        "SuppKG_physiology": 3,
-        "SuppKG_organism": 1,
-        "CTD_chemical_gene": 5,
-        "CTD_chemical_disease": 5,
-    }
-    expected_classes = Counter(
-        {
-            "no_blatant_mismatch": 12,
-            "blatant_mismatch": 4,
-            "unresolved_suspect": 4,
-        }
-    )
-    with path.open(encoding="utf-8", newline="") as handle:
-        rows = list(csv.DictReader(handle, delimiter="\t"))
-    required_columns = {
-        "sample_index",
-        "stratum",
-        "deterministic_order_hash",
-        "classification",
-        *hash_fields,
-    }
-    missing_columns = required_columns - set(rows[0] if rows else ())
-    if missing_columns:
-        raise AssertionError(
-            f"Provenance spot check is missing columns: {sorted(missing_columns)}"
-        )
-    if len(rows) != sum(quotas.values()):
-        raise AssertionError(
-            f"Provenance spot check has {len(rows)} rows, expected {sum(quotas.values())}"
-        )
-    indices = [int(row["sample_index"]) for row in rows]
-    if indices != list(range(1, len(rows) + 1)):
-        raise AssertionError("Provenance spot-check indices are not contiguous")
-    stratum_counts = Counter(row["stratum"] for row in rows)
-    if stratum_counts != Counter(quotas):
-        raise AssertionError(
-            f"Provenance spot-check strata do not reconcile: {stratum_counts}"
-        )
-    classification_counts = Counter(row["classification"] for row in rows)
-    if classification_counts != expected_classes:
-        raise AssertionError(
-            "Provenance spot-check classifications do not reconcile: "
-            f"{classification_counts}"
-        )
-
-    sampled_hashes = {}
-    sampled_exact_rows = Counter()
-    distinct_pmids = set()
-    for row in rows:
-        payload = "\t".join(row[field] for field in hash_fields).encode("utf-8")
-        computed_hash = hashlib.sha256(payload).hexdigest()
-        if computed_hash != row["deterministic_order_hash"]:
-            raise AssertionError(
-                "Provenance ordering hash does not reconcile for sample "
-                f"{row['sample_index']}"
-            )
-        sampled_hashes.setdefault(row["stratum"], []).append(computed_hash)
-        sampled_exact_rows[tuple(row[field] for field in hash_fields)] += 1
-        for pmid in row["pubmed_ids"].split("|"):
-            if not re.fullmatch(r"\d+", pmid):
-                raise AssertionError(
-                    f"Malformed PMID in provenance sample {row['sample_index']}: {pmid}"
-                )
-            distinct_pmids.add(pmid)
-    if len(distinct_pmids) != 34:
-        raise AssertionError(
-            f"Provenance spot check has {len(distinct_pmids)} distinct PMIDs, expected 34"
-        )
-
-    relation_to_stratum = {
-        ("SuppKG", "Supplement_disease_association"): "SuppKG_disease",
-        ("SuppKG", "Supplement_gene_association"): "SuppKG_gene",
-        ("SuppKG", "Supplement_physiology_association"): "SuppKG_physiology",
-        ("SuppKG", "Supplement_organism_association"): "SuppKG_organism",
-        ("CTD_chem_gene_ixns", "Chemical_gene_association"): "CTD_chemical_gene",
-        (
-            "CTD_curated_chemicals_diseases",
-            "Chemical_disease_association",
-        ): "CTD_chemical_disease",
-    }
-    eligible_hashes = {stratum: [] for stratum in quotas}
-    release_sample_matches = Counter()
     release_disbiome_source_rows = 0
     release_microbe_disease_rows = 0
     release_microbe_disease_gmrepo_rows = 0
@@ -351,32 +302,7 @@ def validate_provenance_spot_check(
                 release_microbe_disease_rows += 1
                 if row["source"] == "GMRepo":
                     release_microbe_disease_gmrepo_rows += 1
-            if not row["pubmed_ids"].strip():
-                continue
-            stratum = relation_to_stratum.get((row["source"], row["relation"]))
-            if stratum is None:
-                continue
-            exact_row = tuple(row[field] for field in hash_fields)
-            payload = "\t".join(exact_row).encode("utf-8")
-            eligible_hashes[stratum].append(hashlib.sha256(payload).hexdigest())
-            if exact_row in sampled_exact_rows:
-                release_sample_matches[exact_row] += 1
-    missing_release_rows = [
-        exact_row
-        for exact_row in sampled_exact_rows
-        if release_sample_matches[exact_row] < sampled_exact_rows[exact_row]
-    ]
-    if missing_release_rows:
-        raise AssertionError(
-            "Provenance spot-check rows are absent from the frozen release: "
-            f"{missing_release_rows[:3]}"
-        )
-    for stratum, quota in quotas.items():
-        expected_hashes = sorted(eligible_hashes[stratum])[:quota]
-        if sampled_hashes[stratum] != expected_hashes:
-            raise AssertionError(
-                f"Deterministic provenance selection does not reconcile for {stratum}"
-            )
+
     # The v1.0 export-schema field-name mismatch was corrected: the exporter now
     # accepts both 'source'/'pmid' and 'source_name'/'sample_pubmed_ids'. The
     # microbe-disease relation must therefore carry its true per-row attribution
@@ -409,10 +335,6 @@ def validate_provenance_spot_check(
             f"rows_with_pmid={disbiome_rows_with_pmid}"
         )
     return {
-        "sample_rows": len(rows),
-        "distinct_pmids": len(distinct_pmids),
-        "stratum_counts": dict(stratum_counts),
-        "classification_counts": dict(classification_counts),
         "known_release_metadata_limitation": {
             "release_rows_labelled_source_disbiome": release_disbiome_source_rows,
             "release_microbe_disease_rows": release_microbe_disease_rows,
@@ -764,7 +686,7 @@ def main():
     if missing:
         raise FileNotFoundError(f"Required artifacts are missing: {missing}")
 
-    node_ids, node_type_counts = load_release_nodes(
+    node_ids, node_type_counts, node_source_counts = load_release_nodes(
         REQUIRED_ARTIFACTS["release_nodes"]
     )
     integration_source_attribution = load_integration_source_attribution(
@@ -793,8 +715,7 @@ def main():
         REQUIRED_ARTIFACTS["ctgov_benchmark"],
         evaluation_triples,
     )
-    provenance_spot_check = validate_provenance_spot_check(
-        REQUIRED_ARTIFACTS["provenance_spot_check"],
+    disbiome_export = validate_disbiome_export_correction(
         REQUIRED_ARTIFACTS["release_edges"],
         REQUIRED_ARTIFACTS["disbiome_intermediate"],
     )
@@ -868,6 +789,7 @@ def main():
             "dangling_endpoint_count": 0,
             "blank_node_name_count": 0,
             "node_type_counts": dict(node_type_counts.most_common()),
+            "release_node_source_counts": dict(node_source_counts.most_common()),
             "relationship_type_counts": dict(relation_counts.most_common()),
             "release_source_counts": dict(source_counts.most_common()),
             "release_rows_with_nonblank_pubmed_ids": nonblank_pubmed_rows,
@@ -885,7 +807,7 @@ def main():
             "mapping_policy": ctgov["_meta"]["mapping_policy"],
             "pair_semantics": ctgov["_meta"]["pair_semantics"],
         },
-        "provenance_spot_check": provenance_spot_check,
+        "disbiome_export_correction": disbiome_export,
         "result_metadata": result_metadata,
         "runtime": {
             "python": platform.python_version(),
@@ -903,8 +825,6 @@ def main():
             "ctgov_nct_ids_unique_and_well_formed": True,
             "ctgov_held_out_pairs_absent_as_direct_graph_edges": True,
             "ctgov_mapping_catalog_hash_reconciles": True,
-            "provenance_spot_check_rows_match_release": True,
-            "provenance_spot_check_hashes_and_selection_reconcile": True,
             "disbiome_export_metadata_limitation_reconciles": True,
             "recorded_input_hashes_reconcile": True,
         },

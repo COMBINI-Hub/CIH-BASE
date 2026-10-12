@@ -28,8 +28,6 @@ FILES = {
     "extract_napdi_subset.py": "extract_napdi_subset.py",
     "fetch_kampodb_snapshot.py": "fetch_kampodb_snapshot.py",
     "extract_kampodb_subset.py": "extract_kampodb_subset.py",
-    "extract_psych_intervention_subset.py": "extract_psych_intervention_subset.py",
-    "extract_psych_semmed_subset.py": "extract_psych_semmed_subset.py",
     "extract_idisk2_subset.py": "extract_idisk2_subset.py",
     "extract_ncbi_subset.py": "extract_ncbi_subset.py",
     "extract_hgnc_subset.py": "extract_hgnc_subset.py",

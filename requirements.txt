@@ -1,10 +1,2 @@
-# Minimal: assemble the shipped layers and inspect the graph.
-#
-#   pip install -r requirements.txt
-#   python scripts/assemble_graph.py --layers data/layers --out assembled
-#   python scripts/utility/load_cih_kg.py --data-dir assembled
-#
-# scripts/assemble_graph.py itself needs only the standard library; these two
-# are for the loader and its example queries.
 pandas>=1.5
 networkx>=2.8

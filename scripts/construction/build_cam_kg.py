@@ -8,7 +8,7 @@ from biocypher import BioCypher
 # Configuration
 OUTPUT_DIR = "biocypher-out"
 PRUNE_INTERNAL_ISA_ONLY_NODES = True
-ALWAYS_KEEP_NODE_LABELS = {"Acupoint", "PsychologicalIntervention"}
+ALWAYS_KEEP_NODE_LABELS = {"Acupoint"}
 
 
 def optional_float(value):
@@ -211,7 +211,6 @@ def simplify_node_labels(output_dir):
         "SupplementProduct": "SupplementProduct",
         "Symptom": "Symptom",
         "Physiology": "Physiology",
-        "PsychologicalIntervention": "PsychologicalIntervention",
     }
 
     for base_name, canonical_label in label_map.items():
@@ -657,24 +656,6 @@ def get_cam_nodes():
                 },
             ))
 
-    # PsychologicalIntervention (MeSH/UMLS canonical seed layer)
-    if pd.io.common.file_exists("psych_intervention_nodes.csv"):
-        df_psych = pd.read_csv("psych_intervention_nodes.csv", dtype=str, keep_default_na=False)
-        for _, row in df_psych.iterrows():
-            nodes.append((
-                clean_text(row.get("id", "")),
-                "PsychologicalIntervention",
-                {
-                    "name": clean_text(row.get("label", "")),
-                    "mesh_id": clean_text(row.get("mesh_id", "")),
-                    "umls_cui": clean_text(row.get("umls_cui", "")),
-                    "intervention_category": clean_text(row.get("intervention_category", "")),
-                    "mesh_tree_numbers": clean_text(row.get("mesh_tree_numbers", "")),
-                    "terms": clean_text(row.get("terms", "")),
-                    "source": clean_text(row.get("source", "")),
-                    "source_url": clean_text(row.get("source_url", "")),
-                },
-            ))
             
     return nodes
 
@@ -1364,79 +1345,8 @@ def get_cam_edges():
                 properties,
             ))
 
-    # Psychological/mind-body intervention controlled-vocabulary hierarchy
-    if pd.io.common.file_exists("psych_intervention_edges.csv"):
-        df_psych_edges = pd.read_csv("psych_intervention_edges.csv", dtype=str, keep_default_na=False)
-        for index, row in df_psych_edges.iterrows():
-            relationship = clean_text(row.get("relationship", "")).lower()
-            if relationship != "psychological_intervention_is_a":
-                continue
 
-            properties = {
-                "source_name": clean_text(row.get("source_name", "")),
-                "evidence_type": clean_text(row.get("evidence_type", "")),
-            }
 
-            edge_id = f"PSYCH_INTERVENTION_EDGE_{index + 1}"
-            edges.append((
-                edge_id,
-                clean_text(row.get("source", "")),
-                clean_text(row.get("target", "")),
-                "PSYCHOLOGICAL_INTERVENTION_IS_A",
-                properties,
-            ))
-
-    # Psychological intervention -> disease literature-mined evidence
-    if pd.io.common.file_exists("psych_intervention_disease_edges.csv"):
-        df_psych_disease = pd.read_csv("psych_intervention_disease_edges.csv", dtype=str, keep_default_na=False)
-        for index, row in df_psych_disease.iterrows():
-            relationship = clean_text(row.get("relationship", "")).lower()
-            if relationship != "psychological_intervention_disease_association":
-                continue
-
-            properties = {
-                "semmed_predicates": clean_text(row.get("semmed_predicates", "")),
-                "evidence_count": optional_int(row.get("evidence_count")),
-                "edge_weight_sum": optional_int(row.get("edge_weight_sum")),
-                "edge_weight_max": optional_int(row.get("edge_weight_max")),
-                "source_name": clean_text(row.get("source_name", "")),
-                "mapping_method": clean_text(row.get("mapping_method", "")),
-            }
-
-            edge_id = f"PSYCH_DISEASE_EDGE_{index + 1}"
-            edges.append((
-                edge_id,
-                clean_text(row.get("source", "")),
-                clean_text(row.get("target", "")),
-                "PSYCHOLOGICAL_INTERVENTION_DISEASE_ASSOCIATION",
-                properties,
-            ))
-
-    # Psychological intervention -> physiology literature-mined evidence
-    if pd.io.common.file_exists("psych_intervention_physiology_edges.csv"):
-        df_psych_physiology = pd.read_csv("psych_intervention_physiology_edges.csv", dtype=str, keep_default_na=False)
-        for index, row in df_psych_physiology.iterrows():
-            relationship = clean_text(row.get("relationship", "")).lower()
-            if relationship != "psychological_intervention_physiology_association":
-                continue
-
-            properties = {
-                "semmed_predicates": clean_text(row.get("semmed_predicates", "")),
-                "evidence_count": optional_int(row.get("evidence_count")),
-                "edge_weight_sum": optional_int(row.get("edge_weight_sum")),
-                "edge_weight_max": optional_int(row.get("edge_weight_max")),
-                "source_name": clean_text(row.get("source_name", "")),
-                "mapping_method": clean_text(row.get("mapping_method", "")),
-            }
-
-            edge_id = f"PSYCH_PHYS_EDGE_{index + 1}"
-            edges.append((
-                edge_id,
-                clean_text(row.get("source", "")),
-                clean_text(row.get("target", "")),
-                "PSYCHOLOGICAL_INTERVENTION_PHYSIOLOGY_ASSOCIATION",
-                properties,
-            ))
             
     return edges
 

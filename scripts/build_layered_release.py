@@ -67,12 +67,6 @@ LAYERS = [
          home="https://foodon.org/",
          cite="Dooley DM et al. npj Science of Food 2018;2:23.",
          node_sources=["(blank):FOODON"], edge_sources=["FoodOn"]),
-    dict(key="mesh", title="MeSH psychological-intervention vocabulary", status="include",
-         licence="Public domain (NLM data policies)",
-         terms="https://www.nlm.nih.gov/databases/download/terms_and_conditions.html",
-         home="https://www.nlm.nih.gov/mesh/",
-         cite="Lipscomb CE. Bull Med Libr Assoc 2000;88:265-266.",
-         node_sources=["MeSH_2026_seed"], edge_sources=["MeSH_2026_seed"]),
     dict(key="ontology_hierarchy", title="Combined FoodOn/ChEBI/NCBI Taxonomy hierarchy",
          status="include", licence="CC BY 4.0 (FoodOn, ChEBI); public domain (NCBI Taxonomy)",
          terms="See the foodon, chebi, and ncbi_taxonomy layers",
@@ -211,23 +205,6 @@ LAYERS = [
                 "if they are still down."),
          script="extract_napdi_subset.py",
          node_sources=["NAPDI", "(blank):NAPDI"], edge_sources=["NAPDI"]),
-    dict(key="semmeddb", title="SemMedDB psychological-intervention evidence",
-         status="obtain", licence="UMLS Metathesaurus License",
-         terms="https://www.nlm.nih.gov/research/umls/license.html",
-         home="https://lhncbc.nlm.nih.gov/ii/tools/SemRep_SemMedDB_SKR/SemMedDB_download.html",
-         cite="Kilicoglu H et al. Bioinformatics 2012;28:3158-3160.",
-         reason=("SemMedDB is distributed only under a UMLS Metathesaurus Licence, which "
-                 "precludes public archiving of its derived predications."),
-         howto=("Create a UTS account at https://uts.nlm.nih.gov/uts/signup-login, then "
-                "request the UMLS Metathesaurus Licence (issued to individuals, free, "
-                "usually approved in 3-5 business days). The dumps are then downloadable "
-                "from the source page linked below."),
-         caveat=("A UMLS licence is necessary but NOT sufficient here. The extraction script "
-                 "starts from `mesh_therapy_neighborhoods.tsv`, a one-hop neighbourhood file "
-                 "supplied by a collaborator, and no script in this repository generates it. "
-                 "See docs/REBUILD.md, known gap 1."),
-         script="extract_psych_semmed_subset.py",
-         node_sources=[], edge_sources=["SemMedDB_psych_subset"]),
 ]
 
 
@@ -243,6 +220,18 @@ def id_namespace(node_id: str) -> str:
     if node_id.startswith("http"):
         return node_id.rstrip("/").split("/")[-1].split("_")[0]
     return node_id.split(":")[0]
+
+
+# What each evidence tier asserts; the tier itself is written by build_cih_kg_v1.py.
+TIER_DESCRIPTIONS = [
+    ("curated", "asserted by a curated database, trial registry record, or expert review "
+                "(CTD, DrugBank, GMRepo, Disbiome, AcuKG, NaPDI, and iDISK 2.0 safety records)"),
+    ("literature_mined", "extracted automatically from article text (SuppKG)"),
+    ("predicted", "computationally predicted rather than observed (KampoDB gene targets)"),
+    ("composition", "what a product, formula, or crude drug contains, as its source declares it "
+                    "(iDISK 2.0 products, KampoDB composition)"),
+    ("ontology", "subclass and taxonomic structure asserted by FoodOn, ChEBI, and NCBI Taxonomy"),
+]
 
 
 def build_maps():
@@ -328,9 +317,13 @@ def layers_readme_text(rows, totals) -> str:
     o.append("# join everything present")
     o.append("python ../../scripts/assemble_graph.py --layers . --out ../../assembled")
     o.append("")
-    o.append("# leave out the non-commercial layers, e.g. for a CC BY-SA-compatible build")
+    o.append("# leave out the layers whose terms restrict commercial use")
     o.append("python ../../scripts/assemble_graph.py --layers . --out ../../assembled \\")
-    o.append("    --exclude gmrepo drugbank")
+    o.append("    --exclude gmrepo drugbank ctd")
+    o.append("")
+    o.append("# keep only curated, composition, and ontology edges")
+    o.append("python ../../scripts/assemble_graph.py --layers . --out ../../assembled \\")
+    o.append("    --exclude-tier literature_mined predicted")
     o.append("```")
     o.append("")
     o.append("The assembler reports which layers were found, which are missing, and how many edges")
@@ -340,6 +333,21 @@ def layers_readme_text(rows, totals) -> str:
     o.append("schema, plus a `LICENSE.md` stating its terms, attribution, and citation.")
     o.append("[`_index.json`](_index.json) is the machine-readable manifest, including SHA-256 of")
     o.append("every shipped file and of the two release tables they were cut from.")
+    o.append("")
+    tiers = totals.get("evidence_tiers", {})
+    o.append("## Evidence tiers")
+    o.append("")
+    o.append("Every edge carries an `evidence_tier` naming the kind of claim its source makes, so")
+    o.append("literature-mined and predicted assertions can be kept or set aside as a group:")
+    o.append("")
+    o.append("| Tier | Edges | What it asserts |")
+    o.append("|---|---:|---|")
+    for tier, text in TIER_DESCRIPTIONS:
+        o.append("| `%s` | %s | %s |" % (tier, f"{tiers.get(tier, 0):,}", text))
+    o.append("")
+    o.append("Counts cover the complete graph, including the layers you fetch yourself.")
+    o.append("`--exclude-tier` drops a tier from every layer at assembly time; each layer's")
+    o.append("tier counts are in [`_index.json`](_index.json).")
     o.append("")
     o.append("## Shipped layers")
     o.append("")
@@ -502,6 +510,7 @@ def main() -> int:
     os.makedirs(args.out, exist_ok=True)
     index = {"layers": [], "policy": "per-source layers, each under its own licence"}
     inc_n = inc_e = wh_n = wh_e = 0
+    tier_totals = Counter()
     readme_rows = []
 
     for layer in LAYERS:
@@ -509,6 +518,9 @@ def main() -> int:
         nrows, erows = layer_nodes.get(key, []), layer_edges.get(key, [])
         entry = dict(key=key, title=layer["title"], status=layer["status"],
                      licence=layer["licence"], nodes=len(nrows), edges=len(erows))
+        layer_tiers = Counter(r.get("evidence_tier", "") for r in erows)
+        entry["evidence_tiers"] = dict(layer_tiers.most_common())
+        tier_totals.update(layer_tiers)
 
         if layer["status"] == "include":
             d = os.path.join(args.out, key)
@@ -549,7 +561,8 @@ def main() -> int:
         readme_rows.append((layer, len(nrows), len(erows)))
 
     totals = dict(included_nodes=inc_n, included_edges=inc_e,
-                  obtain_nodes=wh_n, obtain_edges=wh_e)
+                  obtain_nodes=wh_n, obtain_edges=wh_e,
+                  evidence_tiers=dict(tier_totals.most_common()))
     index["totals"] = totals
     with open(os.path.join(args.out, "README.md"), "w", encoding="utf-8",
               newline="\n") as fh:

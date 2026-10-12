@@ -14,9 +14,17 @@ Usage:
     # keep edges whose endpoints are missing (default is to drop them)
     py -3.11 scripts/assemble_graph.py --layers data/layers --out assembled/ --keep-dangling
 
-    # restrict to layers you are entitled to redistribute commercially, say
+    # leave out the layers whose terms restrict commercial use
     py -3.11 scripts/assemble_graph.py --layers data/layers --out assembled/ \
-        --exclude gmrepo drugbank
+        --exclude gmrepo drugbank ctd
+
+    # keep only curated, composition, and ontology edges
+    py -3.11 scripts/assemble_graph.py --layers data/layers --out assembled/ \
+        --exclude-tier literature_mined predicted
+
+Every edge carries an evidence_tier (curated, literature_mined, predicted, composition,
+ontology). Leaving out a tier removes its edges from every layer; nodes left with no edge
+are reported, and kept, so that identifiers stay stable across assemblies.
 """
 from __future__ import annotations
 
@@ -30,7 +38,9 @@ from collections import Counter
 csv.field_size_limit(10 ** 7)
 
 NODE_COLUMNS = ["id", "name", "category", "node_type", "source"]
-EDGE_COLUMNS = ["subject", "predicate", "relation", "object", "source", "pubmed_ids"]
+EDGE_COLUMNS = ["subject", "predicate", "relation", "object", "source", "pubmed_ids",
+                "evidence_tier"]
+TIERS = ["curated", "literature_mined", "predicted", "composition", "ontology"]
 
 
 def read_tsv(path):
@@ -43,6 +53,8 @@ def main() -> int:
     ap.add_argument("--layers", required=True, help="directory produced by build_layered_release.py")
     ap.add_argument("--out", required=True, help="output directory")
     ap.add_argument("--exclude", nargs="*", default=[], help="layer keys to leave out")
+    ap.add_argument("--exclude-tier", nargs="*", default=[], choices=TIERS,
+                    help="evidence tiers to leave out, e.g. literature_mined predicted")
     ap.add_argument("--keep-dangling", action="store_true",
                     help="keep edges whose endpoints are absent (default: drop)")
     args = ap.parse_args()
@@ -51,6 +63,8 @@ def main() -> int:
     index = json.load(open(index_path, encoding="utf-8")) if os.path.exists(index_path) else None
 
     excluded = set(args.exclude)
+    excluded_tiers = set(args.exclude_tier)
+    tier_dropped = Counter()
     nodes, edges = {}, []
     present, missing, skipped = [], [], []
 
@@ -74,6 +88,12 @@ def main() -> int:
                 n += 1
         if os.path.exists(epath):
             for row in read_tsv(epath):
+                tier = row.get("evidence_tier", "")
+                if tier not in TIERS:
+                    raise SystemExit("%s: edge with unknown evidence tier %r" % (epath, tier))
+                if tier in excluded_tiers:
+                    tier_dropped[tier] += 1
+                    continue
                 edges.append(row)
                 e += 1
         present.append((key, n, e))
@@ -107,6 +127,15 @@ def main() -> int:
         print("  %-20s %7s nodes  %7s edges" % (key, f"{n:,}", f"{e:,}"))
     if skipped:
         print("\nexcluded by request: %s" % ", ".join(skipped))
+    if tier_dropped:
+        print("\nleft out by evidence tier:")
+        for tier, n in tier_dropped.most_common():
+            print("  %-20s %s edges" % (tier, f"{n:,}"))
+        linked = {row[k] for row in kept for k in ("subject", "object")}
+        unlinked = sum(1 for node_id in nodes if node_id not in linked)
+        if unlinked:
+            print("  %s nodes now have no edge (kept, so identifiers stay stable)"
+                  % f"{unlinked:,}")
     if missing:
         print("\nlayers not present -- each directory has a README with download steps:")
         for key in missing:

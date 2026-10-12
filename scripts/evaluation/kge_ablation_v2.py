@@ -20,6 +20,7 @@ without importing PyTorch or PyKEEN and never writes an output file.
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import math
 import sys
@@ -536,11 +537,22 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                     device=device,
                     progress=args.progress,
                 )
+                # Collect the finished training loop first, so its optimizer state is not
+                # still on the GPU while evaluation runs.
+                gc.collect()
+                if device == "cuda":
+                    torch_module.cuda.empty_cache()
                 evaluator = RankBasedEvaluator(filtered=True)
                 metric_results = evaluator.evaluate(
                     model=trained["model"],
                     mapped_triples=test_relation,
                     additional_filter_triples=filters,
+                    # A fixed, small evaluation batch. Without one, PyKEEN searches for the
+                    # largest batch that fits by catching out-of-memory errors and halving,
+                    # but torch 2.8 raises some of them as torch.AcceleratorError, which the
+                    # search does not recognise, so the run aborts instead of retrying
+                    # smaller. Ranks do not depend on the evaluation batch size.
+                    batch_size=16,
                     use_tqdm=args.progress,
                 )
                 actual_updates = int(trained["optimizer_updates"])
@@ -576,7 +588,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                     f"({setting_record['runtime_seconds']:.1f}s)",
                     flush=True,
                 )
-                del trained["model"]
+                # Free this setting's model before the next one. The training loop and its
+                # optimizer hold reference cycles, so their GPU tensors survive until the
+                # cyclic garbage collector runs; without an explicit collection they pile up
+                # across the twenty settings and, once past dedicated GPU memory, Windows
+                # silently spills them into shared system memory and training slows by an
+                # order of magnitude. This changes memory use only, not results.
+                del trained, metric_results, evaluator
+                gc.collect()
                 if device == "cuda":
                     torch_module.cuda.empty_cache()
 

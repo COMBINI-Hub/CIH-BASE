@@ -20,7 +20,9 @@ import pandas as pd
 
 DEFAULT_DATA_DIR = Path(__file__).resolve().parent
 NODE_COLUMNS = {"id", "name", "category", "node_type", "source"}
-EDGE_COLUMNS = {"subject", "predicate", "relation", "object", "source", "pubmed_ids"}
+EDGE_COLUMNS = {"subject", "predicate", "relation", "object", "source", "pubmed_ids",
+                "evidence_tier"}
+EVIDENCE_TIERS = {"curated", "literature_mined", "predicted", "composition", "ontology"}
 
 
 def parse_args() -> argparse.Namespace:
@@ -87,10 +89,14 @@ def validate_tables(nodes: pd.DataFrame, edges: pd.DataFrame) -> None:
         )
     if edges[list(EDGE_COLUMNS - {"pubmed_ids"})].eq("").any().any():
         raise ValueError("Edge table contains a blank required field.")
+    unknown_tiers = sorted(set(edges["evidence_tier"]) - EVIDENCE_TIERS)
+    if unknown_tiers:
+        raise ValueError(f"Edge table contains unknown evidence tiers: {unknown_tiers}")
 
     print(f"{len(nodes):,} nodes, {len(edges):,} edge records")
     print(f"{edges[['subject', 'relation', 'object']].drop_duplicates().shape[0]:,} unique native-relation triples")
     print("node types:", nodes["node_type"].value_counts().to_dict())
+    print("evidence tiers:", edges["evidence_tier"].value_counts().to_dict())
     print("validation: unique node IDs, non-empty labels, and resolved endpoints")
 
 
@@ -114,7 +120,7 @@ def main() -> None:
         edges,
         source="subject",
         target="object",
-        edge_attr=["predicate", "relation", "source", "pubmed_ids"],
+        edge_attr=["predicate", "relation", "source", "pubmed_ids", "evidence_tier"],
         create_using=nx.MultiDiGraph,
     )
     nx.set_node_attributes(

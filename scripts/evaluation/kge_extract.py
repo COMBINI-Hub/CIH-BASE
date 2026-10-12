@@ -36,9 +36,11 @@ per_rel_raw = {}
 for base, si, ei in edge_files():
     n = 0
     for p in glob.glob(os.path.join(D, base + '-part*.csv')):
-        with open(p, encoding='utf-8') as f:
-            for line in f:
-                parts = line.rstrip('\n').split(';')
+        with open(p, encoding='utf-8', newline='') as f:
+            # BioCypher quotes fields with "'", and some of them (SemRep sentences,
+            # PMID lists) contain the ';' delimiter, so rows must be parsed with a
+            # real CSV reader; a naive split misaligns those columns.
+            for parts in csv.reader(f, delimiter=';', quotechar="'"):
                 if len(parts) <= max(si, ei):
                     continue
                 h, t = parts[si], parts[ei]

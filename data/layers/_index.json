@@ -7,6 +7,7 @@
       "licence": "CC0 1.0 Universal (attribution requested)",
       "nodes": 22165,
       "edges": 0,
+      "evidence_tiers": {},
       "files": {
         "nodes.tsv": "64f5b433681ddb04f0750026c5939a4f72e2e69fec6271f914f12b314b49d10a"
       }
@@ -18,6 +19,7 @@
       "licence": "CC BY 4.0",
       "nodes": 3148,
       "edges": 0,
+      "evidence_tiers": {},
       "files": {
         "nodes.tsv": "87bc121772f2a0c99f5f47c34de64120596adcbc592bda0a058bb75f14fd50c0"
       }
@@ -29,6 +31,7 @@
       "licence": "Public domain (NCBI/NLM data policies)",
       "nodes": 2315,
       "edges": 0,
+      "evidence_tiers": {},
       "files": {
         "nodes.tsv": "ee151647b66a63941d5583a616d07dfc98f7c984396a38b4b3f496d458f93050"
       }
@@ -40,21 +43,12 @@
       "licence": "CC BY 4.0",
       "nodes": 96,
       "edges": 96,
+      "evidence_tiers": {
+        "ontology": 96
+      },
       "files": {
         "nodes.tsv": "a43950a56f4a3eebd6c695f7950348f4c4a41c8a313dd667f4ade960477ac30d",
-        "edges.tsv": "c0dd3dbdd3795aaf651521a0424047b3b59c5e260c7e91354932bccb687e2ac5"
-      }
-    },
-    {
-      "key": "mesh",
-      "title": "MeSH psychological-intervention vocabulary",
-      "status": "include",
-      "licence": "Public domain (NLM data policies)",
-      "nodes": 47,
-      "edges": 57,
-      "files": {
-        "nodes.tsv": "f42461a9e6a879a5b6a1d8c245222e3b314af816001b57d8e42a30ea6c7597d6",
-        "edges.tsv": "7490a95db04894d5184c3370f0d76c88742948f14602fa063d2c293ec46aed6b"
+        "edges.tsv": "c4e3383419173540b302da539479b76519ef939e43bb68efe36041f9c98e0ead"
       }
     },
     {
@@ -64,8 +58,11 @@
       "licence": "CC BY 4.0 (FoodOn, ChEBI); public domain (NCBI Taxonomy)",
       "nodes": 0,
       "edges": 1364,
+      "evidence_tiers": {
+        "ontology": 1364
+      },
       "files": {
-        "edges.tsv": "df2db8751139a170fcf2185e96b01cb240700016a27940826cb750dcc743ccbd"
+        "edges.tsv": "26b684acd970ef4eb5febc1073880d4f8345048f572af2c6812baf968b4d9a47"
       }
     },
     {
@@ -75,9 +72,13 @@
       "licence": "CC BY-SA 4.0 -- SHARE-ALIKE",
       "nodes": 1440,
       "edges": 375246,
+      "evidence_tiers": {
+        "predicted": 270530,
+        "composition": 104716
+      },
       "files": {
         "nodes.tsv": "721844d152e1888bcbf66a34383e935305603bf6d29905f557e53854c71064a5",
-        "edges.tsv": "6b05000eaa848b0629a4e4325c50f03ce46446ca773a828ebf731179cf368328"
+        "edges.tsv": "ec15477ee401c4e96ab1ba1de363b5fe9c8ac553a68f32a2ae279fe2676f553e"
       }
     },
     {
@@ -87,8 +88,11 @@
       "licence": "Custom CTD terms -- research and educational use only",
       "nodes": 0,
       "edges": 210386,
+      "evidence_tiers": {
+        "curated": 210386
+      },
       "files": {
-        "edges.tsv": "36137b4b427e2a2b5dc7a9b92330d063d8c31ae46cfb09243d84557624c968a4"
+        "edges.tsv": "589523ff86a45616d8015dc8948f7494bf4da05db6c520a4415be7d3050ff55b"
       }
     },
     {
@@ -98,9 +102,12 @@
       "licence": "Mixed upstream: NIH DSLD (public domain) and Health Canada LNHPD/NHP",
       "nodes": 76781,
       "edges": 317062,
+      "evidence_tiers": {
+        "composition": 317062
+      },
       "files": {
         "nodes.tsv": "5726407f5f2870c1e02dd6fdf1340a0c99de57203f0f91066d9019d9c72c8ef6",
-        "edges.tsv": "dd1b121dad92dc5840bea25e53218a2d5d63a29ec0c570419d6577251e211b46"
+        "edges.tsv": "410215d07007d531530f1edcce32abffaa787244f53038e3535e23eedee9b4e2"
       }
     },
     {
@@ -110,9 +117,12 @@
       "licence": "CC BY-NC 3.0 -- NON-COMMERCIAL",
       "nodes": 142,
       "edges": 13770,
+      "evidence_tiers": {
+        "curated": 13770
+      },
       "files": {
         "nodes.tsv": "be8603c3379d4b675f38ea1345e04da94bf2c6a40c169a35620df1afb1ba86ed",
-        "edges.tsv": "e61242683b6dae30cf637871bbddc607ea1ec4c31111200d1e9934720f7a4ab3"
+        "edges.tsv": "89ce7a84e06eeaed55fac24ada0ef4d821232e7b43bd237cff5f518cc0f44bb2"
       }
     },
     {
@@ -122,9 +132,12 @@
       "licence": "CC BY 4.0 (see MedDRA caveat)",
       "nodes": 273,
       "edges": 10717,
+      "evidence_tiers": {
+        "curated": 10717
+      },
       "files": {
         "nodes.tsv": "b260742003db8fbad7be8c3b97a5c6b37439c6d582f61426a8efa93c345a5189",
-        "edges.tsv": "416aba03b2ead0dfc372cfbfd46497f9c04d419dc6f6330e275e85c10022e127"
+        "edges.tsv": "2a8a86a3c550ff8abe08ce29fccd2c0f2bf59eaf1b568303f119028605a58bfc"
       }
     },
     {
@@ -134,8 +147,11 @@
       "licence": "CC BY-NC 4.0 -- NON-COMMERCIAL",
       "nodes": 0,
       "edges": 6377,
+      "evidence_tiers": {
+        "curated": 6377
+      },
       "files": {
-        "edges.tsv": "c2de513a58d1c25c48e2cd71ad7f1f55989f9a26fe2ab6dce36a3b7b4d29bfce"
+        "edges.tsv": "055fddda6ad6cd6afa4d2fc249ec4a21142ba9f78faade1c0bc159e4d5121e65"
       }
     },
     {
@@ -145,9 +161,12 @@
       "licence": "Shared with the permission of the SuppKG authors; upstream licence pending",
       "nodes": 3406,
       "edges": 17850,
+      "evidence_tiers": {
+        "literature_mined": 17850
+      },
       "files": {
         "nodes.tsv": "97e4272c66047138527f2f5d27d580b5c693f08317fc8cd91c09254619873814",
-        "edges.tsv": "fc83fc65017a59a9b39af3500463d6af56511ea04e59b57c4ff8b6bd38101c4f"
+        "edges.tsv": "a3c846f9a262426bb7d3eae957a6392c452fa89d28993f8c499a191310d54d34"
       }
     },
     {
@@ -157,9 +176,12 @@
       "licence": "Shared with the permission of the AcuKG authors; upstream licence pending",
       "nodes": 1451,
       "edges": 8257,
+      "evidence_tiers": {
+        "curated": 8257
+      },
       "files": {
         "nodes.tsv": "3d04ed04eb578512d6c9cc10cf1d2a852d32a64ea0289a1cf40cbe6cf4343428",
-        "edges.tsv": "5263b1fef05d95995ec3f205e47c8200e87f7e5fdf771eb364199debb44ac553"
+        "edges.tsv": "47c833c428aa87aee2afa1b4af7eda7444379b7a90d1e138a3595ef2a195b6fd"
       }
     },
     {
@@ -168,7 +190,10 @@
       "status": "obtain",
       "licence": "MSKCC About Herbs -- not openly licensed",
       "nodes": 596,
-      "edges": 2169
+      "edges": 2169,
+      "evidence_tiers": {
+        "curated": 2169
+      }
     },
     {
       "key": "napdi",
@@ -176,30 +201,32 @@
       "status": "obtain",
       "licence": "Per contributing study; no repository-level licence",
       "nodes": 80,
-      "edges": 310
-    },
-    {
-      "key": "semmeddb",
-      "title": "SemMedDB psychological-intervention evidence",
-      "status": "obtain",
-      "licence": "UMLS Metathesaurus License",
-      "nodes": 0,
-      "edges": 128
+      "edges": 310,
+      "evidence_tiers": {
+        "curated": 310
+      }
     }
   ],
   "policy": "per-source layers, each under its own licence",
   "totals": {
-    "included_nodes": 111264,
-    "included_edges": 961182,
+    "included_nodes": 111217,
+    "included_edges": 961125,
     "obtain_nodes": 676,
-    "obtain_edges": 2607
+    "obtain_edges": 2479,
+    "evidence_tiers": {
+      "composition": 421778,
+      "predicted": 270530,
+      "curated": 251986,
+      "literature_mined": 17850,
+      "ontology": 1460
+    }
   },
   "inputs": {
     "nodes_tsv": {
-      "sha256": "ce8f4a36fba6834572c146654c933e5fea9a2f5626e92ce215e54e362b32de58"
+      "sha256": "cc7e8806d0394773f54460aa788e645ea58897804ca632f5b7d5458b6270d56e"
     },
     "edges_tsv": {
-      "sha256": "a148a84df88e58aa75030e700e683f53e1ada0c9dec6d21c1bb91b834c285224"
+      "sha256": "b490991f38dd935a082920783ea9f24c7a338910f86a7b992d88a21003249f2f"
     }
   }
 }

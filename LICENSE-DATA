@@ -24,7 +24,7 @@ WHAT THIS FILE DOES *NOT* COVER
 -------------------------------
 
 1. SOURCE CODE. All Python code in this repository is licensed separately under
-   the Apache License, Version 2.0. See LICENSE.
+   the MIT License. See LICENSE.
 
 2. THIRD-PARTY DATA. The tables under data/redistributable/ are DERIVED FROM
    external sources and remain subject to those sources' own licences, which are

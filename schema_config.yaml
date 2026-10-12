@@ -180,20 +180,6 @@ Physiology:
     terms: str
     source: str
 
-PsychologicalIntervention:
-  represented_as: node
-  label_in_input: PsychologicalIntervention
-  is_a: named thing
-  properties:
-    name: str
-    mesh_id: str
-    umls_cui: str
-    intervention_category: str
-    mesh_tree_numbers: str
-    terms: str
-    source: str
-    source_url: str
-
 is_a_relation:
   represented_as: edge
   label_in_input: IS_A
@@ -536,40 +522,3 @@ supplement_physiology_association:
     source_name: str
     mapping_method: str
 
-psychological_intervention_is_a:
-  represented_as: edge
-  label_in_input: PSYCHOLOGICAL_INTERVENTION_IS_A
-  is_a: related to
-  source: PsychologicalIntervention
-  target: PsychologicalIntervention
-  properties:
-    source_name: str
-    evidence_type: str
-
-psychological_intervention_disease_association:
-  represented_as: edge
-  label_in_input: PSYCHOLOGICAL_INTERVENTION_DISEASE_ASSOCIATION
-  is_a: related to
-  source: PsychologicalIntervention
-  target: Disease
-  properties:
-    semmed_predicates: str
-    evidence_count: int
-    edge_weight_sum: int
-    edge_weight_max: int
-    source_name: str
-    mapping_method: str
-
-psychological_intervention_physiology_association:
-  represented_as: edge
-  label_in_input: PSYCHOLOGICAL_INTERVENTION_PHYSIOLOGY_ASSOCIATION
-  is_a: related to
-  source: PsychologicalIntervention
-  target: Physiology
-  properties:
-    semmed_predicates: str
-    evidence_count: int
-    edge_weight_sum: int
-    edge_weight_max: int
-    source_name: str
-    mapping_method: str

@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """Build a clean, paper-matching CIH-KG v1.0 release from biocypher-out:
   CIH-KG-v1.0/cih_kg_nodes.tsv   (id, name, category, node_type, source)
-  CIH-KG-v1.0/cih_kg_edges.tsv   (subject, predicate, relation, object, source, pubmed_ids)
+  CIH-KG-v1.0/cih_kg_edges.tsv   (subject, predicate, relation, object, source, pubmed_ids,
+                                  evidence_tier)
 Nodes are restricted to those participating in >=1 edge, which excludes the 100,207
-disconnected USDA branded-food stubs, yielding the paper's 111,940 nodes / 963,789 edges."""
+disconnected USDA branded-food stubs, yielding the paper's 111,893 nodes / 963,604 edges."""
 import csv
 from pathlib import Path
 csv.field_size_limit(10 ** 7)
@@ -15,7 +16,7 @@ NODE_CATEGORY = {
     'Chemical': 'biolink:ChemicalEntity', 'MedicinalHerb': 'biolink:NamedThing', 'Disease': 'biolink:Disease',
     'Food': 'biolink:Food', 'Gene': 'biolink:Gene', 'KampoMedicine': 'biolink:NamedThing',
     'Organism': 'biolink:OrganismTaxon', 'Physiology': 'biolink:BiologicalProcess',
-    'PsychologicalIntervention': 'biolink:Procedure', 'Supplement': 'biolink:NamedThing',
+    'Supplement': 'biolink:NamedThing',
     'SupplementProduct': 'biolink:NamedThing', 'Symptom': 'biolink:PhenotypicFeature'}
 
 
@@ -44,7 +45,40 @@ def rows(base):
 
 mapping = {}
 for r in csv.DictReader(open('biolink_relation_mapping_active.csv', encoding='utf-8-sig')):
-    mapping[cln(r['original_relation_type'])] = (cln(r['mapped_biolink_relation_type']), cln(r['original_source']))
+    # Use the refined Biolink predicate (expert-reviewed, more specific than the
+    # broad first-pass assignment); fall back to the broad one if it is blank.
+    _pred = cln(r.get('refined_biolink_relation_type') or '') or cln(r['mapped_biolink_relation_type'])
+    mapping[cln(r['original_relation_type'])] = (_pred, cln(r['original_source']))
+
+# Evidence tier of each edge: what kind of claim its source makes. Every edge carries one,
+# so literature-mined and computationally predicted assertions can be kept or set aside
+# without consulting each source. Unknown combinations fail rather than defaulting.
+TIER_BY_RELATION = {
+    'Kampo_medicine_targets_gene': 'predicted',
+    'Supplement_product_has_ingredient': 'composition',
+    'Kampo_medicine_has_chemical': 'composition',
+    'Medicinal_herb_has_chemical': 'composition',
+    'Kampo_medicine_has_medicinal_herb': 'composition',
+    'Is_a_relation': 'ontology',
+    'In_taxon': 'ontology',
+    'Derived_from': 'ontology',
+    'Has_ingredient': 'ontology',
+}
+LITERATURE_MINED_SOURCES = {'SuppKG'}
+CURATED_SOURCES = {
+    'CTD_chem_gene_ixns', 'CTD_curated_genes_diseases', 'CTD_curated_chemicals_diseases',
+    'DrugBank_v5.1', 'GMrepo_v3', 'Disbiome', 'AcuKG', 'NAPDI', 'MSKCC',
+}
+
+
+def evidence_tier(relation, source):
+    if relation in TIER_BY_RELATION:
+        return TIER_BY_RELATION[relation]
+    if source in LITERATURE_MINED_SOURCES:
+        return 'literature_mined'
+    if source in CURATED_SOURCES:
+        return 'curated'
+    raise ValueError('no evidence tier for relation %r from source %r' % (relation, source))
 
 node_types, edge_types = [], []
 for h in sorted(D.glob('*-header.csv')):
@@ -54,10 +88,11 @@ for h in sorted(D.glob('*-header.csv')):
     (edge_types if ':START_ID' in header(base) else node_types).append(base)
 
 # ---- pass 1: edges (+ collect connected node ids) ----
-connected = set(); ne = 0
+connected = set(); ne = 0; tiers = {}
 with open(OUT / 'cih_kg_edges.tsv', 'w', encoding='utf-8', newline='') as fo:
     w = csv.writer(fo, delimiter='\t')
-    w.writerow(['subject', 'predicate', 'relation', 'object', 'source', 'pubmed_ids'])
+    w.writerow(['subject', 'predicate', 'relation', 'object', 'source', 'pubmed_ids',
+                'evidence_tier'])
     for base in edge_types:
         cols = header(base); nc = [clean_header(c) for c in cols]
         si, ei = cols.index(':START_ID'), cols.index(':END_ID')
@@ -76,7 +111,9 @@ with open(OUT / 'cih_kg_edges.tsv', 'w', encoding='utf-8', newline='') as fo:
             connected.add(s); connected.add(o)
             src = (cln(row[src_i]) if 0 <= src_i < len(row) else '') or msrc
             pm = cln(row[pm_i]) if 0 <= pm_i < len(row) else ''
-            w.writerow([s, pred, base, o, src, pm]); ne += 1
+            tier = evidence_tier(base, src)
+            tiers[tier] = tiers.get(tier, 0) + 1
+            w.writerow([s, pred, base, o, src, pm, tier]); ne += 1
 
 # ---- pass 2: nodes (connected only) ----
 nn = 0; per_type = {}
@@ -104,5 +141,7 @@ with open(OUT / 'cih_kg_nodes.tsv', 'w', encoding='utf-8', newline='') as fo:
             per_type[base] = per_type.get(base, 0) + 1
 
 print('EDGES: %d | NODES (connected): %d' % (ne, nn))
+for k, v in sorted(tiers.items(), key=lambda x: -x[1]):
+    print('   tier %-18s %d' % (k, v))
 for k, v in sorted(per_type.items(), key=lambda x: -x[1]):
     print('   %-28s %d' % (k, v))

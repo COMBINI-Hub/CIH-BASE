@@ -8,8 +8,8 @@ CC BY-SA 4.0 and permits commercial use, while GMRepo and DrugBank are CC BY-NC,
 which forbids commercial use. **No single artifact can satisfy both**, so each layer
 ships under its own licence and you join the ones you are entitled to use.
 
-**14 of 17 layers ship here: 111,264 nodes and 961,182 edges, 99.7 % of the complete graph.**
-The remaining 3 each have their own directory holding a short README with download
+**13 of 15 layers ship here: 111,217 nodes and 961,125 edges, 99.7 % of the complete graph.**
+The remaining 2 each have their own directory holding a short README with download
 and build steps instead of data.
 
 ## Assembling
@@ -18,9 +18,13 @@ and build steps instead of data.
 # join everything present
 python ../../scripts/assemble_graph.py --layers . --out ../../assembled
 
-# leave out the non-commercial layers, e.g. for a CC BY-SA-compatible build
+# leave out the layers whose terms restrict commercial use
 python ../../scripts/assemble_graph.py --layers . --out ../../assembled \
-    --exclude gmrepo drugbank
+    --exclude gmrepo drugbank ctd
+
+# keep only curated, composition, and ontology edges
+python ../../scripts/assemble_graph.py --layers . --out ../../assembled \
+    --exclude-tier literature_mined predicted
 ```
 
 The assembler reports which layers were found, which are missing, and how many edges
@@ -31,6 +35,23 @@ schema, plus a `LICENSE.md` stating its terms, attribution, and citation.
 [`_index.json`](_index.json) is the machine-readable manifest, including SHA-256 of
 every shipped file and of the two release tables they were cut from.
 
+## Evidence tiers
+
+Every edge carries an `evidence_tier` naming the kind of claim its source makes, so
+literature-mined and predicted assertions can be kept or set aside as a group:
+
+| Tier | Edges | What it asserts |
+|---|---:|---|
+| `curated` | 251,986 | asserted by a curated database, trial registry record, or expert review (CTD, DrugBank, GMRepo, Disbiome, AcuKG, NaPDI, and iDISK 2.0 safety records) |
+| `literature_mined` | 17,850 | extracted automatically from article text (SuppKG) |
+| `predicted` | 270,530 | computationally predicted rather than observed (KampoDB gene targets) |
+| `composition` | 421,778 | what a product, formula, or crude drug contains, as its source declares it (iDISK 2.0 products, KampoDB composition) |
+| `ontology` | 1,460 | subclass and taxonomic structure asserted by FoodOn, ChEBI, and NCBI Taxonomy |
+
+Counts cover the complete graph, including the layers you fetch yourself.
+`--exclude-tier` drops a tier from every layer at assembly time; each layer's
+tier counts are in [`_index.json`](_index.json).
+
 ## Shipped layers
 
 | Layer | Nodes | Edges | Licence |
@@ -39,7 +60,6 @@ every shipped file and of the two release tables they were cut from.
 | `chebi` | 3,148 | 0 | CC BY 4.0 |
 | `ncbi_taxonomy` | 2,315 | 0 | Public domain (NCBI/NLM data policies) |
 | `foodon` | 96 | 96 | CC BY 4.0 |
-| `mesh` | 47 | 57 | Public domain (NLM data policies) |
 | `ontology_hierarchy` | 0 | 1,364 | CC BY 4.0 (FoodOn, ChEBI); public domain (NCBI Taxonomy) |
 | `kampodb` | 1,440 | 375,246 | CC BY-SA 4.0 -- SHARE-ALIKE |
 | `ctd` | 0 | 210,386 | Custom CTD terms -- research and educational use only |
@@ -70,14 +90,13 @@ obligations beyond attribution:
 
 ## Layers you fetch yourself
 
-These 3 are not redistributable, so their directories hold a short README with
+These 2 are not redistributable, so their directories hold a short README with
 download and build steps instead of data. Together they are 0.3 % of edges.
 
 | Layer | Nodes | Edges | Why | Instructions |
 |---|---:|---:|---|---|
 | `idisk_safety` | 596 | 2,169 | The adverse-reaction and effectiveness edges derive from MSKCC About Herbs content, which is not openly licensed | [README](idisk_safety/README.md) |
 | `napdi` | 80 | 310 | The repository states no licence and describes itself as a work in progress; terms are set per contributing study | [README](napdi/README.md) |
-| `semmeddb` | 0 | 128 | SemMedDB is distributed only under a UMLS Metathesaurus Licence, which precludes public archiving of its derived predications | [README](semmeddb/README.md) |
 
 Each README gives the download route, the build command, and where to put the
 result. Drop `nodes.tsv` / `edges.tsv` into the layer's directory and
