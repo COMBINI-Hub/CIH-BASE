@@ -1,7 +1,7 @@
 Data and documentation licence
 ==============================
 
-Copyright 2026 The CIH-KG authors.
+Copyright 2026 The CIH-BASE authors.
 
 WHAT THIS FILE COVERS
 ---------------------
@@ -17,7 +17,7 @@ International License (CC BY 4.0):
   Licence deed  : https://creativecommons.org/licenses/by/4.0/
   Legal code    : https://creativecommons.org/licenses/by/4.0/legalcode
 
-Attribute as: "CIH-KG (Han et al.), CC BY 4.0."
+Attribute as: "CIH-BASE (Han et al.), CC BY 4.0."
 
 
 WHAT THIS FILE DOES *NOT* COVER
@@ -39,7 +39,7 @@ WHAT THIS FILE DOES *NOT* COVER
 
    Redistributing that slice requires complying with those upstream terms.
 
-3. THE FULL CIH-KG v1.0 GRAPH. It is not distributed in this repository under any
+3. THE FULL CIH-BASE v1.0 GRAPH. It is not distributed in this repository under any
    licence. Most of its source layers carry restricted, conditional, or
    unresolved redistribution terms. See NOTICE and sources/ACQUISITION.md.
 

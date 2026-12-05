@@ -1,6 +1,6 @@
-# CIH-KG layers
+# CIH-BASE layers
 
-CIH-KG is distributed as **one directory per source layer**, not as a single file.
+CIH-BASE is distributed as **one directory per source layer**, not as a single file.
 
 That is not tidiness, it is a legal requirement. The source modules carry mutually
 incompatible terms: KampoDB is CC BY-SA 4.0, which requires derivatives to be
@@ -8,8 +8,8 @@ CC BY-SA 4.0 and permits commercial use, while GMRepo and DrugBank are CC BY-NC,
 which forbids commercial use. **No single artifact can satisfy both**, so each layer
 ships under its own licence and you join the ones you are entitled to use.
 
-**13 of 15 layers ship here: 111,217 nodes and 961,125 edges, 99.7 % of the complete graph.**
-The remaining 2 each have their own directory holding a short README with download
+**13 of 16 layers ship here: 111,128 nodes and 961,385 edges, 86.4 % of the complete graph.**
+The remaining 3 each have their own directory holding a short README with download
 and build steps instead of data.
 
 ## Assembling
@@ -42,10 +42,10 @@ literature-mined and predicted assertions can be kept or set aside as a group:
 
 | Tier | Edges | What it asserts |
 |---|---:|---|
-| `curated` | 251,986 | asserted by a curated database, trial registry record, or expert review (CTD, DrugBank, GMRepo, Disbiome, AcuKG, NaPDI, and iDISK 2.0 safety records) |
-| `literature_mined` | 17,850 | extracted automatically from article text (SuppKG) |
+| `curated` | 252,079 | asserted by a curated database, trial registry record, or expert review (CTD, DrugBank, GMRepo, Disbiome, AcuKG, NaPDI, and iDISK 2.0 safety records) |
+| `literature_mined` | 18,021 | extracted automatically from article text (SuppKG) |
 | `predicted` | 270,530 | computationally predicted rather than observed (KampoDB gene targets) |
-| `composition` | 421,778 | what a product, formula, or crude drug contains, as its source declares it (iDISK 2.0 products, KampoDB composition) |
+| `composition` | 570,909 | what a product, formula, or crude drug contains, as its source declares it (iDISK 2.0 products, KampoDB composition) |
 | `ontology` | 1,460 | subclass and taxonomic structure asserted by FoodOn, ChEBI, and NCBI Taxonomy |
 
 Counts cover the complete graph, including the layers you fetch yourself.
@@ -61,14 +61,14 @@ tier counts are in [`_index.json`](_index.json).
 | `ncbi_taxonomy` | 2,315 | 0 | Public domain (NCBI/NLM data policies) |
 | `foodon` | 96 | 96 | CC BY 4.0 |
 | `ontology_hierarchy` | 0 | 1,364 | CC BY 4.0 (FoodOn, ChEBI); public domain (NCBI Taxonomy) |
-| `kampodb` | 1,440 | 375,246 | CC BY-SA 4.0 -- SHARE-ALIKE |
+| `kampodb` | 1,440 | 375,242 | CC BY-SA 4.0 -- SHARE-ALIKE |
 | `ctd` | 0 | 210,386 | Custom CTD terms -- research and educational use only |
-| `idisk_products` | 76,781 | 317,062 | Mixed upstream: NIH DSLD (public domain) and Health Canada LNHPD/NHP |
+| `idisk_products` | 76,780 | 317,062 | Mixed upstream: NIH DSLD (public domain) and Health Canada LNHPD/NHP |
 | `gmrepo` | 142 | 13,770 | CC BY-NC 3.0 -- NON-COMMERCIAL |
-| `disbiome` | 273 | 10,717 | CC BY 4.0 (see MedDRA caveat) |
+| `disbiome` | 271 | 10,714 | CC BY 4.0 (see MedDRA caveat) |
 | `drugbank` | 0 | 6,377 | CC BY-NC 4.0 -- NON-COMMERCIAL |
-| `suppkg` | 3,406 | 17,850 | Shared with the permission of the SuppKG authors; upstream licence pending |
-| `acukg` | 1,451 | 8,257 | Shared with the permission of the AcuKG authors; upstream licence pending |
+| `suppkg` | 3,403 | 18,021 | Shared with the permission of the SuppKG authors; upstream licence pending |
+| `acukg` | 1,432 | 8,353 | Shared with the permission of the AcuKG authors; upstream licence pending |
 
 Layers with **0 nodes** contribute only edges over entities defined in other layers,
 which is why assembly matters: `ctd` and `drugbank` are meaningless without `hgnc`
@@ -90,11 +90,12 @@ obligations beyond attribution:
 
 ## Layers you fetch yourself
 
-These 2 are not redistributable, so their directories hold a short README with
-download and build steps instead of data. Together they are 0.3 % of edges.
+These 3 are not redistributable, so their directories hold a short README with
+download and build steps instead of data. Together they are 13.6 % of edges.
 
 | Layer | Nodes | Edges | Why | Instructions |
 |---|---:|---:|---|---|
+| `tarkg` | 39,427 | 149,135 | TarKG publishes its data for download but states no licence, so redistribution rights are not established | [README](tarkg/README.md) |
 | `idisk_safety` | 596 | 2,169 | The adverse-reaction and effectiveness edges derive from MSKCC About Herbs content, which is not openly licensed | [README](idisk_safety/README.md) |
 | `napdi` | 80 | 310 | The repository states no licence and describes itself as a work in progress; terms are set per contributing study | [README](napdi/README.md) |
 

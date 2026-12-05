@@ -12,4 +12,4 @@
 
 Terms taken from the GMrepo v2 data-availability statement. The v3 paper, which corresponds to the snapshot used here, does not restate a licence, so the v2 terms are applied as the conservative reading. Non-commercial: this layer may not be merged into a CC BY-SA distribution.
 
-This layer is redistributed as part of the CIH-KG release. The licence above governs it; the CIH-KG repository licence does not supersede it.
+This layer is redistributed as part of the CIH-BASE release. The licence above governs it; the CIH-BASE repository licence does not supersede it.

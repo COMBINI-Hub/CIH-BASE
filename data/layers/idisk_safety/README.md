@@ -2,7 +2,7 @@
 
 **This layer is not shipped. Fetch it yourself, then drop it in here.**
 
-It contributes 596 nodes and 2,169 edges to CIH-KG v1.0.
+It contributes 596 nodes and 2,169 edges to CIH-BASE v1.0.
 
 **Why it is not shipped:** The adverse-reaction and effectiveness edges derive from MSKCC About Herbs content, which is not openly licensed.
 

@@ -2,7 +2,7 @@
 
 **This layer is not shipped. Fetch it yourself, then drop it in here.**
 
-It contributes 80 nodes and 310 edges to CIH-KG v1.0.
+It contributes 80 nodes and 310 edges to CIH-BASE v1.0.
 
 **Why it is not shipped:** The repository states no licence and describes itself as a work in progress; terms are set per contributing study.
 

@@ -8,4 +8,4 @@
 
 **Cite:** Hastings J et al. Nucleic Acids Research 2016;44:D1214-D1219.
 
-This layer is redistributed as part of the CIH-KG release. The licence above governs it; the CIH-KG repository licence does not supersede it.
+This layer is redistributed as part of the CIH-BASE release. The licence above governs it; the CIH-BASE repository licence does not supersede it.

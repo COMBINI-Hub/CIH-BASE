@@ -1,4 +1,4 @@
-# Rebuilding CIH-KG v1.0 locally
+# Rebuilding CIH-BASE v1.0 locally
 
 This repository ships the code, not the graph. Once you have obtained the source layers
 (see [`../sources/ACQUISITION.md`](../sources/ACQUISITION.md)), these steps rebuild the
@@ -12,8 +12,8 @@ Two interpreters are needed, because the GPU stack pins an older Python.
 
 | Purpose | Interpreter | Packages |
 |---|---|---|
-| Construction (steps 1-17) | Python 3.9 (used for the v1.0 tables) | `biocypher`, `pandas`, `rdflib` |
-| Evaluation (steps A-J) | Python 3.9 | `torch` (CUDA build), `pykeen==1.11.0`, `class-resolver==0.5.5` |
+| Construction (steps 1-23) | Python 3.9 (used for the v1.0 tables) | `biocypher`, `pandas`, `rdflib` |
+| Evaluation (Part 2) | Python 3.9 | `torch` (CUDA build), `pykeen==1.11.0`, `class-resolver==0.5.5` |
 
 All construction scripts use bare relative filenames, so **run them from the repository
 root**, not from `scripts/construction/`.
@@ -50,96 +50,91 @@ earlier scripts write.
 55 intermediate CSVs from the working directory. `build_cih_kg_v1.py` requires
 `biolink_relation_mapping_active.csv` (also shipped).
 
-### Expected result
+### Expected result of the base build
 
 ```
 111,893 nodes   963,604 edge records   957,624 unique triples
 14 node types   26 relationship types   0 dangling endpoints
-evidence tiers: composition 421,778 | predicted 270,530 | curated 251,986 |
-                literature_mined 17,850 | ontology 1,460
 ```
+
+---
+
+## Part 1b: from the base build to the v1.0 tables
+
+The released graph is the base build plus five post-build steps. The scripts are in
+`scripts/construction/post_build/`; run them in this order, each reading the previous
+step's output.
+
+```
+18  extract_tarkg_subset.py        TarKG formula -> medicinal material -> constituent
+                                   composition; chemicals join ChEBI only on an exact
+                                   standard InChI match
+19  integrate_tarkg_layer.py       adds the TarKG layer (HerbalFormula, MedicinalMaterial)
+20  canonicalize_supplements.py    merges equivalent Supplement nodes across sources
+21  build_mesh_only_graph.py       applies reviewed MeSH identifier corrections
+22  apply_reviewed_changeset.py    applies the reviewed identity mappings, holds, and
+                                   AcuKG additions
+23  add_recovered_edges.py         restores SuppKG edges lost to MeSH name ambiguity
+```
+
+Steps 21-23 read reviewed decision files (identifier mappings and per-assertion
+decisions) that are not part of this repository; each script records the SHA-256 of
+every input it reads.
+
+### Expected result
+
+```
+151,141 nodes   1,112,999 edge records   1,106,759 unique triples
+16 node types   28 relationship types    0 dangling endpoints
+evidence tiers: composition 570,909 | predicted 270,530 | curated 252,079 |
+                literature_mined 18,021 | ontology 1,460
+```
+
+`scripts/build_layered_release.py` splits these tables into `data/layers/`; assembling all
+16 layers reproduces them exactly.
 
 ---
 
 ## Part 2: reproduce the manuscript numbers
 
+The final evaluation code is in `scripts/evaluation/final/` and calls the core modules in
+`scripts/evaluation/` (`kge_common.py`, `kge_benchmark_v2.py`, `kge_ablation_v2.py`,
+`ctgov_benchmark.py`, `ctgov_benchmark_eval.py`).
+
 ```
-A  py -3.11 kge_extract.py
-      -> kge_eval/all_triples.tsv
-      Verify: SHA-256 must equal
-      9c87030287ce5c7a8dee09a4b824be6521c9aa8b6d0e71a4e49c69c7414a5491
-      If it does not match, stop: the graph differs from the evaluated snapshot.
-
-B  py -3.11 freeze_ctgov_mapping_catalog.py
-C  py -3.11 ctgov_benchmark.py                 (reuses the cached registry snapshot
-                                                 unless you pass --refresh)
-D  py -3.11 prepare_ctgov_mapping_review.py
-
-E  py -3.9  run_tests.py -v                       (17 tests)
-
-F  py -3.9  kge_benchmark_v2.py --models TransE DistMult ComplEx --seeds 42 \
-              --output kge_eval/kge_benchmark_v2_comparator_results.json
-G  py -3.9  kge_benchmark_v2.py --models RotatE --seeds 38-42
-H  py -3.9  kge_ablation_v2.py --models DistMult RotatE --seeds 38-42
-I  py -3.9  ctgov_benchmark_eval.py --seeds 38,39,40,41,42
-
-J  py -3.11 freeze_reproducibility_manifest.py
+run_experiments.py      23 hash-verified jobs: TransE, DistMult, ComplEx (seed 42) and
+                        RotatE (seeds 38-42) link prediction; DistMult and RotatE
+                        full-graph vs microbe-disease-only ablation (seeds 38-42);
+                        registry RotatE two-hop retrieval (seeds 38-42)
+run_local.py            the same jobs on a local Windows GPU machine
+registry_strata.py      within-stratum (high- vs lower-degree) registry ranking
+registry_methods.py     DWPC, path-feature model, and hybrid rankings: selection on
+                        KG-internal validation edges, then one registry evaluation
+amend_path_feature.py   joint selection of DWPC damping and regularization strength
+                        for the path-feature model
+extend_permutations.py  degree-preserving rewiring control, 100 rewired graphs
+resume_permutations.py  resumes an interrupted rewiring run
 ```
 
-Steps F-I require a CUDA GPU. Step J validates every artifact against the manifest and
-recomputes the composition tables; it fails loudly if anything is inconsistent.
+The runners expect the bundle layout they were written for (`data/`, `registry/`,
+`historical/`), and training requires a CUDA GPU with Python 3.9 and the pinned packages.
 
-### Evaluation hyperparameters
+### Evaluation settings
 
-The commands above pass no hyperparameters because the published runs used the script
-defaults. They are recorded here so the settings behind the reported numbers are readable
-without opening the code:
-
-| Setting | Value | Flag |
-|---|---|---|
-| Split | 90/5/5 transductive, split seed 42 | `--ratios`, `--split-seed` |
-| Training seeds | 38-42 (five-seed runs); 42 (single-run screen) | `--seeds` |
-| Embedding dimension | 128 | `--embedding-dim` |
-| Optimizer | Adam, learning rate 0.005 | `--learning-rate` |
-| Negatives per positive | 16 | `--negatives` |
-| Batch size | 8,192 (156 for the relation-only setting in step H) | `--batch-size` |
-| Epochs | 100, no early stopping | `--epochs` |
-
-Training uses PyKEEN's stochastic local closed-world assumption with the basic negative
-sampler; ranking is filtered against all 111,893 entities with realistic tie handling
-(tied scores receive the mean of their ranks). The pinned stack is PyKEEN 1.11.0 on
-PyTorch 2.8.0+cu128.
-
-### What the ablation in step H matches, and what it does not
-
-The context-sensitivity run trains one model on the full graph and one on the
-microbe-disease relation alone, then scores the same 1,002 held-out edges. The two
-settings are equalized where it is possible to equalize them, and differ where the
-graphs themselves differ:
-
-| Held identical | Differs by design |
+| Setting | Value |
 |---|---|
-| Entity and relation vocabulary | Training triples: 861,861 vs 16,518 |
-| Held-out test edges and the positive filter | Batch size: 8,192 vs 156 |
-| Initialization seed per run | Positive examples seen: 86,186,100 vs 1,651,800 |
-| Epoch count (100) | Negative-example counts |
-| Optimizer updates (10,600 per run) | Floating-point operations and runtime |
+| Split | 90/5/5 transductive, split seed 42 |
+| Training seeds | 38-42 (RotatE, ablation, registry); 42 (four-model comparison) |
+| Embedding dimension | 128 |
+| Optimizer | Adam, learning rate 0.005 |
+| Negatives per positive | 16 |
+| Batch size | 8,192 (relation-only ablation: matched optimizer updates) |
+| Epochs | 100, no early stopping |
 
-Batch size is what makes the update counts match: both settings complete 106 updates
-per epoch and one pass over their own training graph. Because example exposure scales
-with graph size, the comparison shows the direction of the effect of graph content, not
-a calibrated effect size. Paired differences are computed within each seed, so they
-describe variation across seeds and are not confidence intervals or significance tests.
-
-Which table comes from which step:
-
-| Output | Produces |
-|---|---|
-| `kge_benchmark_v2_comparator_results.json` (F) | four-model comparator screen |
-| `kge_benchmark_v2_results.json` (G) | five-seed RotatE benchmark and per-relation results |
-| `kge_ablation_v2_results.json` (H) | integration context-sensitivity analysis |
-| `ctgov_results_v3.json` (I) | ClinicalTrials.gov retrieval evaluation |
-| `REPRODUCIBILITY_MANIFEST.json` (J) | graph composition tables and all artifact hashes |
+Ranking is filtered against all 151,141 entities, with tied scores receiving the mean of
+their ranks. The microbe-disease ablation scores the same 1,014 held-out triples in both
+settings, with 12,200 optimizer updates each. The registry benchmark ranks 172
+intervention-condition pairs among 115 candidate diseases.
 
 ---
 

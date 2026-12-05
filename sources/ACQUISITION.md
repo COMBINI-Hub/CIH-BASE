@@ -1,11 +1,11 @@
 # Obtaining the restricted source layers
 
-Most of CIH-KG **is** distributed here, as per-source layers under `data/layers/` carrying
-99.7 % of the graph's edges. This document covers the two cases that need you to go
+Most of CIH-BASE **is** distributed here, as per-source layers under `data/layers/` carrying
+86.4 % of the graph's edges. This document covers the two cases that need you to go
 upstream:
 
 1. **Three layers are withheld** and must be obtained from their providers before you can
-   assemble them: the iDISK safety layer, NaPDI, and SemMedDB.
+   assemble them: TarKG, the iDISK safety layer, and NaPDI.
 2. **Rebuilding any layer from scratch** requires the provider's own distribution, since
    this repository ships derived tables rather than raw source dumps.
 
@@ -17,16 +17,15 @@ every URL and status note below as a starting point rather than a guarantee.
 
 ---
 
-## Read this first: two layers cannot be rebuilt from the shipped scripts
+## Read this first: one layer cannot be rebuilt from the shipped scripts
 
 We would rather state this plainly than have you discover it halfway through.
 
 | Layer | Why it cannot be rebuilt here |
 |---|---|
 | **GMRepo** | `extract_gmrepo_subset.py` starts from `gmrepo/marker_edges_project_level.tsv`, an intermediate produced by an upstream script (`extract_all_subsets.py`) that is **not in this repository**. The source dump is recorded only as a local working name (`gmdb_2025_working.sql`) with no download URL, date, or checksum. |
-| **SemMedDB** | `extract_psych_semmed_subset.py` starts from `mesh_therapy_neighborhoods.tsv`, a pre-computed one-hop neighbourhood file supplied by a collaborator, not from a SemMedDB release. A UMLS licence alone is therefore not sufficient: the neighbourhood-extraction step and its SemMedDB version are undocumented. |
 
-For the other seven layers, the extraction scripts in `scripts/construction/` run from the
+For the other eight layers, the extraction scripts in `scripts/construction/` run from the
 provider's own distribution once you have obtained it.
 
 Separately, note that **no source module has a DOI or version tag**, and exact retrieval
@@ -107,26 +106,7 @@ so a rebuild today will not reproduce the paper's counts exactly.
 - **Snapshot used:** the best-recorded module in the project. Snapshot `2026-04-03`,
   fetched 2026-04-03T10:33:53, with 298 formulas, 180 crude drugs, 2,410 compounds.
 
-## 5. SemMedDB (psychological-intervention evidence)
-
-- **Get it:**
-  <https://lhncbc.nlm.nih.gov/ii/tools/SemRep_SemMedDB_SKR/SemMedDB_download.html>
-- **Permission, and this is the strictest route here:**
-  1. Create a UTS account at <https://uts.nlm.nih.gov/uts/signup-login>.
-  2. Submit the UMLS Metathesaurus Licence request.
-  3. NLM reviews and emails approval, typically within **3 to 5 business days**.
-
-  Licences are issued **to individuals**; there are no organisational licences, and there
-  is no fee.
-- **Licence:** UMLS Metathesaurus License Agreement
-  (<https://www.nlm.nih.gov/research/umls/license.html>). **Not** an open licence.
-  SemMedDB-derived predications must not appear in any public archive.
-- **Deprecation:** version 43 is the final SemMedDB update; the tools have been
-  unmaintained since 2024-12-31.
-- **Rebuild gap:** see the table above. A UMLS licence does not by itself let you
-  regenerate this layer.
-
-## 6. AcuKG (acupuncture)
+## 5. AcuKG (acupuncture)
 
 - **Get it:** <https://github.com/yimingli99/AcuKG-Knowledge-graph-for-medical-acupuncture>
 - **Permission:** free to download, but **there is no licence of any kind**. The GitHub API
@@ -138,7 +118,7 @@ so a rebuild today will not reproduce the paper's counts exactly.
   does not contain.
 - **Cite:** Li Y et al., JAMIA 2026;33(2):359-370, doi:10.1093/jamia/ocaf179.
 
-## 7. SuppKG (dietary-supplement literature associations)
+## 6. SuppKG (dietary-supplement literature associations)
 
 - **Get it:** <https://github.com/zhang-informatics/SemRep_DS>, folder `SuppKG/`.
 - **Permission:** free to download, but **no data licence** exists (`license: null`, no
@@ -151,7 +131,7 @@ so a rebuild today will not reproduce the paper's counts exactly.
   provenance-poorer layer. Upstream has not changed since 2024-03-02.
 - **Cite:** Schutte D et al., J Biomed Inform 2022;131:104120.
 
-## 8. NaPDI (natural product to drug interactions)
+## 7. NaPDI (natural product to drug interactions)
 
 - **Get it:** <https://repo.napdi.org/>, browsing Natural Products / Studies / Compounds
   and using the CSV Download button. Centre site: <https://napdicenter.org/>.
@@ -170,7 +150,7 @@ so a rebuild today will not reproduce the paper's counts exactly.
   3,201 experiment rows) has no recorded export date or filter settings, so the exact
   export is **not reproducible** from these instructions.
 
-## 9. iDISK 2.0 (supplement products and safety)
+## 8. iDISK 2.0 (supplement products and safety)
 
 - **Get it:** <https://github.com/houyurain/iDISK2.0>. **Cloning is not sufficient.** The
   data files live in two Google Drive folders linked from the repository READMEs:
@@ -190,22 +170,29 @@ so a rebuild today will not reproduce the paper's counts exactly.
 - **Cite:** Hou Y, Bishop JR, Liu H, Zhang R, JMIR 2025;27:e67677, and Rizvi et al. 2020
   for the original iDISK.
 
+## 9. TarKG (traditional Chinese medicine composition)
+
+- **Get it:** <https://tarkg.ddtmlab.org/download> (node and relation tables). On
+  2026-12-04 the site's TLS certificate had expired, so check availability first.
+- **Permission:** free to download; **no licence of any kind** is stated on the site or
+  in the paper, so redistribution rights are not established and the layer is withheld.
+- **Used:** only the composition relations, formula -> medicinal material (24,373 edges)
+  and medicinal material -> constituent (124,762 edges). Build with
+  `scripts/construction/post_build/extract_tarkg_subset.py` and
+  `integrate_tarkg_layer.py`; see `docs/REBUILD.md`, Part 1b.
+- **Cite:** Zhou C et al., Bioinformatics 2024;40:btae598.
+
 ---
 
 ## Sources already included in this repository
 
-Fourteen of the seventeen layers ship in `data/layers/`, carrying 99.7 % of the graph's
-edges: the open reference layers (FoodOn, ChEBI, NCBI Taxonomy, HGNC, MeSH), and the
-conditionally-licensed evidence layers (KampoDB, CTD, iDISK products, GMRepo, Disbiome,
-DrugBank). Each ships with its own `LICENSE.md`; see `data/layers/README.md` for the
+Thirteen of the sixteen layers ship in `data/layers/`, carrying 86.4 % of the graph's
+edges: the open reference layers (FoodOn, ChEBI, NCBI Taxonomy, HGNC, and their combined
+hierarchy) and the conditionally licensed evidence layers (KampoDB, CTD, iDISK products,
+GMRepo, Disbiome, DrugBank, SuppKG, AcuKG). Each ships with its own `LICENSE.md`; see `data/layers/README.md` for the
 conditions attached to each, and `NOTICE` for attribution requirements.
 
-Disbiome is CC BY, but the Disease nodes it contributes are MedDRA-coded and MedDRA is
-governed by a separate MSSO agreement, so that layer is withheld pending review. See
-`docs/KNOWN_ISSUES.md`.
+Disbiome is CC BY, but 238 of the Disease nodes it contributes are MedDRA-coded, and MedDRA
+is governed by a separate MSSO agreement; review those terms before onward
+redistribution.
 
-## For reviewers and editors
-
-If you are assessing this manuscript and need the evaluated graph rather than the source
-layers, please contact the corresponding author. Supplying the restricted snapshot
-confidentially to editors and reviewers is being pursued separately from public deposit.

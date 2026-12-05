@@ -12,4 +12,4 @@
 
 DrugBank states that use or redistribution of its content requires a licence and proper citation. Snapshot used: 5.1.13 (2025-01-02), which is no longer obtainable; academic downloads were paused as of 2026-08-21.
 
-This layer is redistributed as part of the CIH-KG release. The licence above governs it; the CIH-KG repository licence does not supersede it.
+This layer is redistributed as part of the CIH-BASE release. The licence above governs it; the CIH-BASE repository licence does not supersede it.

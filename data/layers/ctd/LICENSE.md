@@ -12,4 +12,4 @@
 
 CTD imposes obligations beyond attribution: publications MUST cite CTD; online applications MUST hyperlink back to the applicable CTD data pages; you MUST notify CTD describing your use; you must give CTD periodic access to your publication for quality control; commercial use requires prior written permission from MDI Biological Laboratory and NC State University.
 
-This layer is redistributed as part of the CIH-KG release. The licence above governs it; the CIH-KG repository licence does not supersede it.
+This layer is redistributed as part of the CIH-BASE release. The licence above governs it; the CIH-BASE repository licence does not supersede it.

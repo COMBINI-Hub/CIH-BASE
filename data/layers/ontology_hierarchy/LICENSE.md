@@ -6,4 +6,4 @@
 
 **Cite:** Attribute all three upstream ontologies.
 
-This layer is redistributed as part of the CIH-KG release. The licence above governs it; the CIH-KG repository licence does not supersede it.
+This layer is redistributed as part of the CIH-BASE release. The licence above governs it; the CIH-BASE repository licence does not supersede it.

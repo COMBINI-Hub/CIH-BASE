@@ -14,4 +14,4 @@ The upstream repository does not yet carry a LICENSE file. The SuppKG authors ha
 
 EMBEDDED THIRD-PARTY VOCABULARY: 1,701 nodes in this layer carry UMLS Concept Unique Identifiers together with UMLS preferred terms (1,571 Physiology, 130 Supplement). That vocabulary content belongs to the NLM and is governed by the UMLS Metathesaurus Licence, which the SuppKG authors cannot license on the NLM's behalf. A further 1,705 Supplement nodes carry iDISK identifiers. If you need to redistribute this layer, consider shipping the identifiers without the UMLS preferred labels, or hold a UMLS licence.
 
-This layer is redistributed as part of the CIH-KG release. The licence above governs it; the CIH-KG repository licence does not supersede it.
+This layer is redistributed as part of the CIH-BASE release. The licence above governs it; the CIH-BASE repository licence does not supersede it.

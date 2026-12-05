@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Split CIH-KG v1.0 into per-source layers for a licence-correct public release.
+"""Split CIH-BASE v1.0 into per-source layers for a licence-correct public release.
 
 WHY LAYERS. The source modules carry mutually incompatible terms: KampoDB is
 CC BY-SA 4.0 (share-alike, commercial use permitted) while GMRepo and DrugBank
@@ -19,7 +19,7 @@ the build rather than defaulting into a shipped layer.
 
 Usage:
     py -3.11 scripts/build_layered_release.py \
-        --release ../CIH-KG-v1.0 --out data/layers
+        --release ../CIH-BASE-v1.0 --out data/layers
 """
 from __future__ import annotations
 
@@ -139,6 +139,20 @@ LAYERS = [
                "obtainable; academic downloads were paused as of 2026-08-21."),
          node_sources=[], edge_sources=["DrugBank_v5.1"]),
 
+    dict(key="tarkg", title="TarKG traditional Chinese medicine composition", status="obtain",
+         licence="No published data licence",
+         terms="https://tarkg.ddtmlab.org/download",
+         home="https://tarkg.ddtmlab.org/",
+         cite="Zhou C et al. Bioinformatics 2024;40:btae598.",
+         reason=("TarKG publishes its data for download but states no licence, so "
+                 "redistribution rights are not established."),
+         howto=("Download the TarKG node and relation tables from "
+                "https://tarkg.ddtmlab.org/download. Only the TCM composition relations "
+                "(formula -> medicinal material -> constituent) are used; "
+                "`integrate_tarkg_layer.py` then joins them to the other layers (see "
+                "docs/REBUILD.md)."),
+         script="extract_tarkg_subset.py",
+         node_sources=["TarKG"], edge_sources=["TarKG"]),
     # ------------------------------------------------------------- withheld
     dict(key="suppkg", title="SuppKG literature-mined supplement associations",
          status="include",
@@ -191,7 +205,7 @@ LAYERS = [
                 "in the repository README (cloning alone is not enough); you need "
                 "`dsi_ss.csv` and `dsi_dis.csv`."),
          script="extract_idisk2_subset.py",
-         node_sources=["iDISK2.0"], node_types=["Symptom", "Disease"],
+         node_sources=["iDISK2.0", "MSKCC"], node_types=["Symptom", "Disease"],
          edge_sources=["MSKCC"]),
     dict(key="napdi", title="NaPDI natural product interactions", status="obtain",
          licence="Per contributing study; no repository-level licence",
@@ -276,8 +290,8 @@ def licence_text(layer) -> str:
         out.append("")
         out.append(layer["note"])
         out.append("")
-    out.append("This layer is redistributed as part of the CIH-KG release. The licence "
-               "above governs it; the CIH-KG repository licence does not supersede it.")
+    out.append("This layer is redistributed as part of the CIH-BASE release. The licence "
+               "above governs it; the CIH-BASE repository licence does not supersede it.")
     out.append("")
     return "\n".join(out)
 
@@ -294,9 +308,9 @@ def layers_readme_text(rows, totals) -> str:
     pct = 100.0 * totals["included_edges"] / tot_e
 
     o = []
-    o.append("# CIH-KG layers")
+    o.append("# CIH-BASE layers")
     o.append("")
-    o.append("CIH-KG is distributed as **one directory per source layer**, not as a single file.")
+    o.append("CIH-BASE is distributed as **one directory per source layer**, not as a single file.")
     o.append("")
     o.append("That is not tidiness, it is a legal requirement. The source modules carry mutually")
     o.append("incompatible terms: KampoDB is CC BY-SA 4.0, which requires derivatives to be")
@@ -407,7 +421,7 @@ def obtain_text(layer, n_nodes, n_edges) -> str:
     out = ["# %s" % layer["title"], ""]
     out.append("**This layer is not shipped. Fetch it yourself, then drop it in here.**")
     out.append("")
-    out.append("It contributes %s nodes and %s edges to CIH-KG v1.0."
+    out.append("It contributes %s nodes and %s edges to CIH-BASE v1.0."
                % (f"{n_nodes:,}", f"{n_edges:,}"))
     out.append("")
     out.append("**Why it is not shipped:** %s" % layer["reason"])
@@ -471,17 +485,21 @@ def main() -> int:
         node_header = rd.fieldnames
         for row in rd:
             src = (row.get("source") or "").strip()
-            tok = src if src else "(blank):%s" % id_namespace(row["id"])
-            key = None
-            if tok in typed_node_map:
-                key = typed_node_map[tok].get(row["node_type"])
-            if key is None:
-                key = node_map.get(tok)
-            if key is None:
-                unknown_nodes[(tok, row["node_type"])] += 1
-                continue
-            layer_nodes[key].append(row)
-            node_layer[row["id"]] = key
+            toks = src.split("|") if src else ["(blank):%s" % id_namespace(row["id"])]
+            keys = []
+            for tok in toks:
+                key = None
+                if tok in typed_node_map:
+                    key = typed_node_map[tok].get(row["node_type"])
+                if key is None:
+                    key = node_map.get(tok)
+                if key is None:
+                    unknown_nodes[(tok, row["node_type"])] += 1
+                elif key not in keys:
+                    keys.append(key)
+            for key in keys:
+                layer_nodes[key].append(row)
+            node_layer[row["id"]] = keys
 
     # ---------------------------------------------------------------- edges
     layer_edges = defaultdict(list)
@@ -510,6 +528,7 @@ def main() -> int:
     os.makedirs(args.out, exist_ok=True)
     index = {"layers": [], "policy": "per-source layers, each under its own licence"}
     inc_n = inc_e = wh_n = wh_e = 0
+    shipped_ids, obtain_ids = set(), set()
     tier_totals = Counter()
     readme_rows = []
 
@@ -546,7 +565,7 @@ def main() -> int:
                       newline="\n") as fh:
                 fh.write(licence_text(layer))
             entry["files"] = files
-            inc_n += len(nrows); inc_e += len(erows)
+            shipped_ids.update(r["id"] for r in nrows); inc_e += len(erows)
         else:
             # Layers the user fetches themselves still get a real directory, so the
             # instructions sit exactly where the data will go.
@@ -555,11 +574,14 @@ def main() -> int:
             with open(os.path.join(d, "README.md"), "w", encoding="utf-8",
                       newline="\n") as fh:
                 fh.write(obtain_text(layer, len(nrows), len(erows)))
-            wh_n += len(nrows); wh_e += len(erows)
+            obtain_ids.update(r["id"] for r in nrows); wh_e += len(erows)
 
         index["layers"].append(entry)
         readme_rows.append((layer, len(nrows), len(erows)))
 
+    # A merged node can sit in several layers; count each identifier once, and count
+    # as 'to obtain' only the nodes that no shipped layer carries.
+    inc_n, wh_n = len(shipped_ids), len(obtain_ids - shipped_ids)
     totals = dict(included_nodes=inc_n, included_edges=inc_e,
                   obtain_nodes=wh_n, obtain_edges=wh_e,
                   evidence_tiers=dict(tier_totals.most_common()))

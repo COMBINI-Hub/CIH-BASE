@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Join the CIH-KG layers you hold into a single node and edge table.
+"""Join the CIH-BASE layers you hold into a single node and edge table.
 
-CIH-KG is distributed as one directory per source layer, because the layers carry
+CIH-BASE is distributed as one directory per source layer, because the layers carry
 mutually incompatible licences (see data/layers/README.md). This script joins
 whichever layers are present into a working graph.
 

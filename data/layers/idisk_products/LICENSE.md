@@ -12,4 +12,4 @@
 
 The iDISK 2.0 repository licence (Apache-2.0) covers its CODE, not the integrated source data. This layer carries only the DSLD- and NHP-derived product/ingredient content. The MSKCC-derived safety layer is withheld separately; see the idisk_safety directory.
 
-This layer is redistributed as part of the CIH-KG release. The licence above governs it; the CIH-KG repository licence does not supersede it.
+This layer is redistributed as part of the CIH-BASE release. The licence above governs it; the CIH-BASE repository licence does not supersede it.

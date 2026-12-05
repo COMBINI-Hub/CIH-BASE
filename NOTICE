@@ -1,14 +1,14 @@
-CIH-KG public release
+CIH-BASE public release
 =====================
 
-Copyright 2026 The CIH-KG authors.
+Copyright 2026 The CIH-BASE authors.
 
 Code is licensed under the MIT License (see LICENSE).
 Documentation and this project's own derived data are licensed under CC BY 4.0
 (see LICENSE-DATA). Third-party data retains its own terms, recorded below and,
 authoritatively, in the LICENSE.md file inside each layer directory.
 
-This repository contains (a) original code written by the CIH-KG authors,
+This repository contains (a) original code written by the CIH-BASE authors,
 (b) derived data organised as per-source layers under data/layers/, and
 (c) documentation. Each carries different terms.
 
@@ -39,11 +39,6 @@ THIRD-PARTY DATA INCLUDED, BY LAYER
     Licence : CC BY 4.0
     Terms   : https://creativecommons.org/licenses/by/4.0/
     Cite    : Dooley DM et al. npj Science of Food 2018;2:23.
-
-  data/layers/mesh                MeSH psychological-intervention vocabulary
-    Licence : Public domain, subject to NLM data policies
-    Terms   : https://www.nlm.nih.gov/databases/download/terms_and_conditions.html
-    Cite    : Lipscomb CE. Bull Med Libr Assoc 2000;88:265-266.
 
   data/layers/ontology_hierarchy  Combined FoodOn / ChEBI / NCBI Taxonomy hierarchy
     Licence : CC BY 4.0 (FoodOn, ChEBI); public domain (NCBI Taxonomy)
@@ -111,7 +106,7 @@ THIRD-PARTY DATA INCLUDED, BY LAYER
               authors have confirmed the resource may be shared and open-sourced
               and are selecting a licence. Check upstream for the published
               licence before redistributing this layer onward. This layer also
-              embeds 1,701 nodes carrying UMLS CUIs and UMLS preferred terms,
+              embeds 1,699 nodes carrying UMLS CUIs and UMLS preferred terms,
               which are NLM content under the UMLS Metathesaurus Licence and are
               not the SuppKG authors' to license.
 
@@ -129,16 +124,16 @@ THIRD-PARTY DATA INCLUDED, BY LAYER
 THIRD-PARTY DATA *NOT* INCLUDED
 -------------------------------
 
-These layers contribute to CIH-KG v1.0 but are not distributed here. Obtain them
+These layers contribute to CIH-BASE v1.0 but are not distributed here. Obtain them
 under their own terms. Each has a directory under data/layers/ holding a short
 README with download and build steps; sources/ACQUISITION.md has the full detail.
 
+  TarKG         Traditional Chinese medicine composition. TarKG publishes its
+                data for download but states no licence.
   iDISK safety  Derived from MSKCC About Herbs content, which is not openly
                 licensed.
   NaPDI         No repository-level licence; terms are set per contributing
                 study.
-  SemMedDB      Requires a UMLS Metathesaurus Licence and must not appear in
-                any public archive of this project.
 
 
 IDENTIFIER VOCABULARIES WITH SEPARATE TERMS
@@ -147,14 +142,14 @@ IDENTIFIER VOCABULARIES WITH SEPARATE TERMS
 Some nodes carry identifiers whose governing terms are independent of, and
 additional to, the licence of the layer that contributes them:
 
-  MedDRA        273 Disease nodes in the disbiome layer. MSSO subscription
+  MedDRA        238 Disease nodes in the disbiome layer. MSSO subscription
                 agreement.
   SNOMED CT     176 Anatomy nodes in the acukg layer. SNOMED International
                 affiliate licence.
-  UMLS CUI      1,701 nodes in the suppkg layer. UMLS Metathesaurus Licence.
+  UMLS CUI      1,699 nodes in the suppkg layer. UMLS Metathesaurus Licence.
 
 Obtaining redistribution permission for a source module is therefore necessary
-but not always sufficient. See docs/KNOWN_ISSUES.md.
+but not always sufficient.
 
 
 SOFTWARE DEPENDENCIES
@@ -169,4 +164,4 @@ NO ENDORSEMENT
 --------------
 
 Naming a source records provenance and attribution. It does not imply that the
-source's maintainers endorse, reviewed, or are affiliated with CIH-KG.
+source's maintainers endorse, reviewed, or are affiliated with CIH-BASE.

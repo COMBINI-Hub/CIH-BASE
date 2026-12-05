@@ -9,7 +9,7 @@
       "edges": 0,
       "evidence_tiers": {},
       "files": {
-        "nodes.tsv": "64f5b433681ddb04f0750026c5939a4f72e2e69fec6271f914f12b314b49d10a"
+        "nodes.tsv": "ac4227ca312ee02bc2a500fff612611ff2dd5ad1cafe178c7c7279272e75347c"
       }
     },
     {
@@ -21,7 +21,7 @@
       "edges": 0,
       "evidence_tiers": {},
       "files": {
-        "nodes.tsv": "87bc121772f2a0c99f5f47c34de64120596adcbc592bda0a058bb75f14fd50c0"
+        "nodes.tsv": "4a93380c86433472994c94a7c8ab104b9fc104f10573fd0a3ebab57946ddaa03"
       }
     },
     {
@@ -71,14 +71,14 @@
       "status": "include",
       "licence": "CC BY-SA 4.0 -- SHARE-ALIKE",
       "nodes": 1440,
-      "edges": 375246,
+      "edges": 375242,
       "evidence_tiers": {
         "predicted": 270530,
-        "composition": 104716
+        "composition": 104712
       },
       "files": {
-        "nodes.tsv": "721844d152e1888bcbf66a34383e935305603bf6d29905f557e53854c71064a5",
-        "edges.tsv": "ec15477ee401c4e96ab1ba1de363b5fe9c8ac553a68f32a2ae279fe2676f553e"
+        "nodes.tsv": "175f061f4b05e233b94ffb3fb60a289d61f9afd962f7e2ed414d577e5dd6e9e0",
+        "edges.tsv": "2deca710c8ca35c3e2f2fd073c7d9a25405f0bc6066c57106b1683f9c874b1ac"
       }
     },
     {
@@ -100,14 +100,14 @@
       "title": "iDISK 2.0 supplement products and ingredients",
       "status": "include",
       "licence": "Mixed upstream: NIH DSLD (public domain) and Health Canada LNHPD/NHP",
-      "nodes": 76781,
+      "nodes": 76780,
       "edges": 317062,
       "evidence_tiers": {
         "composition": 317062
       },
       "files": {
-        "nodes.tsv": "5726407f5f2870c1e02dd6fdf1340a0c99de57203f0f91066d9019d9c72c8ef6",
-        "edges.tsv": "410215d07007d531530f1edcce32abffaa787244f53038e3535e23eedee9b4e2"
+        "nodes.tsv": "36d5cc02a35be4dd23f949747c1622c0f59e2b046119aa4a87e4b76a328f647b",
+        "edges.tsv": "87e9b33bb24f5d20c630b928cfe2f9827f5c0537019d7dc384b8b2ef6a741b3a"
       }
     },
     {
@@ -121,7 +121,7 @@
         "curated": 13770
       },
       "files": {
-        "nodes.tsv": "be8603c3379d4b675f38ea1345e04da94bf2c6a40c169a35620df1afb1ba86ed",
+        "nodes.tsv": "db2c01ed2d1b935bc4a4b5da3f89085f06e8518812ea721a8c382eb1461a3841",
         "edges.tsv": "89ce7a84e06eeaed55fac24ada0ef4d821232e7b43bd237cff5f518cc0f44bb2"
       }
     },
@@ -130,14 +130,14 @@
       "title": "Disbiome microbe-disease associations",
       "status": "include",
       "licence": "CC BY 4.0 (see MedDRA caveat)",
-      "nodes": 273,
-      "edges": 10717,
+      "nodes": 271,
+      "edges": 10714,
       "evidence_tiers": {
-        "curated": 10717
+        "curated": 10714
       },
       "files": {
-        "nodes.tsv": "b260742003db8fbad7be8c3b97a5c6b37439c6d582f61426a8efa93c345a5189",
-        "edges.tsv": "2a8a86a3c550ff8abe08ce29fccd2c0f2bf59eaf1b568303f119028605a58bfc"
+        "nodes.tsv": "eb2d82c0bd97ed5c8d65b694f399fd359076cd4e6946cc2612e826799f99df5e",
+        "edges.tsv": "1ada37cb482ac65102583d91198d846079a93f1ae80b2358a11d05b4c83de983"
       }
     },
     {
@@ -155,18 +155,29 @@
       }
     },
     {
+      "key": "tarkg",
+      "title": "TarKG traditional Chinese medicine composition",
+      "status": "obtain",
+      "licence": "No published data licence",
+      "nodes": 39427,
+      "edges": 149135,
+      "evidence_tiers": {
+        "composition": 149135
+      }
+    },
+    {
       "key": "suppkg",
       "title": "SuppKG literature-mined supplement associations",
       "status": "include",
       "licence": "Shared with the permission of the SuppKG authors; upstream licence pending",
-      "nodes": 3406,
-      "edges": 17850,
+      "nodes": 3403,
+      "edges": 18021,
       "evidence_tiers": {
-        "literature_mined": 17850
+        "literature_mined": 18021
       },
       "files": {
-        "nodes.tsv": "97e4272c66047138527f2f5d27d580b5c693f08317fc8cd91c09254619873814",
-        "edges.tsv": "a3c846f9a262426bb7d3eae957a6392c452fa89d28993f8c499a191310d54d34"
+        "nodes.tsv": "252bc61af830b34c89d2eb66fcbea5cf495f7f7830fd8e759b35331756819a64",
+        "edges.tsv": "2a8a0b9a2e49619e45db9356b7bdc525309437749bdbb47a5dda4cb9ad9ffd1d"
       }
     },
     {
@@ -174,14 +185,14 @@
       "title": "AcuKG acupuncture",
       "status": "include",
       "licence": "Shared with the permission of the AcuKG authors; upstream licence pending",
-      "nodes": 1451,
-      "edges": 8257,
+      "nodes": 1432,
+      "edges": 8353,
       "evidence_tiers": {
-        "curated": 8257
+        "curated": 8353
       },
       "files": {
-        "nodes.tsv": "3d04ed04eb578512d6c9cc10cf1d2a852d32a64ea0289a1cf40cbe6cf4343428",
-        "edges.tsv": "47c833c428aa87aee2afa1b4af7eda7444379b7a90d1e138a3595ef2a195b6fd"
+        "nodes.tsv": "d1328f18d2e745463c1dd5b2baf67a33bdfe8b71080a52968d97f19101223b77",
+        "edges.tsv": "986d1793603c3b1d1eb2e2038a7db06e5d44c5669b0ce98c97f3b083d2e6a7bf"
       }
     },
     {
@@ -209,24 +220,24 @@
   ],
   "policy": "per-source layers, each under its own licence",
   "totals": {
-    "included_nodes": 111217,
-    "included_edges": 961125,
-    "obtain_nodes": 676,
-    "obtain_edges": 2479,
+    "included_nodes": 111128,
+    "included_edges": 961385,
+    "obtain_nodes": 40013,
+    "obtain_edges": 151614,
     "evidence_tiers": {
-      "composition": 421778,
+      "composition": 570909,
       "predicted": 270530,
-      "curated": 251986,
-      "literature_mined": 17850,
+      "curated": 252079,
+      "literature_mined": 18021,
       "ontology": 1460
     }
   },
   "inputs": {
     "nodes_tsv": {
-      "sha256": "cc7e8806d0394773f54460aa788e645ea58897804ca632f5b7d5458b6270d56e"
+      "sha256": "fdbde6c1957915842c9957bbbdd9fbc1511f3e6c84c34a3925e2e282d4686b38"
     },
     "edges_tsv": {
-      "sha256": "b490991f38dd935a082920783ea9f24c7a338910f86a7b992d88a21003249f2f"
+      "sha256": "3268aff78d93af8c12a6761bad840b67e2e123800f6b4bdbd6688a9b04797e34"
     }
   }
 }

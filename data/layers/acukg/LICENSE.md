@@ -14,4 +14,4 @@ The upstream repository does not yet carry a LICENSE file. The AcuKG authors hav
 
 EMBEDDED THIRD-PARTY VOCABULARY: 176 Anatomy nodes in this layer carry SNOMED CT concept identifiers together with SNOMED CT terms. That vocabulary content is governed by a SNOMED International affiliate licence, required in many jurisdictions, which the AcuKG authors cannot license on SNOMED International's behalf. If you need to redistribute this layer, consider shipping the identifiers without the SNOMED preferred labels, or confirm your affiliate status.
 
-This layer is redistributed as part of the CIH-KG release. The licence above governs it; the CIH-KG repository licence does not supersede it.
+This layer is redistributed as part of the CIH-BASE release. The licence above governs it; the CIH-BASE repository licence does not supersede it.
