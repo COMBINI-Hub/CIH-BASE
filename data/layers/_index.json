@@ -10,7 +10,9 @@
       "evidence_tiers": {},
       "files": {
         "nodes.tsv": "ac4227ca312ee02bc2a500fff612611ff2dd5ad1cafe178c7c7279272e75347c"
-      }
+      },
+      "spdx_id": "CC0-1.0",
+      "license_uri": "https://spdx.org/licenses/CC0-1.0"
     },
     {
       "key": "chebi",
@@ -22,7 +24,9 @@
       "evidence_tiers": {},
       "files": {
         "nodes.tsv": "4a93380c86433472994c94a7c8ab104b9fc104f10573fd0a3ebab57946ddaa03"
-      }
+      },
+      "spdx_id": "CC-BY-4.0",
+      "license_uri": "https://spdx.org/licenses/CC-BY-4.0"
     },
     {
       "key": "ncbi_taxonomy",
@@ -34,7 +38,8 @@
       "evidence_tiers": {},
       "files": {
         "nodes.tsv": "ee151647b66a63941d5583a616d07dfc98f7c984396a38b4b3f496d458f93050"
-      }
+      },
+      "license_uri": "https://www.ncbi.nlm.nih.gov/home/about/policies/"
     },
     {
       "key": "foodon",
@@ -49,7 +54,9 @@
       "files": {
         "nodes.tsv": "a43950a56f4a3eebd6c695f7950348f4c4a41c8a313dd667f4ade960477ac30d",
         "edges.tsv": "c4e3383419173540b302da539479b76519ef939e43bb68efe36041f9c98e0ead"
-      }
+      },
+      "spdx_id": "CC-BY-4.0",
+      "license_uri": "https://spdx.org/licenses/CC-BY-4.0"
     },
     {
       "key": "ontology_hierarchy",
@@ -63,7 +70,9 @@
       },
       "files": {
         "edges.tsv": "26b684acd970ef4eb5febc1073880d4f8345048f572af2c6812baf968b4d9a47"
-      }
+      },
+      "spdx_id": "CC-BY-4.0",
+      "license_uri": "https://spdx.org/licenses/CC-BY-4.0"
     },
     {
       "key": "kampodb",
@@ -79,7 +88,9 @@
       "files": {
         "nodes.tsv": "175f061f4b05e233b94ffb3fb60a289d61f9afd962f7e2ed414d577e5dd6e9e0",
         "edges.tsv": "2deca710c8ca35c3e2f2fd073c7d9a25405f0bc6066c57106b1683f9c874b1ac"
-      }
+      },
+      "spdx_id": "CC-BY-SA-4.0",
+      "license_uri": "https://spdx.org/licenses/CC-BY-SA-4.0"
     },
     {
       "key": "ctd",
@@ -93,7 +104,8 @@
       },
       "files": {
         "edges.tsv": "589523ff86a45616d8015dc8948f7494bf4da05db6c520a4415be7d3050ff55b"
-      }
+      },
+      "license_uri": "https://ctdbase.org/about/legal.jsp"
     },
     {
       "key": "idisk_products",
@@ -106,9 +118,10 @@
         "composition": 317062
       },
       "files": {
-        "nodes.tsv": "36d5cc02a35be4dd23f949747c1622c0f59e2b046119aa4a87e4b76a328f647b",
+        "nodes.tsv": "27a84768f21e0163f2b095cb10607a18b1eec945ca3f40b867ae11d55e342dda",
         "edges.tsv": "87e9b33bb24f5d20c630b928cfe2f9827f5c0537019d7dc384b8b2ef6a741b3a"
-      }
+      },
+      "license_uri": "https://github.com/houyurain/iDISK2.0"
     },
     {
       "key": "gmrepo",
@@ -123,7 +136,9 @@
       "files": {
         "nodes.tsv": "db2c01ed2d1b935bc4a4b5da3f89085f06e8518812ea721a8c382eb1461a3841",
         "edges.tsv": "89ce7a84e06eeaed55fac24ada0ef4d821232e7b43bd237cff5f518cc0f44bb2"
-      }
+      },
+      "spdx_id": "CC-BY-NC-3.0",
+      "license_uri": "https://spdx.org/licenses/CC-BY-NC-3.0"
     },
     {
       "key": "disbiome",
@@ -138,7 +153,9 @@
       "files": {
         "nodes.tsv": "eb2d82c0bd97ed5c8d65b694f399fd359076cd4e6946cc2612e826799f99df5e",
         "edges.tsv": "1ada37cb482ac65102583d91198d846079a93f1ae80b2358a11d05b4c83de983"
-      }
+      },
+      "spdx_id": "CC-BY-4.0",
+      "license_uri": "https://spdx.org/licenses/CC-BY-4.0"
     },
     {
       "key": "drugbank",
@@ -152,7 +169,9 @@
       },
       "files": {
         "edges.tsv": "055fddda6ad6cd6afa4d2fc249ec4a21142ba9f78faade1c0bc159e4d5121e65"
-      }
+      },
+      "spdx_id": "CC-BY-NC-4.0",
+      "license_uri": "https://spdx.org/licenses/CC-BY-NC-4.0"
     },
     {
       "key": "tarkg",
@@ -163,7 +182,8 @@
       "edges": 149135,
       "evidence_tiers": {
         "composition": 149135
-      }
+      },
+      "license_uri": "https://tarkg.ddtmlab.org/download"
     },
     {
       "key": "suppkg",
@@ -176,9 +196,10 @@
         "literature_mined": 18021
       },
       "files": {
-        "nodes.tsv": "252bc61af830b34c89d2eb66fcbea5cf495f7f7830fd8e759b35331756819a64",
+        "nodes.tsv": "95cb7135f6df916605c3d26db035c1b2a267d78b0556187524cd0ff661aab881",
         "edges.tsv": "2a8a0b9a2e49619e45db9356b7bdc525309437749bdbb47a5dda4cb9ad9ffd1d"
-      }
+      },
+      "license_uri": "https://github.com/zhang-informatics/SemRep_DS"
     },
     {
       "key": "acukg",
@@ -193,7 +214,8 @@
       "files": {
         "nodes.tsv": "d1328f18d2e745463c1dd5b2baf67a33bdfe8b71080a52968d97f19101223b77",
         "edges.tsv": "986d1793603c3b1d1eb2e2038a7db06e5d44c5669b0ce98c97f3b083d2e6a7bf"
-      }
+      },
+      "license_uri": "https://github.com/yimingli99/AcuKG-Knowledge-graph-for-medical-acupuncture"
     },
     {
       "key": "idisk_safety",
@@ -204,7 +226,8 @@
       "edges": 2169,
       "evidence_tiers": {
         "curated": 2169
-      }
+      },
+      "license_uri": "https://www.mskcc.org/cancer-care/diagnosis-treatment/symptom-management/integrative-medicine/herbs"
     },
     {
       "key": "napdi",
@@ -215,7 +238,8 @@
       "edges": 310,
       "evidence_tiers": {
         "curated": 310
-      }
+      },
+      "license_uri": "https://napdi.org/"
     }
   ],
   "policy": "per-source layers, each under its own licence",
@@ -239,5 +263,11 @@
     "edges_tsv": {
       "sha256": "3268aff78d93af8c12a6761bad840b67e2e123800f6b4bdbd6688a9b04797e34"
     }
-  }
+  },
+  "version": "1.1.0",
+  "doi": "https://doi.org/10.5281/zenodo.24855309",
+  "code_license_spdx": "MIT",
+  "code_license_uri": "https://spdx.org/licenses/MIT",
+  "metadata_license_spdx": "CC-BY-4.0",
+  "metadata_license_uri": "https://spdx.org/licenses/CC-BY-4.0"
 }

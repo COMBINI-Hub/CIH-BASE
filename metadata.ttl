@@ -1,0 +1,165 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix cihbase: <https://doi.org/10.5281/zenodo.24855309#> .
+
+<https://doi.org/10.5281/zenodo.24855309>
+    a dcat:Dataset ;
+    dcterms:identifier "https://doi.org/10.5281/zenodo.24855309"^^xsd:anyURI ;
+    dcterms:title "CIH-BASE: a multi-source baseline knowledge graph integrating complementary and integrative health evidence"@en ;
+    dcterms:description "A provenance-aware, Biolink-aligned knowledge graph integrating complementary and integrative health (CIH) evidence from 14 structured sources into 151,141 nodes (16 types) and 1,112,999 edge records (28 relationship types). Distributed as per-source layers so each layer preserves its upstream licence terms."@en ;
+    dcat:version "1.1.0" ;
+    dcterms:issued "2026-12-30"^^xsd:date ;
+    dcterms:modified "2026-12-30"^^xsd:date ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:license <https://spdx.org/licenses/CC-BY-4.0> ;
+    dcterms:rights "Code is licensed under MIT (https://spdx.org/licenses/MIT); project documentation, schemas, and metadata under CC-BY-4.0 (https://spdx.org/licenses/CC-BY-4.0); redistributed third-party layers remain governed by their respective upstream licences."@en ;
+    dcat:landingPage <https://github.com/COMBINI-Hub/CIH-BASE> ;
+    dcterms:conformsTo <https://w3id.org/biolink/vocab/> ,
+                       <https://biolink.github.io/kgx/> ;
+    dcat:keyword "complementary and integrative health"@en ,
+                 "knowledge graph"@en ,
+                 "data integration"@en ,
+                 "provenance"@en ,
+                 "Biolink Model"@en ,
+                 "BioCypher"@en ;
+    dcterms:publisher [
+        a foaf:Organization ;
+        foaf:name "COMBINI Project (University of Illinois Urbana-Champaign, University of Minnesota, Mayo Clinic)" ;
+        foaf:homepage <https://combini-hub.github.io/>
+    ] ;
+    dcat:contactPoint [
+        a vcard:Individual ;
+        vcard:fn "Halil Kilicoglu" ;
+        vcard:hasEmail <mailto:halil@illinois.edu>
+    ] ;
+    dcterms:creator
+        [ a foaf:Person ; foaf:name "Yikun Han" ] ,
+        [ a foaf:Person ; foaf:name "César Bernabé" ] ,
+        [ a foaf:Person ; foaf:name "Jyot Buch" ] ,
+        [ a foaf:Person ; foaf:name "Drshika Asher" ] ,
+        [ a foaf:Person ; foaf:name "Luigi Marini" ] ,
+        [ a foaf:Person ; foaf:name "Xincan Feng" ] ,
+        [ a foaf:Person ; foaf:name "Yu Hou" ] ,
+        [ a foaf:Person ; foaf:name "Marcelo Fiszman" ] ,
+        [ a foaf:Person ; foaf:name "Cui Tao" ] ,
+        [ a foaf:Person ; foaf:name "Rui Zhang" ] ,
+        [ a foaf:Person ; foaf:name "Halil Kilicoglu" ] ;
+    dcat:distribution
+        cihbase:dist-hgnc ,
+        cihbase:dist-chebi ,
+        cihbase:dist-ncbi_taxonomy ,
+        cihbase:dist-foodon ,
+        cihbase:dist-ontology_hierarchy ,
+        cihbase:dist-kampodb ,
+        cihbase:dist-ctd ,
+        cihbase:dist-idisk_products ,
+        cihbase:dist-gmrepo ,
+        cihbase:dist-disbiome ,
+        cihbase:dist-drugbank ,
+        cihbase:dist-suppkg ,
+        cihbase:dist-acukg ,
+        cihbase:dist-code .
+
+cihbase:dist-code
+    a dcat:Distribution ;
+    dcterms:title "CIH-BASE construction, assembly, and evaluation code"@en ;
+    dcat:accessURL <https://github.com/COMBINI-Hub/CIH-BASE> ;
+    dcterms:license <https://spdx.org/licenses/MIT> ;
+    dcterms:format "text/x-python" .
+
+cihbase:dist-hgnc
+    a dcat:Distribution ;
+    dcterms:title "HGNC gene nomenclature layer (22,165 nodes)"@en ;
+    dcat:accessURL <https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/hgnc> ;
+    dcat:mediaType "text/tab-separated-values" ;
+    dcterms:license <https://spdx.org/licenses/CC0-1.0> .
+
+cihbase:dist-chebi
+    a dcat:Distribution ;
+    dcterms:title "ChEBI chemical entities layer (3,148 nodes)"@en ;
+    dcat:accessURL <https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/chebi> ;
+    dcat:mediaType "text/tab-separated-values" ;
+    dcterms:license <https://spdx.org/licenses/CC-BY-4.0> .
+
+cihbase:dist-ncbi_taxonomy
+    a dcat:Distribution ;
+    dcterms:title "NCBI Taxonomy organisms layer (2,315 nodes)"@en ;
+    dcat:accessURL <https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/ncbi_taxonomy> ;
+    dcat:mediaType "text/tab-separated-values" ;
+    dcterms:license <https://www.ncbi.nlm.nih.gov/home/about/policies/> .
+
+cihbase:dist-foodon
+    a dcat:Distribution ;
+    dcterms:title "FoodOn food concepts and composition layer (96 nodes, 96 edges)"@en ;
+    dcat:accessURL <https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/foodon> ;
+    dcat:mediaType "text/tab-separated-values" ;
+    dcterms:license <https://spdx.org/licenses/CC-BY-4.0> .
+
+cihbase:dist-ontology_hierarchy
+    a dcat:Distribution ;
+    dcterms:title "Combined FoodOn/ChEBI/NCBI Taxonomy hierarchy layer (1,364 edges)"@en ;
+    dcat:accessURL <https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/ontology_hierarchy> ;
+    dcat:mediaType "text/tab-separated-values" ;
+    dcterms:license <https://spdx.org/licenses/CC-BY-4.0> .
+
+cihbase:dist-kampodb
+    a dcat:Distribution ;
+    dcterms:title "KampoDB Kampo medicine layer (1,440 nodes, 375,242 edges)"@en ;
+    dcat:accessURL <https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/kampodb> ;
+    dcat:mediaType "text/tab-separated-values" ;
+    dcterms:license <https://spdx.org/licenses/CC-BY-SA-4.0> .
+
+cihbase:dist-ctd
+    a dcat:Distribution ;
+    dcterms:title "CTD chemical-gene-disease evidence layer (210,386 edges)"@en ;
+    dcat:accessURL <https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/ctd> ;
+    dcat:mediaType "text/tab-separated-values" ;
+    dcterms:license <https://ctdbase.org/about/legal.jsp> .
+
+cihbase:dist-idisk_products
+    a dcat:Distribution ;
+    dcterms:title "iDISK 2.0 supplement products and ingredients layer (76,780 nodes, 317,062 edges)"@en ;
+    dcat:accessURL <https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/idisk_products> ;
+    dcat:mediaType "text/tab-separated-values" ;
+    dcterms:rights "Mixed upstream terms: NIH DSLD (public domain) and Health Canada LNHPD/NHP."@en .
+
+cihbase:dist-gmrepo
+    a dcat:Distribution ;
+    dcterms:title "GMRepo microbe-disease associations layer (142 nodes, 13,770 edges)"@en ;
+    dcat:accessURL <https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/gmrepo> ;
+    dcat:mediaType "text/tab-separated-values" ;
+    dcterms:license <https://spdx.org/licenses/CC-BY-NC-3.0> .
+
+cihbase:dist-disbiome
+    a dcat:Distribution ;
+    dcterms:title "Disbiome microbe-disease associations layer (271 nodes, 10,714 edges)"@en ;
+    dcat:accessURL <https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/disbiome> ;
+    dcat:mediaType "text/tab-separated-values" ;
+    dcterms:license <https://spdx.org/licenses/CC-BY-4.0> ;
+    dcterms:rights "CC-BY-4.0 for Disbiome; 238 Disease nodes carry MedDRA-coded identifiers governed by a separate MSSO agreement."@en .
+
+cihbase:dist-drugbank
+    a dcat:Distribution ;
+    dcterms:title "DrugBank chemical-gene targets layer (6,377 edges)"@en ;
+    dcat:accessURL <https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/drugbank> ;
+    dcat:mediaType "text/tab-separated-values" ;
+    dcterms:license <https://spdx.org/licenses/CC-BY-NC-4.0> .
+
+cihbase:dist-suppkg
+    a dcat:Distribution ;
+    dcterms:title "SuppKG literature-mined supplement associations layer (3,403 nodes, 18,021 edges)"@en ;
+    dcat:accessURL <https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/suppkg> ;
+    dcat:mediaType "text/tab-separated-values" ;
+    dcterms:rights "Shared with SuppKG authors' permission; upstream licence pending; embedded UMLS identifiers subject to NLM UMLS Metathesaurus Licence."@en .
+
+cihbase:dist-acukg
+    a dcat:Distribution ;
+    dcterms:title "AcuKG acupuncture layer (1,432 nodes, 8,353 edges)"@en ;
+    dcat:accessURL <https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/acukg> ;
+    dcat:mediaType "text/tab-separated-values" ;
+    dcterms:rights "Shared with AcuKG authors' permission; upstream licence pending; embedded SNOMED CT identifiers subject to SNOMED International terms."@en .

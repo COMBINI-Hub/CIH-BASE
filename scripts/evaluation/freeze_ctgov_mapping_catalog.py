@@ -50,7 +50,7 @@ def main() -> None:
     records = {}
     source_files = []
     for base, node_type in (
-        ("Supplement", "supplement"),
+        ("SupplementIngredient", "supplement"),
         ("Chemical", "chemical"),
         ("Disease", "disease"),
     ):
@@ -61,7 +61,7 @@ def main() -> None:
                 continue
             node_id = fields[index[":ID"]]
             aliases = []
-            if base == "Supplement" and "terms" in index and index["terms"] < len(fields):
+            if base == "SupplementIngredient" and "terms" in index and index["terms"] < len(fields):
                 aliases = sorted(
                     {
                         alias.strip()

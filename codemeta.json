@@ -1,0 +1,144 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "identifier": "https://doi.org/10.5281/zenodo.24855309",
+  "name": "CIH-BASE",
+  "description": "CIH-BASE: a multi-source baseline knowledge graph integrating complementary and integrative health evidence (151,141 nodes and 1,112,999 edge records from 14 structured sources, aligned to the Biolink Model with assertion-level provenance).",
+  "version": "1.1.0",
+  "datePublished": "2026-12-30",
+  "codeRepository": "https://github.com/COMBINI-Hub/CIH-BASE",
+  "url": "https://github.com/COMBINI-Hub/CIH-BASE",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "programmingLanguage": "Python",
+  "keywords": [
+    "complementary and integrative health",
+    "knowledge graph",
+    "data integration",
+    "provenance",
+    "Biolink Model",
+    "BioCypher",
+    "KGX"
+  ],
+  "funding": "U01AT012871",
+  "funder": [
+    {
+      "@type": "Organization",
+      "name": "National Center for Complementary and Integrative Health (NCCIH)"
+    },
+    {
+      "@type": "Organization",
+      "name": "Office of Data Science Strategy (ODSS), National Institutes of Health"
+    }
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Yikun",
+      "familyName": "Han",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "School of Information Sciences, University of Illinois Urbana-Champaign"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "César",
+      "familyName": "Bernabé",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "School of Information Sciences, University of Illinois Urbana-Champaign"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Jyot",
+      "familyName": "Buch",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Department of Statistics, University of Illinois Urbana-Champaign"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Drshika",
+      "familyName": "Asher",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "National Center for Supercomputing Applications, University of Illinois Urbana-Champaign"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Luigi",
+      "familyName": "Marini",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "National Center for Supercomputing Applications, University of Illinois Urbana-Champaign"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Xincan",
+      "familyName": "Feng",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Medical School, University of Minnesota"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Yu",
+      "familyName": "Hou",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Medical School, University of Minnesota"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Marcelo",
+      "familyName": "Fiszman",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Semedy Inc; Greenfort University"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Cui",
+      "familyName": "Tao",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Department of AI and Informatics, Mayo Clinic"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Rui",
+      "familyName": "Zhang",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Medical School, University of Minnesota"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Halil",
+      "familyName": "Kilicoglu",
+      "email": "halil@illinois.edu",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "School of Information Sciences, University of Illinois Urbana-Champaign"
+      }
+    }
+  ],
+  "maintainer": {
+    "@type": "Person",
+    "givenName": "Halil",
+    "familyName": "Kilicoglu",
+    "email": "halil@illinois.edu"
+  }
+}

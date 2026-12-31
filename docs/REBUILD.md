@@ -70,7 +70,7 @@ step's output.
                                    composition; chemicals join ChEBI only on an exact
                                    standard InChI match
 19  integrate_tarkg_layer.py       adds the TarKG layer (HerbalFormula, MedicinalMaterial)
-20  canonicalize_supplements.py    merges equivalent Supplement nodes across sources
+20  canonicalize_supplements.py    merges equivalent SupplementIngredient nodes across sources
 21  build_mesh_only_graph.py       applies reviewed MeSH identifier corrections
 22  apply_reviewed_changeset.py    applies the reviewed identity mappings, holds, and
                                    AcuKG additions

@@ -126,9 +126,9 @@ MedicinalHerb:
     crude_id: str
     source: str
 
-Supplement:
+SupplementIngredient:
   represented_as: node
-  label_in_input: Supplement
+  label_in_input: SupplementIngredient
   is_a: named thing
   properties:
     name: str
@@ -403,7 +403,7 @@ supplement_disease_association:
   represented_as: edge
   label_in_input: SUPPLEMENT_DISEASE_ASSOCIATION
   is_a: related to
-  source: Supplement
+  source: SupplementIngredient
   target: Disease
   properties:
     semrep_predicates: str
@@ -419,8 +419,8 @@ supplement_product_has_ingredient:
   represented_as: edge
   label_in_input: SUPPLEMENT_PRODUCT_HAS_INGREDIENT
   is_a: related to
-  source: SupplementProduct
-  target: Supplement
+  source: SupplementIngredientProduct
+  target: SupplementIngredient
   properties:
     source_name: str
 
@@ -428,7 +428,7 @@ supplement_disease_effectiveness:
   represented_as: edge
   label_in_input: SUPPLEMENT_DISEASE_EFFECTIVENESS
   is_a: related to
-  source: Supplement
+  source: SupplementIngredient
   target: Disease
   properties:
     source_name: str
@@ -439,7 +439,7 @@ supplement_adverse_reaction:
   represented_as: edge
   label_in_input: SUPPLEMENT_ADVERSE_REACTION
   is_a: related to
-  source: Supplement
+  source: SupplementIngredient
   target: Symptom
   properties:
     source_name: str
@@ -448,7 +448,7 @@ supplement_gene_association:
   represented_as: edge
   label_in_input: SUPPLEMENT_GENE_ASSOCIATION
   is_a: related to
-  source: Supplement
+  source: SupplementIngredient
   target: Gene
   properties:
     semrep_predicates: str
@@ -473,7 +473,7 @@ supplement_chemical_association:
   represented_as: edge
   label_in_input: SUPPLEMENT_CHEMICAL_ASSOCIATION
   is_a: related to
-  source: Supplement
+  source: SupplementIngredient
   target: Chemical
   properties:
     evidence_count: int
@@ -494,7 +494,7 @@ supplement_organism_association:
   represented_as: edge
   label_in_input: SUPPLEMENT_ORGANISM_ASSOCIATION
   is_a: related to
-  source: Supplement
+  source: SupplementIngredient
   target: Organism
   properties:
     semrep_predicates: str
@@ -510,7 +510,7 @@ supplement_physiology_association:
   represented_as: edge
   label_in_input: SUPPLEMENT_PHYSIOLOGY_ASSOCIATION
   is_a: related to
-  source: Supplement
+  source: SupplementIngredient
   target: Physiology
   properties:
     semrep_predicates: str

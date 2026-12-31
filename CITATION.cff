@@ -1,0 +1,66 @@
+cff-version: 1.2.0
+message: "If you use CIH-BASE or its construction and evaluation code, please cite it using the metadata below."
+type: dataset
+title: "CIH-BASE: a multi-source baseline knowledge graph integrating complementary and integrative health evidence"
+version: "1.1.0"
+date-released: "2026-12-30"
+doi: "10.5281/zenodo.24855309"
+url: "https://github.com/COMBINI-Hub/CIH-BASE"
+repository-code: "https://github.com/COMBINI-Hub/CIH-BASE"
+license: "MIT"
+license-url: "https://spdx.org/licenses/MIT"
+abstract: >-
+  CIH-BASE is a provenance-aware, Biolink-aligned knowledge graph integrating
+  complementary and integrative health (CIH) evidence from 14 structured sources
+  into 151,141 nodes (16 types) and 1,112,999 edge records (28 relationship types).
+  Code is released under the MIT License; documentation and project-authored
+  metadata/schemas under CC-BY-4.0; third-party source layers remain governed by
+  their respective upstream licences.
+keywords:
+  - complementary and integrative health
+  - knowledge graph
+  - data integration
+  - provenance
+  - Biolink Model
+  - BioCypher
+  - FAIR data
+authors:
+  - family-names: "Han"
+    given-names: "Yikun"
+    affiliation: "School of Information Sciences, University of Illinois Urbana-Champaign"
+  - family-names: "Bernabé"
+    given-names: "César"
+    affiliation: "School of Information Sciences, University of Illinois Urbana-Champaign"
+  - family-names: "Buch"
+    given-names: "Jyot"
+    affiliation: "Department of Statistics, University of Illinois Urbana-Champaign"
+  - family-names: "Asher"
+    given-names: "Drshika"
+    affiliation: "National Center for Supercomputing Applications, University of Illinois Urbana-Champaign"
+  - family-names: "Marini"
+    given-names: "Luigi"
+    affiliation: "National Center for Supercomputing Applications, University of Illinois Urbana-Champaign"
+  - family-names: "Feng"
+    given-names: "Xincan"
+    affiliation: "Medical School, University of Minnesota"
+  - family-names: "Hou"
+    given-names: "Yu"
+    affiliation: "Medical School, University of Minnesota"
+  - family-names: "Fiszman"
+    given-names: "Marcelo"
+    affiliation: "Semedy Inc; Greenfort University"
+  - family-names: "Tao"
+    given-names: "Cui"
+    affiliation: "Department of AI and Informatics, Mayo Clinic"
+  - family-names: "Zhang"
+    given-names: "Rui"
+    affiliation: "Medical School, University of Minnesota"
+  - family-names: "Kilicoglu"
+    given-names: "Halil"
+    email: "halil@illinois.edu"
+    affiliation: "School of Information Sciences, University of Illinois Urbana-Champaign"
+contact:
+  - family-names: "Kilicoglu"
+    given-names: "Halil"
+    email: "halil@illinois.edu"
+    affiliation: "School of Information Sciences, University of Illinois Urbana-Champaign"

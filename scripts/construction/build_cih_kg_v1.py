@@ -16,7 +16,7 @@ NODE_CATEGORY = {
     'Chemical': 'biolink:ChemicalEntity', 'MedicinalHerb': 'biolink:NamedThing', 'Disease': 'biolink:Disease',
     'Food': 'biolink:Food', 'Gene': 'biolink:Gene', 'KampoMedicine': 'biolink:NamedThing',
     'Organism': 'biolink:OrganismTaxon', 'Physiology': 'biolink:BiologicalProcess',
-    'Supplement': 'biolink:NamedThing',
+    'SupplementIngredient': 'biolink:NamedThing',
     'SupplementProduct': 'biolink:NamedThing', 'Symptom': 'biolink:PhenotypicFeature'}
 
 

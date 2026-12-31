@@ -26,22 +26,18 @@ WHAT THIS FILE DOES *NOT* COVER
 1. SOURCE CODE. All Python code in this repository is licensed separately under
    the MIT License. See LICENSE.
 
-2. THIRD-PARTY DATA. The tables under data/redistributable/ are DERIVED FROM
-   external sources and remain subject to those sources' own licences, which are
-   not superseded by this file. Attribution requirements for each are listed in
-   NOTICE. In particular:
+2. THIRD-PARTY DATA. The per-source layer tables under data/layers/ are DERIVED
+   FROM external sources and remain subject to those sources' own licences, which
+   are not superseded by this file. Each redistributed layer carries its own
+   LICENSE.md specifying its upstream terms, and repository-wide attributions are
+   listed in NOTICE and data/layers/README.md. Redistributing any layer requires
+   complying with its upstream licence terms.
 
-     FoodOn         CC BY 4.0
-     ChEBI          CC BY 4.0
-     NCBI Taxonomy  public domain, subject to NCBI/NLM policies
-     HGNC           CC0 1.0 (attribution requested)
-     MeSH           public domain, subject to NLM policies
-
-   Redistributing that slice requires complying with those upstream terms.
-
-3. THE FULL CIH-BASE v1.0 GRAPH. It is not distributed in this repository under any
-   licence. Most of its source layers carry restricted, conditional, or
-   unresolved redistribution terms. See NOTICE and sources/ACQUISITION.md.
+3. WITHHELD LAYERS. Three source layers of CIH-BASE v1.0 (tarkg, idisk_safety,
+   and napdi) are not distributed in this repository because their upstream
+   redistribution terms are absent, non-open, or set per contributing study. See
+   NOTICE, data/layers/README.md, and sources/ACQUISITION.md for acquisition and
+   rebuild instructions.
 
 
 NO WARRANTY

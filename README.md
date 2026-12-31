@@ -7,8 +7,14 @@ Chinese medicine), acupuncture, and microbiome resources that exist in structure
 joins them through chemical, gene, organism, and disease reference layers.
 
 This repository accompanies the CIH-BASE manuscript and contains the graph data, the complete
-construction and evaluation code, and instructions for the parts that cannot be
-redistributed.
+construction and evaluation code, machine-readable DCAT/CodeMeta/CFF metadata, and
+instructions for the parts that cannot be redistributed.
+
+- **Persistent identifier (Zenodo DOI):** <https://doi.org/10.5281/zenodo.24855309>
+- **Release version:** `v1.1.0`
+- **Machine-readable metadata:** [`metadata.ttl`](metadata.ttl) (DCAT 3 Turtle),
+  [`metadata.jsonld`](metadata.jsonld) (DCAT 3 JSON-LD), [`codemeta.json`](codemeta.json),
+  [`CITATION.cff`](CITATION.cff)
 
 ---
 
@@ -68,6 +74,10 @@ python scripts/assemble_graph.py --layers data/layers --out assembled \
 LICENSE               MIT, covering this project's own source code
 LICENSE-DATA          CC BY 4.0, covering this project's documentation and derived data
 NOTICE                Upstream attributions and what is deliberately not included
+CITATION.cff          Citation and machine-readable licence metadata (CFF 1.2)
+codemeta.json         CodeMeta / Schema.org machine-readable repository metadata
+metadata.ttl          DCAT 3 dataset and per-layer distribution metadata (Turtle)
+metadata.jsonld       DCAT 3 dataset and per-layer distribution metadata (JSON-LD)
 
 data/layers/          One directory per source layer; shipped layers carry data and a
                       LICENSE.md, the three you fetch yourself carry a README

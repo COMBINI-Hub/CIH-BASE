@@ -207,7 +207,7 @@ def simplify_node_labels(output_dir):
         "ActionTarget": "ActionTarget",
         "KampoMedicine": "KampoMedicine",
         "MedicinalHerb": "MedicinalHerb",
-        "Supplement": "Supplement",
+        "SupplementIngredient": "SupplementIngredient",
         "SupplementProduct": "SupplementProduct",
         "Symptom": "Symptom",
         "Physiology": "Physiology",
@@ -550,13 +550,13 @@ def get_cam_nodes():
                 },
             ))
 
-    # Supplement (SuppKG)
+    # SupplementIngredient (SuppKG)
     if pd.io.common.file_exists("suppkg_supplement_nodes.csv"):
         df_supplement = pd.read_csv("suppkg_supplement_nodes.csv", dtype=str, keep_default_na=False)
         for _, row in df_supplement.iterrows():
             nodes.append((
                 clean_text(row.get("id", "")),
-                "Supplement",
+                "SupplementIngredient",
                 {
                     "name": clean_text(row.get("label", "")),
                     "umls_cui": clean_text(row.get("umls_cui", "")),
@@ -566,13 +566,13 @@ def get_cam_nodes():
                 },
             ))
 
-    # Supplement (NAPDI)
+    # SupplementIngredient (NAPDI)
     if pd.io.common.file_exists("napdi_supplement_nodes.csv"):
         df_napdi_supplement = pd.read_csv("napdi_supplement_nodes.csv", dtype=str, keep_default_na=False)
         for _, row in df_napdi_supplement.iterrows():
             nodes.append((
                 clean_text(row.get("id", "")),
-                "Supplement",
+                "SupplementIngredient",
                 {
                     "name": clean_text(row.get("label", "")),
                     "umls_cui": clean_text(row.get("umls_cui", "")),
@@ -582,13 +582,13 @@ def get_cam_nodes():
                 },
             ))
 
-    # Supplement (iDISK2)
+    # SupplementIngredient (iDISK2)
     if pd.io.common.file_exists("idisk2_supplement_nodes.csv"):
         df_idisk2_supplement = pd.read_csv("idisk2_supplement_nodes.csv", dtype=str, keep_default_na=False)
         for _, row in df_idisk2_supplement.iterrows():
             nodes.append((
                 clean_text(row.get("id", "")),
-                "Supplement",
+                "SupplementIngredient",
                 {
                     "name": clean_text(row.get("label", "")),
                     "umls_cui": clean_text(row.get("umls_cui", "")),

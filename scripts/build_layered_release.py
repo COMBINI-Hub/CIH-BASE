@@ -107,7 +107,7 @@ LAYERS = [
                "product/ingredient content. The MSKCC-derived safety layer is withheld "
                "separately; see the idisk_safety directory."),
          node_sources=["iDISK2.0"],
-         node_types=["SupplementProduct", "Supplement"],
+         node_types=["SupplementProduct", "SupplementIngredient"],
          edge_sources=["NHP", "DSLD", "NHP, DSLD"]),
     dict(key="gmrepo", title="GMRepo microbe-disease associations", status="include",
          licence="CC BY-NC 3.0 -- NON-COMMERCIAL",
@@ -167,9 +167,9 @@ LAYERS = [
                "redistributing this layer onward.\n\n"
                "EMBEDDED THIRD-PARTY VOCABULARY: 1,701 nodes in this layer carry UMLS "
                "Concept Unique Identifiers together with UMLS preferred terms (1,571 "
-               "Physiology, 130 Supplement). That vocabulary content belongs to the NLM and "
+               "Physiology, 130 SupplementIngredient). That vocabulary content belongs to the NLM and "
                "is governed by the UMLS Metathesaurus Licence, which the SuppKG authors "
-               "cannot license on the NLM's behalf. A further 1,705 Supplement nodes carry "
+               "cannot license on the NLM's behalf. A further 1,705 SupplementIngredient nodes carry "
                "iDISK identifiers. If you need to redistribute this layer, consider shipping "
                "the identifiers without the UMLS preferred labels, or hold a UMLS licence."),
          node_sources=["SuppKG"], edge_sources=["SuppKG"]),

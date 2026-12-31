@@ -1,0 +1,180 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "vcard": "http://www.w3.org/2006/vcard/ns#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@id": "https://doi.org/10.5281/zenodo.24855309",
+  "@type": "dcat:Dataset",
+  "dcterms:identifier": "https://doi.org/10.5281/zenodo.24855309",
+  "dcterms:title": "CIH-BASE: a multi-source baseline knowledge graph integrating complementary and integrative health evidence",
+  "dcterms:description": "A provenance-aware, Biolink-aligned knowledge graph integrating complementary and integrative health (CIH) evidence from 14 structured sources into 151,141 nodes (16 types) and 1,112,999 edge records (28 relationship types). Distributed as per-source layers so each layer preserves its upstream licence terms.",
+  "dcat:version": "1.1.0",
+  "dcterms:issued": {
+    "@value": "2026-12-30",
+    "@type": "xsd:date"
+  },
+  "dcterms:modified": {
+    "@value": "2026-12-30",
+    "@type": "xsd:date"
+  },
+  "dcterms:license": {
+    "@id": "https://spdx.org/licenses/CC-BY-4.0"
+  },
+  "dcterms:rights": "Code is licensed under MIT (https://spdx.org/licenses/MIT); project documentation, schemas, and metadata under CC-BY-4.0 (https://spdx.org/licenses/CC-BY-4.0); redistributed third-party layers remain governed by their respective upstream licences.",
+  "dcat:landingPage": {
+    "@id": "https://github.com/COMBINI-Hub/CIH-BASE"
+  },
+  "dcterms:conformsTo": [
+    { "@id": "https://w3id.org/biolink/vocab/" },
+    { "@id": "https://biolink.github.io/kgx/" }
+  ],
+  "dcat:keyword": [
+    "complementary and integrative health",
+    "knowledge graph",
+    "data integration",
+    "provenance",
+    "Biolink Model",
+    "BioCypher"
+  ],
+  "dcterms:publisher": {
+    "@type": "foaf:Organization",
+    "foaf:name": "COMBINI Project (University of Illinois Urbana-Champaign, University of Minnesota, Mayo Clinic)",
+    "foaf:homepage": { "@id": "https://combini-hub.github.io/" }
+  },
+  "dcat:contactPoint": {
+    "@type": "vcard:Individual",
+    "vcard:fn": "Halil Kilicoglu",
+    "vcard:hasEmail": { "@id": "mailto:halil@illinois.edu" }
+  },
+  "dcterms:creator": [
+    { "@type": "foaf:Person", "foaf:name": "Yikun Han" },
+    { "@type": "foaf:Person", "foaf:name": "César Bernabé" },
+    { "@type": "foaf:Person", "foaf:name": "Jyot Buch" },
+    { "@type": "foaf:Person", "foaf:name": "Drshika Asher" },
+    { "@type": "foaf:Person", "foaf:name": "Luigi Marini" },
+    { "@type": "foaf:Person", "foaf:name": "Xincan Feng" },
+    { "@type": "foaf:Person", "foaf:name": "Yu Hou" },
+    { "@type": "foaf:Person", "foaf:name": "Marcelo Fiszman" },
+    { "@type": "foaf:Person", "foaf:name": "Cui Tao" },
+    { "@type": "foaf:Person", "foaf:name": "Rui Zhang" },
+    { "@type": "foaf:Person", "foaf:name": "Halil Kilicoglu" }
+  ],
+  "dcat:distribution": [
+    {
+      "@id": "https://doi.org/10.5281/zenodo.24855309#dist-code",
+      "@type": "dcat:Distribution",
+      "dcterms:title": "CIH-BASE construction, assembly, and evaluation code",
+      "dcat:accessURL": { "@id": "https://github.com/COMBINI-Hub/CIH-BASE" },
+      "dcterms:license": { "@id": "https://spdx.org/licenses/MIT" },
+      "dcterms:format": "text/x-python"
+    },
+    {
+      "@id": "https://doi.org/10.5281/zenodo.24855309#dist-hgnc",
+      "@type": "dcat:Distribution",
+      "dcterms:title": "HGNC gene nomenclature layer (22,165 nodes)",
+      "dcat:accessURL": { "@id": "https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/hgnc" },
+      "dcat:mediaType": "text/tab-separated-values",
+      "dcterms:license": { "@id": "https://spdx.org/licenses/CC0-1.0" }
+    },
+    {
+      "@id": "https://doi.org/10.5281/zenodo.24855309#dist-chebi",
+      "@type": "dcat:Distribution",
+      "dcterms:title": "ChEBI chemical entities layer (3,148 nodes)",
+      "dcat:accessURL": { "@id": "https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/chebi" },
+      "dcat:mediaType": "text/tab-separated-values",
+      "dcterms:license": { "@id": "https://spdx.org/licenses/CC-BY-4.0" }
+    },
+    {
+      "@id": "https://doi.org/10.5281/zenodo.24855309#dist-ncbi_taxonomy",
+      "@type": "dcat:Distribution",
+      "dcterms:title": "NCBI Taxonomy organisms layer (2,315 nodes)",
+      "dcat:accessURL": { "@id": "https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/ncbi_taxonomy" },
+      "dcat:mediaType": "text/tab-separated-values",
+      "dcterms:license": { "@id": "https://www.ncbi.nlm.nih.gov/home/about/policies/" }
+    },
+    {
+      "@id": "https://doi.org/10.5281/zenodo.24855309#dist-foodon",
+      "@type": "dcat:Distribution",
+      "dcterms:title": "FoodOn food concepts and composition layer (96 nodes, 96 edges)",
+      "dcat:accessURL": { "@id": "https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/foodon" },
+      "dcat:mediaType": "text/tab-separated-values",
+      "dcterms:license": { "@id": "https://spdx.org/licenses/CC-BY-4.0" }
+    },
+    {
+      "@id": "https://doi.org/10.5281/zenodo.24855309#dist-ontology_hierarchy",
+      "@type": "dcat:Distribution",
+      "dcterms:title": "Combined FoodOn/ChEBI/NCBI Taxonomy hierarchy layer (1,364 edges)",
+      "dcat:accessURL": { "@id": "https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/ontology_hierarchy" },
+      "dcat:mediaType": "text/tab-separated-values",
+      "dcterms:license": { "@id": "https://spdx.org/licenses/CC-BY-4.0" }
+    },
+    {
+      "@id": "https://doi.org/10.5281/zenodo.24855309#dist-kampodb",
+      "@type": "dcat:Distribution",
+      "dcterms:title": "KampoDB Kampo medicine layer (1,440 nodes, 375,242 edges)",
+      "dcat:accessURL": { "@id": "https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/kampodb" },
+      "dcat:mediaType": "text/tab-separated-values",
+      "dcterms:license": { "@id": "https://spdx.org/licenses/CC-BY-SA-4.0" }
+    },
+    {
+      "@id": "https://doi.org/10.5281/zenodo.24855309#dist-ctd",
+      "@type": "dcat:Distribution",
+      "dcterms:title": "CTD chemical-gene-disease evidence layer (210,386 edges)",
+      "dcat:accessURL": { "@id": "https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/ctd" },
+      "dcat:mediaType": "text/tab-separated-values",
+      "dcterms:license": { "@id": "https://ctdbase.org/about/legal.jsp" }
+    },
+    {
+      "@id": "https://doi.org/10.5281/zenodo.24855309#dist-idisk_products",
+      "@type": "dcat:Distribution",
+      "dcterms:title": "iDISK 2.0 supplement products and ingredients layer (76,780 nodes, 317,062 edges)",
+      "dcat:accessURL": { "@id": "https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/idisk_products" },
+      "dcat:mediaType": "text/tab-separated-values",
+      "dcterms:rights": "Mixed upstream terms: NIH DSLD (public domain) and Health Canada LNHPD/NHP."
+    },
+    {
+      "@id": "https://doi.org/10.5281/zenodo.24855309#dist-gmrepo",
+      "@type": "dcat:Distribution",
+      "dcterms:title": "GMRepo microbe-disease associations layer (142 nodes, 13,770 edges)",
+      "dcat:accessURL": { "@id": "https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/gmrepo" },
+      "dcat:mediaType": "text/tab-separated-values",
+      "dcterms:license": { "@id": "https://spdx.org/licenses/CC-BY-NC-3.0" }
+    },
+    {
+      "@id": "https://doi.org/10.5281/zenodo.24855309#dist-disbiome",
+      "@type": "dcat:Distribution",
+      "dcterms:title": "Disbiome microbe-disease associations layer (271 nodes, 10,714 edges)",
+      "dcat:accessURL": { "@id": "https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/disbiome" },
+      "dcat:mediaType": "text/tab-separated-values",
+      "dcterms:license": { "@id": "https://spdx.org/licenses/CC-BY-4.0" },
+      "dcterms:rights": "CC-BY-4.0 for Disbiome; 238 Disease nodes carry MedDRA-coded identifiers governed by a separate MSSO agreement."
+    },
+    {
+      "@id": "https://doi.org/10.5281/zenodo.24855309#dist-drugbank",
+      "@type": "dcat:Distribution",
+      "dcterms:title": "DrugBank chemical-gene targets layer (6,377 edges)",
+      "dcat:accessURL": { "@id": "https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/drugbank" },
+      "dcat:mediaType": "text/tab-separated-values",
+      "dcterms:license": { "@id": "https://spdx.org/licenses/CC-BY-NC-4.0" }
+    },
+    {
+      "@id": "https://doi.org/10.5281/zenodo.24855309#dist-suppkg",
+      "@type": "dcat:Distribution",
+      "dcterms:title": "SuppKG literature-mined supplement associations layer (3,403 nodes, 18,021 edges)",
+      "dcat:accessURL": { "@id": "https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/suppkg" },
+      "dcat:mediaType": "text/tab-separated-values",
+      "dcterms:rights": "Shared with SuppKG authors' permission; upstream licence pending; embedded UMLS identifiers subject to NLM UMLS Metathesaurus Licence."
+    },
+    {
+      "@id": "https://doi.org/10.5281/zenodo.24855309#dist-acukg",
+      "@type": "dcat:Distribution",
+      "dcterms:title": "AcuKG acupuncture layer (1,432 nodes, 8,353 edges)",
+      "dcat:accessURL": { "@id": "https://github.com/COMBINI-Hub/CIH-BASE/tree/master/data/layers/acukg" },
+      "dcat:mediaType": "text/tab-separated-values",
+      "dcterms:rights": "Shared with AcuKG authors' permission; upstream licence pending; embedded SNOMED CT identifiers subject to SNOMED International terms."
+    }
+  ]
+}

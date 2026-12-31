@@ -257,7 +257,7 @@ def apply(nodes_path, edges_path, out_dir):
             row["name"] = change["name"]
     types = {row["id"]: row["node_type"] for row in exported}
     bad = [t for t in edge_counts if t[1] == "Supplement_physiology_association"
-           and (types[t[0]], types[t[2]]) != ("Supplement", "Physiology")]
+           and (types[t[0]], types[t[2]]) != ("SupplementIngredient", "Physiology")]
     if bad:
         raise SystemExit(f"Supplement_physiology_association endpoint types wrong: {bad[:5]}")
 

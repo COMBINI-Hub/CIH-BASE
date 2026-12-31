@@ -20,7 +20,7 @@ NODE_CATEGORY_MAP = {
     "KampoMedicine": "biolink:NamedThing",
     "Organism": "biolink:OrganismTaxon",
     "Physiology": "biolink:BiologicalProcess",
-    "Supplement": "biolink:NamedThing",
+    "SupplementIngredient": "biolink:NamedThing",
     "SupplementProduct": "biolink:NamedThing",
     "Symptom": "biolink:PhenotypicFeature",
 }

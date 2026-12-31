@@ -1,7 +1,7 @@
-"""Apply independently reviewed Supplement identities without changing assertions.
+"""Apply independently reviewed SupplementIngredient identities without changing assertions.
 
 This non-overwriting stage preserves the complete input multigraph and changes
-only approved Supplement identities and incident edge endpoints. Source tables,
+only approved SupplementIngredient identities and incident edge endpoints. Source tables,
 unreviewed candidates, relationship semantics and evaluation splits are untouched.
 Only fully pairwise-approved components are eligible: a chain is not identity
 evidence for its missing pairs. Evaluation must deduplicate *after* this stage.
@@ -156,8 +156,8 @@ def validate_mapping(plan: dict, nodes: dict[str, dict[str, str]]) -> None:
                 raise ValueError(f"Overlapping canonical groups: {member}")
             if member not in nodes:
                 raise ValueError(f"Missing mapped input node: {member}")
-            if nodes[member]["node_type"] != "Supplement":
-                raise ValueError(f"Cannot canonicalize non-Supplement node: {member}")
+            if nodes[member]["node_type"] != "SupplementIngredient":
+                raise ValueError(f"Cannot canonicalize non-SupplementIngredient node: {member}")
             if nodes[member]["category"] != nodes[canonical]["category"]:
                 raise ValueError(f"Conflicting category within group: {member}")
             expected[member] = canonical
@@ -292,7 +292,7 @@ def _assemble_stage(graph: Path, review_path: Path, stage: Path) -> dict:
                for path in sorted(stage.iterdir())}
     report = {
         "schema_version": 1,
-        "scope": "Reviewed Supplement identity canonicalization only; no relation inference or record deletion.",
+        "scope": "Reviewed SupplementIngredient identity canonicalization only; no relation inference or record deletion.",
         "inputs": inputs, "outputs": outputs, "before": before, "after": after,
         "changes": {"mapping_groups": len(plan["groups"]), "mapped_original_nodes": len(plan["mapping"]),
                     "merged_nodes": merged_nodes, "changed_edge_records": changed_edges,

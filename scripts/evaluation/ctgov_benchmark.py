@@ -476,7 +476,7 @@ def build_benchmark(
                 "Exact normalized whole-label matching only; exclude placebo/control, "
                 "multi-component, generic, and unresolved ambiguous labels; prefer a "
                 "single ChEBI match, then a single Chemical match, then a single "
-                "Supplement match. Graph topology is never used for mapping."
+                "SupplementIngredient match. Graph topology is never used for mapping."
             ),
             "pair_semantics": raw["_meta"]["pair_semantics"],
             "mapping_occurrence_counts": dict(sorted(mapping_counts.items())),

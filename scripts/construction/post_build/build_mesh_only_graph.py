@@ -128,7 +128,7 @@ def main():
           only_approved_endpoint_substitutions=True, edge_order_and_all_other_fields_preserved=True,
           source_assertions_excluded=False, added_acukg_edges=False,
           original_node_metadata_preserved_in_audit=True, original_hashes=before))
-    # Keep the already-applied Supplement crosswalk, but add no new synonyms.
+    # Keep the already-applied SupplementIngredient crosswalk, but add no new synonyms.
     supplement = dict((r['original_id'], r['canonical_id']) for r in rows(GRAPH / 'supplement_canonical_mapping.tsv'))
     catalog_path = ROOT / 'evaluation/tarkg-rerun/registry/ctgov_mapping_catalog_v3.tsv'
     catalog = list(rows(catalog_path))
